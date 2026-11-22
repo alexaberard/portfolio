@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { buttonVariants } from "../components/ui/button";
+---
+
+<Layout title="Portfolio">
+	<h1 class="text-4xl font-bold tracking-tight">Portfolio</h1>
+	<p class="text-muted-foreground">Built with Astro, React, Tailwind and shadcn/ui, hosted on AWS with SST.</p>
+	<div>
+		<a href="/react-demo" class={buttonVariants()}>React demo &rarr;</a>
+	</div>
+</Layout>
