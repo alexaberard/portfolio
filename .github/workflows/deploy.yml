@@ -1,0 +1,39 @@
+name: Deploy to prod
+
+on:
+  push:
+    branches: [main]
+
+# Deploy one at a time and never cancel a deploy that is already running,
+# so two merges in quick succession cannot corrupt SST's state.
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  id-token: write # request the OIDC token used to assume the AWS role
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Configure AWS credentials (prod account, via OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PROD_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # Builds the Astro app, then runs `sst deploy --stage prod`.
+      - run: npm run deploy -- --stage prod
