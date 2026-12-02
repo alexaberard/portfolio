@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://alexa-berard.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [react()],

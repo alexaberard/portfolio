@@ -1,0 +1,36 @@
+// Site-wide copy and links. Approved wording only: change it here and nowhere else.
+
+export const site = {
+	url: "https://alexa-berard.com",
+	productionHost: "alexa-berard.com",
+	name: "Alexa Berard",
+	roleLine: "Senior Product Owner & Product Manager | AI & Data · London, UK",
+	location: "London, UK",
+	email: "alexa.g.berard@gmail.com",
+	linkedin: "https://www.linkedin.com/in/alexafila/",
+	lastUpdated: "December 2026",
+	description:
+		"Alexa Berard is a Senior Product Owner and Product Manager for AI and data products, based in London, UK.",
+} as const;
+
+export const hero = {
+	// The accent colour falls on `headlineAccent`.
+	headlineStart: "Product owner for ",
+	headlineAccent: "AI and data",
+	headlineEnd: " products",
+	intro:
+		"I take AI and data products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap and launch with cross-functional teams. At Parity Technologies, I own the AI and data product area for the business teams. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
+} as const;
+
+export const contact = {
+	heading: "Contact",
+	text: "I'm open to Product Owner and Product Manager roles in AI and/or data, in London or remote in the UK. The best way to reach me is email.",
+} as const;
+
+export interface NavLink {
+	label: string;
+	href: string;
+}
+
+// Work and Resume join this list when their pages exist.
+export const nav: NavLink[] = [];

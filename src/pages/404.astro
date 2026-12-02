@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = true;
+---
+
+<Layout title="Page not found" path="/404" noindex>
+	<section class="mx-auto flex max-w-[1120px] flex-col items-start gap-5 px-5 py-24">
+		<h1 class="font-heading text-[40px] leading-[1.1] font-bold tracking-[-0.02em]">Page not found</h1>
+		<p class="text-lg text-body">That page doesn't exist, or it has moved.</p>
+		<a
+			href="/"
+			class="rounded-[10px] bg-primary px-[22px] py-3 font-semibold text-primary-foreground no-underline hover:opacity-90"
+		>
+			Back to the home page
+		</a>
+	</section>
+</Layout>

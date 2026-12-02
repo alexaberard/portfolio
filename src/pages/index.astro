@@ -1,12 +1,59 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { buttonVariants } from "../components/ui/button";
+import { contact, hero, site } from "../data/site";
+
+export const prerender = true;
 ---
 
-<Layout title="Portfolio">
-	<h1 class="text-4xl font-bold tracking-tight">Portfolio</h1>
-	<p class="text-muted-foreground">Built with Astro, React, Tailwind and shadcn/ui, hosted on AWS with SST.</p>
-	<div>
-		<a href="/react-demo" class={buttonVariants()}>React demo &rarr;</a>
-	</div>
+<Layout>
+	<section class="bg-paper">
+		<div class="mx-auto flex max-w-[1120px] flex-col items-start gap-5 px-5 py-14 md:py-[72px]">
+			<h1 class="max-w-[14ch] font-heading text-[40px] leading-[1.05] font-bold tracking-[-0.02em] md:text-[60px]">
+				{hero.headlineStart}<span class="text-primary">{hero.headlineAccent}</span>{hero.headlineEnd}
+			</h1>
+			<p class="text-[15px] text-muted-foreground">{site.roleLine}</p>
+			<p class="max-w-[620px] text-lg text-body">{hero.intro}</p>
+			<div class="flex flex-wrap gap-3">
+				<a
+					href="#contact"
+					class="rounded-[10px] bg-primary px-[22px] py-3 font-semibold text-primary-foreground no-underline hover:opacity-90"
+				>
+					Contact me
+				</a>
+				<a
+					href={site.linkedin}
+					class="rounded-[10px] border border-foreground px-[22px] py-[11px] font-semibold no-underline hover:bg-background"
+				>
+					LinkedIn
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="contact" class="bg-band">
+		<div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-[72px] gap-y-7 px-5 py-14 md:py-[72px]">
+			<h2
+				class="flex-[1_1_240px] font-heading text-[36px] leading-[1.05] font-bold tracking-[-0.02em] text-band-foreground md:text-[48px]"
+			>
+				{contact.heading}
+			</h2>
+			<div class="flex min-w-0 flex-[999_1_460px] flex-col items-start gap-5">
+				<p class="max-w-[600px] text-lg text-band-muted">{contact.text}</p>
+				<div class="flex flex-wrap gap-3">
+					<a
+						href={`mailto:${site.email}`}
+						class="rounded-[10px] bg-band-foreground px-[22px] py-3 font-semibold break-all text-band no-underline hover:opacity-90"
+					>
+						{site.email}
+					</a>
+					<a
+						href={site.linkedin}
+						class="rounded-[10px] border border-band-foreground px-[22px] py-[11px] font-semibold text-band-foreground no-underline hover:opacity-90"
+					>
+						LinkedIn
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
 </Layout>
