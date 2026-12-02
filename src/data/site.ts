@@ -34,11 +34,20 @@ export interface NavLink {
 	href: string;
 }
 
-// Work and Resume join this list when their pages exist.
-export const nav: NavLink[] = [];
+export const nav: NavLink[] = [
+	{ label: "Work", href: "/#work" },
+	{ label: "Resume", href: "/resume/" },
+];
 
-// HTML pages that exist on the live site. Case studies and the resume join when their pages ship.
-export const sitemapPaths: string[] = ["/"];
+// HTML pages on the live site. Add a path here when a page ships.
+export const sitemapPaths: string[] = [
+	"/",
+	"/work/ai-portfolio/",
+	"/work/b2b-ordering-portal/",
+	"/work/social-listening/",
+	"/work/ai-agents/",
+	"/resume/",
+];
 
 /** Structured data for the home page (schema.org Person). */
 export const knowsAbout = [
