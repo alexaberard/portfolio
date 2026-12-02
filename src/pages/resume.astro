@@ -1,0 +1,230 @@
+---
+import { resume } from "../content/resume";
+import { site } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = true;
+
+// Achievements may contain Markdown links. Everything else is plain text.
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const withLinks = (text: string) =>
+	escapeHtml(text).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+---
+
+<Layout
+	title="Resume"
+	description={resume.summary}
+	path="/resume/"
+	markdown="/resume.md"
+>
+	<article class="resume">
+		<header class="resume-head">
+			<h1>{site.name}</h1>
+			<p>
+				{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin}>linkedin.com/in/alexafila</a> · <a href={site.url}>{site.productionHost}</a>
+			</p>
+			<p class="resume-actions">
+				<a href="/resume.pdf" class="resume-button">Download PDF</a>
+				<a href="/resume.md">Markdown version</a>
+			</p>
+		</header>
+
+		<section>
+			<h2>Summary</h2>
+			<p>{resume.summary}</p>
+		</section>
+
+		<section>
+			<h2>Skills</h2>
+			<ul>
+				{
+					resume.skills.map((group) => (
+						<li>
+							<strong>{group.label}:</strong> {group.items}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Experience</h2>
+			{
+				resume.experience.map((role) => (
+					<div class="resume-role">
+						<p class="resume-company">
+							{role.company} | {role.location}
+						</p>
+						<h3>
+							{role.title}, {role.dates}
+						</h3>
+						<ul>
+							{role.bullets.map((bullet) => <li>{bullet}</li>)}
+						</ul>
+					</div>
+				))
+			}
+		</section>
+
+		<section>
+			<h2>Achievements &amp; Leadership</h2>
+			<ul>
+				{resume.achievements.map((item) => <li set:html={withLinks(item)} />)}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Certifications</h2>
+			<ul>
+				{resume.certifications.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Education</h2>
+			{
+				resume.education.map((item) => (
+					<p>
+						<strong>{item.degree},</strong> {item.school}, {item.year}
+					</p>
+				))
+			}
+		</section>
+	</article>
+</Layout>
+
+<style is:global>
+	.resume {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 56px 20px 88px;
+		font-size: 16px;
+		line-height: 1.55;
+		color: var(--body);
+	}
+	.resume h1 {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 40px;
+		line-height: 1.1;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--foreground);
+	}
+	.resume-head p {
+		margin: 8px 0 0;
+		font-size: 15px;
+	}
+	.resume-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+		padding-top: 8px;
+	}
+	.resume-button {
+		padding: 10px 18px;
+		border-radius: 10px;
+		background: var(--primary);
+		color: var(--primary-foreground);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.resume h2 {
+		margin: 36px 0 10px;
+		padding-bottom: 6px;
+		border-bottom: 1px solid var(--border);
+		font-family: var(--font-heading);
+		font-size: 20px;
+		font-weight: 700;
+		color: var(--foreground);
+	}
+	.resume h3 {
+		margin: 0 0 6px;
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+	.resume p {
+		margin: 0 0 6px;
+	}
+	.resume ul {
+		margin: 0;
+		padding-left: 20px;
+		list-style: disc;
+	}
+	.resume li {
+		margin: 0 0 5px;
+	}
+	.resume a {
+		text-decoration: underline;
+	}
+	.resume a.resume-button {
+		text-decoration: none;
+	}
+	.resume-role {
+		margin-top: 18px;
+	}
+	.resume-company {
+		margin: 0;
+		font-weight: 700;
+		color: var(--foreground);
+	}
+
+	/* Printing this page gives the resume as a clean A4 document. */
+	@media print {
+		@page {
+			size: A4;
+			margin: 12mm 13mm;
+		}
+		:root {
+			--background: #ffffff;
+			--foreground: #000000;
+			--body: #1a1a1a;
+			--border: #b5b5b5;
+			--primary: #000000;
+		}
+		body > header,
+		body > footer,
+		body > a,
+		.resume-actions {
+			display: none !important;
+		}
+		.resume {
+			max-width: none;
+			padding: 0;
+			font-size: 9.7pt;
+			line-height: 1.38;
+			/* Keeps "+" as a plain plus sign so CV parsers can read it. */
+			font-feature-settings: "calt" 0;
+			text-wrap: pretty;
+		}
+		.resume h1 {
+			font-size: 20pt;
+		}
+		.resume-head p {
+			font-size: 9.6pt;
+			margin-top: 3pt;
+		}
+		.resume h2 {
+			margin: 9pt 0 4pt;
+			padding-bottom: 2pt;
+			font-size: 11pt;
+		}
+		.resume h3 {
+			font-size: 9.6pt;
+			margin-bottom: 2pt;
+		}
+		.resume li {
+			margin-bottom: 1.5pt;
+		}
+		.resume-role {
+			margin-top: 6pt;
+			break-inside: avoid;
+		}
+		.resume a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+</style>

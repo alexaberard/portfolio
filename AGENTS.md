@@ -62,10 +62,11 @@ A server you did not start in background mode cannot be managed this way (`astro
 ├── components.json         shadcn/ui config (style, aliases, css path)
 ├── lambda/
 │   └── server.mjs          WebFunction entrypoint wrapper (copied into dist/ at build)
-├── public/                 Static assets served as-is (favicon, etc.)
+├── public/                 Static assets served as-is: favicon, images/, og.png, resume.pdf
 ├── src/
 │   ├── components/
 │   │   ├── ui/             shadcn/ui components (generated; see conventions)
+│   │   ├── visuals/        One component per diagram or screenshot; wording and alt text are approved copy
 │   │   ├── Header.astro    Site header and navigation (no JavaScript)
 │   │   └── Footer.astro    Site footer: contact links, last updated, privacy line
 │   ├── content/            Approved page copy as typed data: home.ts, resume.ts, work/*.ts (one per case study), types.ts
@@ -121,10 +122,12 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 - **Copy is approved wording.** Site-wide text lives in `src/data/site.ts` and page copy in `src/content/`. Do not reword it, and do not add copy that has not been approved.
 - **One source per page.** The HTML page, its Markdown version (the same address ending in `.md`) and `llms.txt` are all built from the same content file, through `src/lib/markdown.ts`. Never write page copy straight into an `.astro` file or an endpoint.
 - **Adding a page:** add its content file, its `.astro` page with `markdown="/path.md"` on `Layout`, its `.md.ts` endpoint, and its path in `sitemapPaths` in `src/data/site.ts`.
+- **The resume PDF is a committed file**, `public/resume.pdf`, made by printing `/resume/` (the page has a print stylesheet). After changing `src/content/resume.ts`, run the dev server and regenerate it with headless Chrome: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=public/resume.pdf http://localhost:4321/resume/`. Check it is two pages at most and that the text copies out in order.
+- **Images** live in `public/images/` as pre-sized WebP files and are placed with a plain `<img>` that sets `width`, `height` and `alt`.
 - **Every word must be in the HTML with JavaScript off.** Do not put content behind client-side rendering.
 - **Analytics** is Simple Analytics, cookieless, loaded by `Layout.astro` on the live hostname only. Do not add cookies, other trackers or a consent banner. The Simple Analytics badge in `Footer.astro` is required by its Free plan: keep it on every page and leave its link unchanged.
 - Default to `.astro` components. They ship no JavaScript. Use a React component only when you need client-side state or events.
-- Pages are in `src/pages/` and wrap their content in `Layout.astro`, which takes a required `title` prop.
+- Pages are in `src/pages/` and wrap their content in `Layout.astro`. Pass `title`, `description`, `path` and `markdown` on every page except the home page.
 - Hydrate islands deliberately: `client:load` for above-the-fold interactivity, `client:visible` or `client:idle` for the rest. A React component with no `client:*` directive renders to static HTML and its handlers never run.
 - Props passed from `.astro` to a hydrated React component must be serializable (no functions or class instances).
 - Use the `@/` alias for imports inside React files (`@/components/ui/button`). `.astro` files in this repo currently use relative imports; match the file you are editing.
@@ -136,6 +139,8 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 - The site is light by default and follows the visitor's system setting for dark mode (`prefers-color-scheme`). Both palettes are CSS variables in `src/styles/global.css`; there is no `.dark` class and no theme toggle. Tailwind's `dark:` variant is media-based.
 - Site-specific tokens sit beside the shadcn ones: `bg-paper` (tinted section), `bg-band` with `text-band-foreground` and `text-band-muted` (dark sections), `text-body` (reading text), `bg-accent-soft`. `primary` is the indigo accent.
 - Fonts are self-hosted with Fontsource: Inter (`font-sans`) for text and Space Grotesk (`font-heading`) for headings.
+- The page sections and the visuals in `src/components/visuals/` carry the approved design as inline styles that read the same tokens (`var(--primary)`, `var(--paper)`, `var(--band)` and so on). Keep to the tokens there too: a hard-coded colour breaks dark mode. Tailwind's reset applies, so links and lists need their underline or bullets set explicitly.
+- A visual can be re-skinned by its wrapper with `--visual-bg` and `--visual-chip` (the case-study header does this).
 - Merge conditional classes with `cn()` from `cn` (re-exported by `@/lib/utils`).
 
 ### shadcn/ui

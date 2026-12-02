@@ -73,3 +73,19 @@ export const about = {
 /** Identical on the site, the resume and LinkedIn. */
 export const shortBio =
 	"Product, AI, and data leader with almost 10 years turning business data into products that people and AI agents rely on. Leads AI for the business teams at a blockchain infrastructure company and owns company-wide AI ROI and a 115+ use-case portfolio saving £300K a year. Built its first business data platform and 20+ AI and data tools, agents and automations on it.";
+
+/** Career timeline beside the About text, newest first. */
+export const timeline = [
+	{
+		years: "2022 to now",
+		company: "Parity Technologies, London",
+		roles: "Senior Product Owner, AI & Data · Senior Data Analyst",
+	},
+	{ years: "2021 to 2022", company: "SES Satellites, Munich", roles: "Senior IT Business Systems Analyst" },
+	{ years: "2021", company: "Payoneer, Munich", roles: "Analytics Consultant" },
+	{
+		years: "2017 to 2021",
+		company: "International Paper, Memphis",
+		roles: "Technical Business Analyst · Business Intelligence Developer",
+	},
+] as const;
