@@ -68,10 +68,12 @@ A server you did not start in background mode cannot be managed this way (`astro
 │   │   ├── ui/             shadcn/ui components (generated; see conventions)
 │   │   ├── Header.astro    Site header and navigation (no JavaScript)
 │   │   └── Footer.astro    Site footer: contact links, last updated, privacy line
+│   ├── content/            Approved page copy as typed data: home.ts, resume.ts, work/*.ts (one per case study), types.ts
 │   ├── data/site.ts        Site-wide copy and links. Approved wording lives here
+│   ├── lib/markdown.ts     Builds each page's Markdown version and llms.txt from the content files
 │   ├── layouts/Layout.astro  Shared page shell: head tags, Header, <main>, Footer, analytics
 │   ├── lib/utils.ts        `cn()` class-merging helper (shadcn)
-│   ├── pages/              File-based routes (index.astro, 404.astro, robots.txt.ts)
+│   ├── pages/              File-based routes: pages, their .md versions, llms.txt, sitemap.xml, robots.txt
 │   └── styles/global.css   Tailwind import + shadcn theme tokens
 ├── dist/                   Build output. Gitignored; never edit
 ├── .astro/                 Generated types. Gitignored; never edit
@@ -116,7 +118,9 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 ### Pages and components
 
 - **Content pages are prerendered.** Add `export const prerender = true` to every page whose content is the same for all visitors. The app keeps `output: 'server'` for the few routes that read the request (`robots.txt.ts`).
-- **Copy is approved wording.** Site-wide text lives in `src/data/site.ts`. Do not reword it, and do not add copy that has not been approved.
+- **Copy is approved wording.** Site-wide text lives in `src/data/site.ts` and page copy in `src/content/`. Do not reword it, and do not add copy that has not been approved.
+- **One source per page.** The HTML page, its Markdown version (the same address ending in `.md`) and `llms.txt` are all built from the same content file, through `src/lib/markdown.ts`. Never write page copy straight into an `.astro` file or an endpoint.
+- **Adding a page:** add its content file, its `.astro` page with `markdown="/path.md"` on `Layout`, its `.md.ts` endpoint, and its path in `sitemapPaths` in `src/data/site.ts`.
 - **Every word must be in the HTML with JavaScript off.** Do not put content behind client-side rendering.
 - **Analytics** is Simple Analytics, cookieless, loaded by `Layout.astro` on the live hostname only. Do not add cookies, other trackers or a consent banner. The Simple Analytics badge in `Footer.astro` is required by its Free plan: keep it on every page and leave its link unchanged.
 - Default to `.astro` components. They ship no JavaScript. Use a React component only when you need client-side state or events.
