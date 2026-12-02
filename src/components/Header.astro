@@ -1,0 +1,25 @@
+---
+import { nav, site } from "../data/site";
+---
+
+<header class="border-b border-border">
+	<div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
+		<a href="/" class="flex items-center gap-2.5 font-heading text-lg font-bold no-underline">
+			<span aria-hidden="true" class="inline-block size-3 rounded-[3px] bg-primary"></span>
+			{site.name}
+		</a>
+		<nav aria-label="Main" class="flex items-center gap-6 text-[15px]">
+			{nav.map((link) => (
+				<a href={link.href} class="py-2.5 no-underline hover:underline">
+					{link.label}
+				</a>
+			))}
+			<a
+				href="/#contact"
+				class="rounded-[10px] bg-band px-4 py-2.5 text-band-foreground no-underline hover:opacity-90"
+			>
+				Contact
+			</a>
+		</nav>
+	</div>
+</header>

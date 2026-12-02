@@ -4,7 +4,9 @@ Guidance for AI coding agents working in this repository. Read it fully before m
 
 ## What this project is
 
-A personal portfolio site: an **Astro 7** SSR app with **React** islands, styled with **Tailwind CSS v4** and **shadcn/ui**, deployed to AWS with **SST** (the community fork, `@sst-community/sst`) as a single `sst.aws.WebFunction`.
+Alexa Berard's portfolio site (alexa-berard.com): an **Astro 7** app with prerendered content pages, styled with **Tailwind CSS v4** and **shadcn/ui**, deployed to AWS with **SST** (the community fork, `@sst-community/sst`) as a single `sst.aws.WebFunction`. **React** is available for islands, but the site currently ships none.
+
+**Every push to `main` deploys to the live site.** Work on a branch and open a pull request; never commit to `main` directly.
 
 There is one app at the repository root. There is no monorepo and no nested app folder. SST config and the Astro app live side by side.
 
@@ -12,7 +14,7 @@ There is one app at the repository root. There is no monorepo and no nested app 
 
 | Concern | Choice | Notes |
 | --- | --- | --- |
-| Framework | Astro 7, `output: 'server'` | Pages are SSR on every request |
+| Framework | Astro 7, `output: 'server'` | Content pages opt in to prerendering; only request-dependent routes render on demand |
 | Server adapter | `@astrojs/node`, `mode: 'standalone'` | Produces `dist/server/entry.mjs`, a plain Node HTTP server |
 | UI islands | React 19 via `@astrojs/react` | Only where interactivity is needed |
 | Styling | Tailwind v4 via `@tailwindcss/vite` | No `tailwind.config`; theme lives in `src/styles/global.css` |
@@ -64,11 +66,12 @@ A server you did not start in background mode cannot be managed this way (`astro
 ├── src/
 │   ├── components/
 │   │   ├── ui/             shadcn/ui components (generated; see conventions)
-│   │   ├── Counter.tsx     Demo React island
-│   │   └── NavBar.tsx      Top navigation (React island)
-│   ├── layouts/Layout.astro  Shared page shell: global CSS, NavBar, <main>
+│   │   ├── Header.astro    Site header and navigation (no JavaScript)
+│   │   └── Footer.astro    Site footer: contact links, last updated, privacy line
+│   ├── data/site.ts        Site-wide copy and links. Approved wording lives here
+│   ├── layouts/Layout.astro  Shared page shell: head tags, Header, <main>, Footer, analytics
 │   ├── lib/utils.ts        `cn()` class-merging helper (shadcn)
-│   ├── pages/              File-based routes (index.astro, react-demo.astro)
+│   ├── pages/              File-based routes (index.astro, 404.astro, robots.txt.ts)
 │   └── styles/global.css   Tailwind import + shadcn theme tokens
 ├── dist/                   Build output. Gitignored; never edit
 ├── .astro/                 Generated types. Gitignored; never edit
@@ -112,6 +115,10 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 
 ### Pages and components
 
+- **Content pages are prerendered.** Add `export const prerender = true` to every page whose content is the same for all visitors. The app keeps `output: 'server'` for the few routes that read the request (`robots.txt.ts`).
+- **Copy is approved wording.** Site-wide text lives in `src/data/site.ts`. Do not reword it, and do not add copy that has not been approved.
+- **Every word must be in the HTML with JavaScript off.** Do not put content behind client-side rendering.
+- **Analytics** is Simple Analytics, cookieless, loaded by `Layout.astro` on the live hostname only. Do not add cookies, other trackers or a consent banner. The Simple Analytics badge in `Footer.astro` is required by its Free plan: keep it on every page and leave its link unchanged.
 - Default to `.astro` components. They ship no JavaScript. Use a React component only when you need client-side state or events.
 - Pages are in `src/pages/` and wrap their content in `Layout.astro`, which takes a required `title` prop.
 - Hydrate islands deliberately: `client:load` for above-the-fold interactivity, `client:visible` or `client:idle` for the rest. A React component with no `client:*` directive renders to static HTML and its handlers never run.
@@ -122,7 +129,9 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 
 - Tailwind v4: there is **no `tailwind.config.js`**. Customise the theme with `@theme` in `src/styles/global.css`.
 - Use the shadcn **semantic tokens** (`bg-background`, `text-foreground`, `text-muted-foreground`, `bg-card`, `border`, `bg-muted`, and so on) rather than hardcoded colours like `bg-slate-900`. That keeps light and dark themes working.
-- The site is dark by default: `Layout.astro` puts `class="dark"` on `<html>`. Dark mode is class-based (`@custom-variant dark (&:is(.dark *))`).
+- The site is light by default and follows the visitor's system setting for dark mode (`prefers-color-scheme`). Both palettes are CSS variables in `src/styles/global.css`; there is no `.dark` class and no theme toggle. Tailwind's `dark:` variant is media-based.
+- Site-specific tokens sit beside the shadcn ones: `bg-paper` (tinted section), `bg-band` with `text-band-foreground` and `text-band-muted` (dark sections), `text-body` (reading text), `bg-accent-soft`. `primary` is the indigo accent.
+- Fonts are self-hosted with Fontsource: Inter (`font-sans`) for text and Space Grotesk (`font-heading`) for headings.
 - Merge conditional classes with `cn()` from `cn` (re-exported by `@/lib/utils`).
 
 ### shadcn/ui
@@ -146,7 +155,7 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 - **`.sst/platform/config.d.ts`** gives `sst.config.ts` its global types (`$config`, `sst`). If those are red in the editor, run `sst install` or any `sst` command to regenerate.
 - **The SST package is an alias:** `"sst": "npm:@sst-community/sst@4.25.0"`. Docs live at https://sst-community.github.io/sst/, not sst.dev. They differ in places, so check the community docs for component args.
 - **WebFunction has no `handler`, `streaming`, `runtime` or `router` option.** Do not invent them. Authoritative reference: https://sst-community.github.io/sst/docs/component/aws/web-function/
-- **No git repository exists yet** (the project directory is not under version control at the time of writing). Be extra careful with destructive edits, and prefer small, reversible changes.
+- **`main` is production.** A merged pull request is live within minutes. Prefer small, reversible changes.
 
 ## Verification checklist
 
