@@ -35,11 +35,13 @@ const canonical = new URL(path, site.url).href;
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta name="color-scheme" content="light dark" />
-		<!-- Cookieless page-view counting (Simple Analytics). Loads on the live site only. -->
+		<!-- 100% privacy-first analytics (Simple Analytics, cookieless). Loaded on the live site only,
+		     because with data-hostname set, views on localhost and preview URLs would count too. -->
 		<script is:inline define:vars={{ host: site.productionHost }}>
 			if (location.hostname === host) {
 				var s = document.createElement("script");
 				s.async = true;
+				s.setAttribute("data-hostname", host);
 				s.src = "https://scripts.simpleanalyticscdn.com/latest.js";
 				document.head.appendChild(s);
 			}

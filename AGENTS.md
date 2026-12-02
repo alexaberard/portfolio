@@ -118,7 +118,7 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 - **Content pages are prerendered.** Add `export const prerender = true` to every page whose content is the same for all visitors. The app keeps `output: 'server'` for the few routes that read the request (`robots.txt.ts`).
 - **Copy is approved wording.** Site-wide text lives in `src/data/site.ts`. Do not reword it, and do not add copy that has not been approved.
 - **Every word must be in the HTML with JavaScript off.** Do not put content behind client-side rendering.
-- **Analytics** is Simple Analytics, cookieless, loaded by `Layout.astro` on the live hostname only. Do not add cookies, other trackers or a consent banner.
+- **Analytics** is Simple Analytics, cookieless, loaded by `Layout.astro` on the live hostname only. Do not add cookies, other trackers or a consent banner. The Simple Analytics badge in `Footer.astro` is required by its Free plan: keep it on every page and leave its link unchanged.
 - Default to `.astro` components. They ship no JavaScript. Use a React component only when you need client-side state or events.
 - Pages are in `src/pages/` and wrap their content in `Layout.astro`, which takes a required `title` prop.
 - Hydrate islands deliberately: `client:load` for above-the-fold interactivity, `client:visible` or `client:idle` for the rest. A React component with no `client:*` directive renders to static HTML and its handlers never run.

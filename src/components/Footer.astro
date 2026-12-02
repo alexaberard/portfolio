@@ -22,9 +22,24 @@ const resume = nav.find((link) => link.label === "Resume");
 			</p>
 			<p>Last updated {site.lastUpdated}</p>
 		</div>
-		<p>
-			This site counts page views without cookies and doesn't track individuals. It respects your browser's Do Not
-			Track setting.
-		</p>
+		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+			<p>This site counts page views without cookies and doesn't track individuals.</p>
+			{/* Required by the Simple Analytics Free plan. Keep the link and its UTM parameters unchanged. */}
+			<a
+				href={`https://www.simpleanalytics.com?utm_source=${site.productionHost}&utm_content=badge`}
+				referrerpolicy="origin"
+				target="_blank"
+			>
+				<img
+					src={`https://simpleanalyticsbadges.com/${site.productionHost}?background=transparent&text=c9c8cf&logo=c9c8cf&border=5c5c63&radius=3&border-width=1&counter=false`}
+					width="168"
+					height="40"
+					alt="Simple Analytics"
+					loading="lazy"
+					referrerpolicy="no-referrer"
+					crossorigin="anonymous"
+				/>
+			</a>
+		</div>
 	</div>
 </footer>
