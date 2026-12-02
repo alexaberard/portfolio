@@ -20,6 +20,8 @@ Run from the repository root. Requires Node 22.23.4 or later.
 | Path | What it holds |
 | --- | --- |
 | `src/data/site.ts` | Site-wide copy and links (name, role line, hero, contact, navigation) |
+| `src/content/` | Approved page copy: the home page, the four case studies and the resume |
+| `src/lib/markdown.ts` | Builds the Markdown version of every page and `llms.txt` from that copy |
 | `src/layouts/Layout.astro` | Page shell: head tags, header, footer, analytics |
 | `src/components/` | Header, footer and shared components |
 | `src/pages/` | One file per route |

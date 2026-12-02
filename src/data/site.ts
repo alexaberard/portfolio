@@ -9,6 +9,8 @@ export const site = {
 	email: "alexa.g.berard@gmail.com",
 	linkedin: "https://www.linkedin.com/in/alexafila/",
 	lastUpdated: "December 2026",
+	/** The same date for machines, as YYYY-MM-DD. */
+	lastModified: "2026-12-02",
 	description:
 		"Alexa Berard is a Senior Product Owner and Product Manager for AI and data products, based in London, UK.",
 } as const;
@@ -34,3 +36,18 @@ export interface NavLink {
 
 // Work and Resume join this list when their pages exist.
 export const nav: NavLink[] = [];
+
+// HTML pages that exist on the live site. Case studies and the resume join when their pages ship.
+export const sitemapPaths: string[] = ["/"];
+
+/** Structured data for the home page (schema.org Person). */
+export const knowsAbout = [
+	"Product ownership",
+	"Product management",
+	"AI products",
+	"AI agents",
+	"AI governance",
+	"LLM evaluation",
+	"Data platforms",
+	"Data products",
+];

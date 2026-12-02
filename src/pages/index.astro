@@ -1,11 +1,27 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { contact, hero, site } from "../data/site";
+import { shortBio } from "../content/home";
+import { contact, hero, knowsAbout, site } from "../data/site";
 
 export const prerender = true;
+
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: site.name,
+	jobTitle: "Senior Product Owner, AI & Data",
+	worksFor: { "@type": "Organization", name: "Parity Technologies" },
+	address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+	email: site.email,
+	url: site.url,
+	description: shortBio,
+	sameAs: [site.linkedin],
+	knowsAbout,
+};
 ---
 
-<Layout>
+<Layout description={shortBio} markdown="/index.md">
+	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 	<section class="bg-paper">
 		<div class="mx-auto flex max-w-[1120px] flex-col items-start gap-5 px-5 py-14 md:py-[72px]">
 			<h1 class="max-w-[14ch] font-heading text-[40px] leading-[1.05] font-bold tracking-[-0.02em] md:text-[60px]">
