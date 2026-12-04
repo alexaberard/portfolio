@@ -12,7 +12,7 @@ export const site = {
 	/** The same date for machines, as YYYY-MM-DD. */
 	lastModified: "2026-12-02",
 	description:
-		"Alexa Berard is a Senior Product Owner and Product Manager for AI and data products, based in London, UK.",
+		"Alexa Berard is a Senior Product Owner for AI and data products in London, open to Product Owner and Product Manager roles. Case studies, results, and resume.",
 } as const;
 
 export const hero = {

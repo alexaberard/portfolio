@@ -8,14 +8,14 @@ export const aiAgents: CaseStudy = {
 	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
 	summary: {
 		company: "Parity Technologies, London",
-		role: "Senior Product Owner, AI & Data. I designed and built the agents, the governed data layer they use, and the shared skills they reuse, and wrote the AI policy they run under",
+		role: "Senior Product Owner, AI & Data",
 		timeline: "December 2025 to now",
-		team: "Me, with an owner for each agent in the team that uses it (People, Talent, Events, and Operations), and Legal and Security on the policy and data rules",
+		team: "Product owner (me) and an agent owner in each team (People, Talent, Events, and Operations)",
 		outcome: "40+ hours of work automated a month, and the most-used agent in the company in May 2026",
 		skills: "AI governance, agent design, human-in-the-loop",
 	},
 	card: {
-		description: "I designed and launched AI agents for Parity's confidential back-office workflows, including People Partner 1:1s and monthly governance reporting for directors. These workflows offered the largest time savings and carried the highest compliance risk, so I built governance into the data layer rather than the prompt. A custom MCP server enforces least-privilege access to approved fields and runs as the signed-in user, and every high-impact output goes through human-in-the-loop review.",
+		description: "I launched AI agents for Parity's confidential back-office workflows, including People Partner 1:1s and monthly governance reporting for directors. These workflows offered the largest time savings and carried the highest compliance risk, so I built governance into the data layer rather than the prompt. A custom MCP server enforces least-privilege access to approved fields and runs as the signed-in user, and every high-impact output goes through human-in-the-loop review.",
 		figures: [
 			{ value: "40+ hours", label: "of work automated a month" },
 			{ value: "88%", label: "less 1:1 admin for People Partners" },

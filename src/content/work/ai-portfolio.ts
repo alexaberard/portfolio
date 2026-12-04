@@ -8,9 +8,9 @@ export const aiPortfolio: CaseStudy = {
 	result: "I nearly tripled Parity's return on AI spend, from 0.8x in January 2026 to 2.2x in November, against a 3.0x target.",
 	summary: {
 		company: "Parity Technologies, London",
-		role: "Senior Product Owner, AI & Data, and owner of the AI return key result",
+		role: "Senior Product Owner, AI & Data",
 		timeline: "January to November 2026",
-		team: "Me, two co-leads in the AI community I founded, and cross-functional builders across Finance, Legal, People, Talent, and Operations",
+		team: "Product owner (me), 2 AI community co-leads, and builders across Finance, Legal, People, Talent, and Operations",
 		outcome: "Return up from 0.8x to 2.2x. The community's 115+ use cases save £300K a year",
 		skills: "Portfolio strategy, discovery, prioritisation",
 	},
@@ -55,7 +55,7 @@ export const aiPortfolio: CaseStudy = {
 					type: "list",
 					items: [
 						"Shared each use case's adoption data with its owner, then prioritised every one on value, usage, and cost to maintain. I walked the community through the results before archiving, merging, or reviving each one.",
-						"Set conservative rules for the metric, because a saved hour isn't money until someone uses it: freed-up time counts at 70%, cash savings at 100%, estimates for less, and guesses for nothing.",
+						"Set conservative rules for the metric, so only validated savings count and freed-up time is discounted to 70%.",
 						"Counted every cost of AI, including tool spend, builder time, and hosting.",
 						"Measured engineering's savings for the first time, with anonymous surveys that subtract code-review time and a joint analysis with a senior engineering manager.",
 						"Set the AI tooling strategy. Gemini became the default because our data already lives in Google, I took Claude from business case to rollout for 10 power users, and we dropped ChatGPT.",

@@ -3,15 +3,15 @@ import type { CaseStudy } from "../types";
 
 export const socialListening: CaseStudy = {
 	slug: "social-listening",
-	order: 3,
+	order: 5,
 	title: "AI social-listening product at Parity",
-	result: "Five teams read the answer each morning in an AI social-listening product I built in place of a subscription quoted at £35K a year, and it saves them 10+ hours a week.",
+	result: "I built Parity's AI social-listening product in place of a subscription quoted at £35K a year. Five teams now use it every morning, and it saves 10+ hours a week.",
 	summary: {
 		company: "Parity Technologies, London",
-		role: "Senior Product Owner, AI & Data. I ran discovery, set the scope, designed the product, and built most of it myself",
+		role: "Senior Product Owner, AI & Data",
 		timeline: "April 2026 to now",
-		team: "Me, with the Comms lead as the business owner. An engineer contributed code",
-		outcome: "10+ hours a week saved, use grown from two people in Comms to five teams, and a £35K-a-year subscription never needed",
+		team: "Product owner (me), the Comms lead, and 3 engineers",
+		outcome: "A £35K-a-year subscription avoided, 10+ hours a week saved, and adoption grown from 2 people in Comms to 5 teams",
 		skills: "Build vs buy, LLM evaluation, adoption",
 	},
 	card: {

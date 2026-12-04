@@ -58,7 +58,7 @@ export const resume: Resume = {
 			dates: "May 2021 – October 2021",
 			bullets: [
 				"Recovered £250K in failed payments for a customer and helped win new ones by analysing millions of transactions in BigQuery",
-				"Shaped the payment orchestration roadmap, making smart routing and local payment methods priorities, by cutting a 300+ question client survey to 15 and analysing the responses alongside years of historical RFP data",
+				"Shaped the payment orchestration roadmap by cutting a 300+ question client survey to 15 and analysing the responses alongside years of historical RFP data",
 				"Built a market intelligence database of 100+ payment methods and providers across 150+ countries for sales pitches and automated RFP response processes",
 			],
 		},
@@ -91,7 +91,7 @@ export const resume: Resume = {
 		"Promoted within 18 months at Parity",
 		"Founded Parity’s Polkadot Product Working Group, which identified 10 services with viable Polkadot alternatives and seeded 2 in-house Polkadot prototypes",
 		"Promoted to CRM sales reporting lead for 6 businesses within 7 months of joining International Paper",
-		"Founded a monthly CRM Innovation Council for developers and business teams at International Paper",
+		"Founded a monthly CRM Innovation Council for engineers and business teams at International Paper",
 	],
 	certifications: [
 		"Applied Generative AI Specialization, Purdue University (2026)",

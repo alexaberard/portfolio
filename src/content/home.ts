@@ -20,25 +20,19 @@ export const additionalWork: WorkCard[] = [
 		group: "Products at scale",
 		title: "Complaints system rewrite at International Paper",
 		metric: "40% faster complaint closure · 10% lower defect rates",
-		description: "I stepped into the product owner role for the rewrite of International Paper's customer complaints system, used by 6,000+ people across its mills and box plants. I owned the backlog and designed automated credit processing, with human-in-the-loop verification against production data before any credit is issued.",
+		description: "As product owner for the rewrite of International Paper's customer complaints system, used by 6,000+ people across its mills and box plants, I owned the backlog and designed automated credit processing, with human-in-the-loop verification against production data before any credit is issued.",
 	},
 	{
 		group: "Products at scale",
 		title: "Payment orchestration at Payoneer",
 		metric: "£250K recovered for a customer",
-		description: "I analysed millions of transactions on Payoneer's payment orchestration platform and found recoverable failures that a generic error-code mapping had marked as final. I corrected the mapping so more failed payments were retried through another acquirer, and turned the analysis into a conversion case study for sales. I also made smart routing and local payment methods roadmap priorities by redesigning the client survey and analysing the responses alongside years of RFP data I consolidated in BigQuery.",
+		description: "I analysed millions of transactions on Payoneer's payment orchestration platform and found recoverable failures that a generic error-code mapping had marked as final. I corrected the mapping so more failed payments were retried through another acquirer, and turned the analysis into a conversion case study for sales. I also redesigned the client survey and analysed the responses alongside years of RFP data I consolidated in BigQuery, which informed the product roadmap.",
 	},
 	{
 		group: "AI in production",
 		title: "R&D tax-credit evidence pipeline at Parity",
 		metric: "£280K in estimated reimbursable R&D costs · 160 hours of manual review replaced",
 		description: "I owned the evidence base for Parity's German R&D tax credit and translated the law into requirements and classification rules. I chose Claude as the classifier after a blind evaluation against Gemini, with a principal engineer reviewing the labels. I built an auditable seven-stage BigQuery pipeline that classified nearly 5,000 engineering items and modelled the qualifying R&D costs per person, project, and month.",
-	},
-	{
-		group: "AI in production",
-		title: "Events ROI pipeline at Parity",
-		metric: "Under a minute to analyse each attendee report, down from 30 minutes by hand",
-		description: "I designed Parity's events ROI framework, so every external event has a business case, visible spend, and recorded outcomes. I replaced three separate post-event requests with one form, joined the responses to actual spend and attendance data, and used Gemini to assess outcomes against cost. The Events team and Operations leadership now compare ROI across 47 external events in one dashboard.",
 	},
 	{
 		group: "Self-serve data",
@@ -51,12 +45,6 @@ export const additionalWork: WorkCard[] = [
 		title: "Workforce Planning Tool at Parity",
 		metric: "35 managers live · 150+ hours a year of manual planning work automated",
 		description: "I launched Parity's workforce planning product to move headcount and compensation planning off fragmented spreadsheets and into one governed process for managers and HR. I designed role-based access that inherits from the HRIS reporting hierarchy, so the product scales across the organisation without onboarding overhead and compensation data stays within each manager's remit. HR now reviews every compensation proposal in one place, and leaders plan exits and backfills against headcount data that refreshes nightly.",
-	},
-	{
-		group: "Build or buy",
-		title: "Polkadot publishing prototype at Parity",
-		metric: "In development · targeting zero engineering requests for website changes",
-		description: "I'm product owner for an in-house prototype that moves Parity's website onto Polkadot infrastructure, so the company's own site runs on the technology it builds. I first scoped a fully on-chain CMS, but my build-vs-buy analysis showed it would keep Comms dependent on engineering, and that a site served only on Polkadot would be invisible to search engines and LLMs. I re-scoped to a bought CMS for Comms and a reusable publishing layer that will host the site on Polkadot while keeping parity.io as its public address, so search engines and LLMs can still find it.",
 	},
 ];
 

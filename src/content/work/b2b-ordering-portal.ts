@@ -8,9 +8,9 @@ export const b2bOrderingPortal: CaseStudy = {
 	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, and it was projected at $10M in revenue over 5 years.",
 	summary: {
 		company: "International Paper, Memphis",
-		role: "Technical Business Analyst. I stepped into the product owner role for the backlog",
+		role: "Product Owner",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
-		team: "6 people in the company's first Scrum team: developers, a scrum master, the business's product owner, and me, with Security and Legal",
+		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
 		outcome: "30 enterprise customers live, $10M projected over 5 years, and still live today as IP GoBox",
 		skills: "Customer discovery, go-to-market, backlog ownership",
 	},
@@ -18,7 +18,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		description: "I led product ownership of International Paper's first B2B ordering portal, built at Amazon's request and still live today as IP GoBox. I ran discovery with Amazon's packaging buyers and inside sales reps, owned the backlog through an Amazon pilot, and led a staged rollout from a read-only MVP to self-service ordering.",
 		figures: [
 			{ value: "30", label: "enterprise customers live" },
-			{ value: "$10M", label: "projected revenue over 5 years" },
+			{ value: "$10M", label: "initial 5-year revenue" },
 		],
 	},
 	visuals: ["release-plan", "gobox-still"],
@@ -44,7 +44,7 @@ export const b2bOrderingPortal: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release, and ran sprint reviews. I also wrote the SLA, process flows, and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention, and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos. The commercial team wrote the business case and chose Amazon as the pilot customer, the developers built the product, and the business's product owner gave final sign-off." },
+				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release, and ran sprint reviews. I also wrote the SLA, process flows, and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention, and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos." },
 			],
 		},
 		{
@@ -56,7 +56,7 @@ export const b2bOrderingPortal: CaseStudy = {
 					items: [
 						"Prioritised a read-only MVP over waiting for full ordering, so customers could start using the portal while the hardest integration was finished.",
 						"Kept a human in the loop on every order when ordering went live, because a wrong order in a plant's system is hard to undo.",
-						"Cut the dashboards that the developers and I both wanted, since no customer had asked for them, and shipped a plain table with CSV export to protect the launch date.",
+						"Cut the dashboards that the engineers and I both wanted, since no customer had asked for them, and shipped a plain table with CSV export to protect the launch date.",
 						"Ran a three-month pilot with Amazon alone, and added their request for order history by ship-to location before opening the portal to other accounts.",
 					],
 				},
