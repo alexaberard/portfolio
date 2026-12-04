@@ -53,7 +53,7 @@ export const about = {
 	paragraphs: [
 		"In my first year at university, I was torn between my passion for writing and my desire for job security. Job security won out, and I switched my major to Management Information Systems. It was a hard transition at first, until I realised a coding language is still a language, and analysing data isn't so different from analysing a poem, because both involve spotting patterns and explaining what they mean.",
 		"Almost 10 years later, I've got the best of both worlds. As a product owner, the writer in me sits down with people, works out what they need, and puts it into words that engineering teams can build from. The analyst in me uses the data to decide what's worth building next and to show whether it worked (and, quite often, to build it myself).",
-		"I started in business intelligence at International Paper and stepped into product ownership of its first B2B ordering portal. Since then, I've shaped the payment orchestration roadmap at Payoneer, led product definition of SES's next-generation satellite customer portal, and now own AI and data for Parity Technologies' business teams.",
+		"I started in business intelligence at International Paper and led product ownership of its first B2B ordering portal. Since then, I've shaped the payment orchestration roadmap at Payoneer, led product definition of SES's next-generation satellite customer portal, and now own AI and data for Parity Technologies' business teams.",
 		"In 2026, I spoke on a Data Decoded panel in Manchester about AI, privacy, and Web3.",
 	],
 } as const;
