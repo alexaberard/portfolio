@@ -38,16 +38,14 @@ const person = {
 			<div class="hero">
 				<div>
 					<h1>{hero.headlineStart}{hero.headlineAccent}{hero.headlineEnd}</h1>
+					<p class="role">{site.roleLine}</p>
 					<p class="intro">{hero.intro}</p>
 					<div class="cta">
 						<a href="#work" class="btn btn-light">See my work</a>
 						<a href="/resume/" class="btn btn-outline">Resume</a>
 					</div>
 				</div>
-				<figure class="portrait">
-					<img class="face" src="/images/alexa-berard.webp" width="640" height="800" alt="Alexa Berard" fetchpriority="high" />
-					<figcaption class="role">{site.roleLine}</figcaption>
-				</figure>
+				<img class="face" src="/images/alexa-berard.webp" width="640" height="800" alt="Alexa Berard" fetchpriority="high" />
 			</div>
 			<div class="tiles" aria-label="Results">
 				{
