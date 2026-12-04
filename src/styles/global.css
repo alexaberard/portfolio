@@ -167,11 +167,12 @@ body { font-size: 17px; }
 .site-footer .foot a { text-decoration: underline; }
 
 /* ---------- Home page ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-top: 20px; }
-.hero .role { margin: 0 0 20px; font-size: 16px; color: var(--mint); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-top: 28px; }
+.hero .portrait { margin: 0; align-self: center; }
+.hero .role { margin: 14px 0 0; font-size: 15px; color: var(--mint); text-align: center; }
 .hero .intro { margin: 0 0 30px; max-width: 600px; font-size: 19px; color: #d4d4d8; }
 .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero .face { align-self: center; width: 100%; height: auto; aspect-ratio: 17 / 21; object-fit: cover; border-radius: 32px; display: block; }
+.hero .face { width: 100%; height: auto; aspect-ratio: 17 / 21; object-fit: cover; border-radius: 32px; display: block; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
 .tiles div { border-left: 1px solid rgba(255, 255, 255, 0.3); padding: 2px 32px; }
 .tiles div:first-child { border-left: 0; padding-left: 0; }
@@ -301,7 +302,9 @@ body { font-size: 17px; }
     .band { border-radius: 0 0 28px 28px; padding-bottom: 28px; }
     .site-nav a:not(.pill) { padding: 9px 8px; }
     .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 20px; }
-    .hero .face { max-width: 260px; border-radius: 24px; order: -1; }
+    .hero .portrait { order: -1; max-width: 260px; }
+    .hero .face { border-radius: 24px; }
+    .hero .role { text-align: left; }
     .band h1 { font-size: 46px; }
     .band.cs h1 { font-size: 40px; }
     .hero .intro { font-size: 17px; }

@@ -37,7 +37,6 @@ const person = {
 		<div class="wrap">
 			<div class="hero">
 				<div>
-					<p class="role">{site.roleLine}</p>
 					<h1>{hero.headlineStart}{hero.headlineAccent}{hero.headlineEnd}</h1>
 					<p class="intro">{hero.intro}</p>
 					<div class="cta">
@@ -45,7 +44,10 @@ const person = {
 						<a href="/resume/" class="btn btn-outline">Resume</a>
 					</div>
 				</div>
-				<img class="face" src="/images/alexa-berard.webp" width="640" height="800" alt="Alexa Berard" fetchpriority="high" />
+				<figure class="portrait">
+					<img class="face" src="/images/alexa-berard.webp" width="640" height="800" alt="Alexa Berard" fetchpriority="high" />
+					<figcaption class="role">{site.roleLine}</figcaption>
+				</figure>
 			</div>
 			<div class="tiles" aria-label="Results">
 				{
