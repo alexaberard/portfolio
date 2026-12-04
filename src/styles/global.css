@@ -246,14 +246,12 @@ body { font-size: 17px; }
 
 .fig { margin: 0; min-width: 0; }
 .sec > * { min-width: 0; }
-/* Every figure on a case-study page is a full-width panel. A screen sits centred in it, anchored to the top,
-   and runs off the bottom edge when it is tall. A diagram sits on a white card. */
-.heroimg, .bshot { border-radius: 32px; padding: 48px 48px 0; overflow: hidden; }
+/* Every figure on a case-study page is a full-width panel. A screen is shown whole and centred,
+   limited by its height when it is tall. A diagram sits on a white card. */
+.heroimg, .bshot { border-radius: 32px; padding: 48px; overflow: hidden; }
 .heroimg { margin-top: 40px; }
 .bshot { background: var(--soft); }
-.heroimg img, .bshot img { display: block; width: 100%; margin: 0 auto; height: auto; max-height: 560px; object-fit: cover; object-position: top left; border-radius: 14px 14px 0 0; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.6); }
-.heroimg.whole, .bshot.whole { padding-bottom: 48px; }
-.heroimg.whole img, .bshot.whole img { max-height: none; border-radius: 14px; }
+.heroimg img, .bshot img { display: block; width: auto; max-width: 100%; height: auto; max-height: 760px; margin: 0 auto; border-radius: 12px; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.6); }
 .heroimg.has-diagram, .bdiagram { padding: 28px; border-radius: 32px; }
 .bdiagram { background: var(--soft); }
 .diagram-card, .bdiagram .diagram-scroll { background: #ffffff; border-radius: 16px; padding: 24px; }
@@ -292,7 +290,7 @@ body { font-size: 17px; }
     .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .sec { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .sec .aside { max-width: none; margin-top: 4px; }
-    .heroimg { padding: 28px 28px 0; }
+    .heroimg { padding: 28px; }
     .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .contact p { max-width: 560px; }
     .cs-top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -324,12 +322,10 @@ body { font-size: 17px; }
     .contact { padding: 44px 0 36px; }
     .site-footer { border-radius: 28px 28px 0 0; margin-top: 56px; }
     .contact h2 { font-size: 36px; }
-    .heroimg, .heroimg.has-diagram { padding: 14px 14px 0; border-radius: 24px; margin-top: 24px; }
-    .heroimg.has-diagram { padding-bottom: 14px; }
+    .heroimg, .heroimg.has-diagram { padding: 14px; border-radius: 24px; margin-top: 24px; }
     .diagram-card, .bdiagram { padding: 12px; border-radius: 16px; }
-    .heroimg, .bshot { padding: 18px 18px 0; border-radius: 24px; }
-    .heroimg img, .bshot img { max-height: 300px; }
-    .heroimg.whole, .bshot.whole { padding-bottom: 18px; }
+    .heroimg, .bshot { padding: 18px; border-radius: 24px; }
+    .heroimg img, .bshot img { max-height: 520px; }
     .bdiagram .diagram-scroll { padding: 12px; }
     .sec { margin-top: 48px; }
     .sec h2 { font-size: 26px; }

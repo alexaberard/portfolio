@@ -26,8 +26,6 @@ if (visual.kind === "diagram") {
 }
 const loading = eager ? "eager" : "lazy";
 // A screen is never shown wider than its pixels allow on a high-resolution display.
-// A landscape screen is shown whole. A tall one shows its top part and runs off the bottom of the panel.
-const whole = visual.kind === "image" && visual.height / visual.width <= 0.8;
 const cap = visual.kind === "image" ? `max-width: ${Math.round(visual.width / 1.8)}px` : undefined;
 ---
 
@@ -53,7 +51,7 @@ const cap = visual.kind === "image" ? `max-width: ${Math.round(visual.width / 1.
 				</div>
 			)}
 			{variant === "hero" && visual.kind === "image" && (
-				<div class:list={["heroimg", colour, { whole }]}>
+				<div class:list={["heroimg", colour]}>
 					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" style={cap} />
 				</div>
 			)}
@@ -63,7 +61,7 @@ const cap = visual.kind === "image" ? `max-width: ${Math.round(visual.width / 1.
 				</div>
 			)}
 			{variant === "body" && visual.kind === "image" && (
-				<div class:list={["bshot", { whole }]}>
+				<div class="bshot">
 					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" style={cap} />
 				</div>
 			)}
