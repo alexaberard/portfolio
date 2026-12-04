@@ -51,7 +51,7 @@ export const sesCustomerPortal: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog and the product requirements, ran refinement and sprint demos, and led user acceptance testing. For two months I was also interim solution architect and led the portal's API and integration design." },
+				{ type: "p", text: "I owned the backlog and the product requirements, reviewed the screens with the UI designer in Figma, ran refinement and sprint demos, and led user acceptance testing. For two months I was also interim solution architect and led the portal's API and integration design." },
 			],
 		},
 		{
