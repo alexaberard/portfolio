@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import VisualFigure from "../../components/VisualFigure.astro";
-import type { Block, CaseStudy } from "../../content/types";
+import type { CaseStudy, Visual } from "../../content/types";
 import { caseStudies } from "../../content/work";
 import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
@@ -13,20 +13,24 @@ export const getStaticPaths: GetStaticPaths = () =>
 
 const { study } = Astro.props as { study: CaseStudy };
 
+// Diagrams and wide screens run the full width of the page. Tall screens sit in the text column.
+const isWide = (visual: Visual) => visual.kind === "diagram" || visual.width / visual.height > 1.8;
+
 const position = caseStudies.findIndex((item) => item.slug === study.slug);
 const next = caseStudies[(position + 1) % caseStudies.length] ?? study;
 const lastSection = study.sections[study.sections.length - 1]?.id;
 
-// A paragraph that follows the outcome tiles is shown beside them.
+// A paragraph that follows the outcome tiles is shown under the section heading.
 const sections = study.sections.map((section) => {
-	const groups: { block: Block; aside?: string }[] = [];
-	section.blocks.forEach((block, index) => {
-		const previous = section.blocks[index - 1];
-		if (block.type === "p" && previous?.type === "outcomes") return;
-		const following = section.blocks[index + 1];
-		groups.push({ block, aside: block.type === "outcomes" && following?.type === "p" ? following.text : undefined });
+	const asides: string[] = [];
+	const blocks = section.blocks.filter((block, index) => {
+		if (block.type === "p" && section.blocks[index - 1]?.type === "outcomes") {
+			asides.push(block.text);
+			return false;
+		}
+		return true;
 	});
-	return { ...section, groups, roomy: groups.some((group) => group.aside) };
+	return { ...section, blocks, asides };
 });
 
 const path = `/work/${study.slug}/`;
@@ -35,7 +39,6 @@ const summaryRows = [
 	["My role", study.summary.role],
 	["Timeline", study.summary.timeline],
 	["Team", study.summary.team],
-	["Outcome", study.summary.outcome],
 	["Skills", study.summary.skills],
 ];
 
@@ -56,18 +59,26 @@ const article = {
 	<div class="band cs">
 		<div class="wrap">
 			<p class="crumb"><a href="/#work">Work</a> / {study.company}</p>
-			<h1>{study.shortTitle}</h1>
-			<p class="result">{study.result}</p>
-			<dl class="sum">
-				{
-					summaryRows.map(([label, value]) => (
-						<div class:list={label === "Outcome" ? ["key", study.colour] : []}>
-							<dt>{label}</dt>
-							<dd>{value}</dd>
-						</div>
-					))
-				}
-			</dl>
+			<div class="cs-top">
+				<div>
+					<h1>{study.shortTitle}</h1>
+					<p class="result">{study.result}</p>
+					<p class:list={["outcome", study.colour]}>
+						<small>Outcome</small>
+						{study.summary.outcome}
+					</p>
+				</div>
+				<dl class="facts">
+					{
+						summaryRows.map(([label, value]) => (
+							<div>
+								<dt>{label}</dt>
+								<dd>{value}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
 		</div>
 	</div>
 
@@ -77,9 +88,12 @@ const article = {
 		{
 			sections.map((section) => (
 				<section id={section.id} class="sec">
-					<h2>{section.heading}</h2>
-					<div class:list={{ roomy: section.roomy }}>
-						{section.groups.map(({ block, aside }) => {
+					<div>
+						<h2>{section.heading}</h2>
+						{section.asides.map((text) => <p class="aside">{text}</p>)}
+					</div>
+					<div>
+						{section.blocks.map((block) => {
 							if (block.type === "p") return <p>{block.text}</p>;
 							if (block.type === "list")
 								return (
@@ -89,7 +103,7 @@ const article = {
 										))}
 									</ul>
 								);
-							const tiles = (
+							return (
 								<div class="out">
 									{block.items.map((item) => (
 										<div>
@@ -99,22 +113,14 @@ const article = {
 									))}
 								</div>
 							);
-							return aside ? (
-								<div class="outnote">
-									{tiles}
-									<p class="aside">{aside}</p>
-								</div>
-							) : (
-								tiles
-							);
 						})}
 						{study.bodyVisuals
-							.filter((entry) => entry.after === section.id && entry.visual.kind === "image")
+							.filter((entry) => entry.after === section.id && !isWide(entry.visual))
 							.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
 						{section.id === lastSection && <p class="note">{study.publicNote}</p>}
 					</div>
 					{study.bodyVisuals
-						.filter((entry) => entry.after === section.id && entry.visual.kind === "diagram")
+						.filter((entry) => entry.after === section.id && isWide(entry.visual))
 						.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
 				</section>
 			))

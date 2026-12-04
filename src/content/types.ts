@@ -58,8 +58,10 @@ export interface CaseStudy {
 		description: string;
 		figures: [Figure, Figure];
 	};
-	/** The visual on the home-page card and at the top of the case-study page. */
+	/** The visual at the top of the case-study page, and on the home-page card unless `cardVisual` is set. */
 	hero: Visual;
+	/** A smaller diagram drawn for the home-page card, used when the hero is a large diagram. */
+	cardVisual?: Visual;
 	/** Further visuals, each placed at the end of the section with this id. */
 	bodyVisuals: { after: string; visual: Visual }[];
 	readMinutes: number;

@@ -25,6 +25,7 @@ export const aiPortfolio: CaseStudy = {
 		],
 	},
 	hero: { kind: "diagram", name: "portfolio-review", alt: "Process diagram of the portfolio review. I mapped each department's processes, audited 115 live use cases against the map, shared adoption data with each owner, scored each one together on value, usage, and cost to maintain, prioritised every use case, and walked the AI community through the results. Each use case was then archived, merged, revived, or scaled.", caption: "How I reviewed the portfolio with each use case's owner." },
+	cardVisual: { kind: "diagram", name: "card-portfolio-review", alt: "Diagram of the portfolio review: 115 live use cases audited, almost half dormant, each scored with its owner on value, usage, and cost to maintain, then archived, merged, revived, or scaled.", caption: "" },
 	bodyVisuals: [
 		{ after: "what-happened", visual: { kind: "diagram", name: "roi-chart", alt: "Bar chart of return on AI spend in 2026: 0.8x in January, 1.25x mid-year, and 2.2x in November, against a break-even line at 1.0x and a target line at 3.0x.", caption: "Return on AI spend in 2026, counting only live, validated savings." } },
 	],
@@ -63,7 +64,6 @@ export const aiPortfolio: CaseStudy = {
 						"Shared each use case's adoption data with its owner, then prioritised every one on value, usage, and cost to maintain. I walked the community through the results before archiving, merging, or reviving each one.",
 						"Set conservative rules for the metric, so only validated savings count and freed-up time is discounted to 70%.",
 						"Counted every cost of AI, including tool spend, builder time, and hosting.",
-						"Measured engineering's savings for the first time, with anonymous surveys that subtract code-review time and a joint analysis with a senior engineering manager.",
 						"Set the AI tooling strategy. Gemini became the default because our data already lives in Google, I took Claude from business case to rollout for 10 power users, and we dropped ChatGPT.",
 						"Shifted the community from personal assistants to shared team agents through regular enablement sessions, with reusable skills that any agent can draw on.",
 					],
@@ -86,7 +86,7 @@ export const aiPortfolio: CaseStudy = {
 						{ lead: "AI governance:", text: "a policy for 250 staff, written with Legal and Security in line with the EU AI Act, that requires human oversight of every AI tool" },
 					],
 				},
-				{ type: "p", text: "The rise came from three places: more value from team agents and tools, lower spend on duplicate tools, and counting engineering's savings for the first time." },
+				{ type: "p", text: "The rise came from two places: more value from team agents and tools, and lower spend on duplicate tools." },
 			],
 		},
 		{

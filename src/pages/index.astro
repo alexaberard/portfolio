@@ -30,7 +30,7 @@ const person = {
 };
 ---
 
-<Layout markdown="/index.md" band>
+<Layout markdown="/index.md" band joinedFooter>
 	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
 	<div class="band">
@@ -82,7 +82,7 @@ const person = {
 								Read the case study
 							</a>
 						</div>
-						<VisualFigure visual={study.hero} variant="card" eager={index === 0} />
+						<VisualFigure visual={study.cardVisual ?? study.hero} variant="card" eager={index === 0} />
 					</article>
 				))
 			}
@@ -132,7 +132,10 @@ const person = {
 			</div>
 		</section>
 
-		<section id="contact" class="contact" aria-labelledby="contact-heading">
+	</div>
+
+	<section id="contact" class="contact" aria-labelledby="contact-heading">
+		<div class="wrap">
 			<h2 id="contact-heading">{contact.heading}</h2>
 			<div>
 				<p>{contact.text}</p>
@@ -142,6 +145,6 @@ const person = {
 					<a href="/resume/" class="btn btn-outline">Resume</a>
 				</div>
 			</div>
-		</section>
-	</div>
+		</div>
+	</section>
 </Layout>
