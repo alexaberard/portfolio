@@ -1,17 +1,22 @@
 ---
-import { nav, site } from "../data/site";
+import { contact, nav, site } from "../data/site";
 
-interface Props {
-	/** True on pages that do not end with a dark section, where the footer gets its own rounded top. */
-	solo?: boolean;
-}
-
-const { solo = false } = Astro.props;
 const resume = nav.find((link) => link.label === "Resume");
 ---
 
-<footer class:list={["site-footer", { solo }]}>
-	<div class="wrap">
+<footer class="site-footer">
+	<section id="contact" class="contact" aria-labelledby="contact-heading">
+		<div class="wrap">
+			<h2 id="contact-heading">{contact.heading}</h2>
+			<p>{contact.text}</p>
+			<div class="cta">
+					<a href={`mailto:${site.email}`} class="btn btn-light" style="word-break: break-all">{site.email}</a>
+					<a href={site.linkedin} target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+					{resume && <a href={resume.href} class="btn btn-outline">Resume</a>}
+			</div>
+		</div>
+	</section>
+	<div class="wrap foot">
 		<div>
 			<p>
 				{site.location} · <a href={`mailto:${site.email}`}>Email</a> · <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>{resume && (

@@ -25,8 +25,8 @@ if (visual.kind === "diagram") {
 	svg = file.replace("<svg ", `<svg role="img" aria-label="${escapeAttribute(visual.alt)}" `);
 }
 const loading = eager ? "eager" : "lazy";
-// In a section, a diagram or a wide screen runs the full width of the page. A tall screen sits in the text column.
-const wide = visual.kind === "diagram" || visual.width / visual.height > 1.8;
+// A screen is never shown wider than its pixels allow on a high-resolution display.
+const cap = visual.kind === "image" ? `max-width: ${Math.round(visual.width / 1.8)}px` : undefined;
 ---
 
 {
@@ -42,7 +42,7 @@ const wide = visual.kind === "diagram" || visual.width / visual.height > 1.8;
 }
 {
 	variant !== "card" && (
-		<figure class:list={["fig", { wide: variant === "body" && wide }]}>
+		<figure class:list={["fig", { wide: variant === "body" }]}>
 			{variant === "hero" && visual.kind === "diagram" && (
 				<div class:list={["heroimg", "has-diagram", colour]}>
 					<div class="diagram-card">
@@ -52,7 +52,7 @@ const wide = visual.kind === "diagram" || visual.width / visual.height > 1.8;
 			)}
 			{variant === "hero" && visual.kind === "image" && (
 				<div class:list={["heroimg", colour]}>
-					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" />
+					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" style={cap} />
 				</div>
 			)}
 			{variant === "body" && visual.kind === "diagram" && (
@@ -62,7 +62,7 @@ const wide = visual.kind === "diagram" || visual.width / visual.height > 1.8;
 			)}
 			{variant === "body" && visual.kind === "image" && (
 				<div class="bshot">
-					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" />
+					<img src={visual.src} width={visual.width} height={visual.height} alt={visual.alt} loading={loading} decoding="async" style={cap} />
 				</div>
 			)}
 			<figcaption class="cap">

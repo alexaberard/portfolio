@@ -2,7 +2,7 @@
 import VisualFigure from "../components/VisualFigure.astro";
 import { about, additionalWork, additionalWorkHeading, shortBio, stats, timeline } from "../content/home";
 import { caseStudies } from "../content/work";
-import { contact, hero, knowsAbout, site } from "../data/site";
+import { hero, knowsAbout, site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
 export const prerender = true;
@@ -30,7 +30,7 @@ const person = {
 };
 ---
 
-<Layout markdown="/index.md" band joinedFooter>
+<Layout markdown="/index.md" band>
 	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
 	<div class="band">
@@ -133,18 +133,4 @@ const person = {
 		</section>
 
 	</div>
-
-	<section id="contact" class="contact" aria-labelledby="contact-heading">
-		<div class="wrap">
-			<h2 id="contact-heading">{contact.heading}</h2>
-			<div>
-				<p>{contact.text}</p>
-				<div class="cta">
-					<a href={`mailto:${site.email}`} class="btn btn-light" style="word-break: break-all">{site.email}</a>
-					<a href={site.linkedin} target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
-					<a href="/resume/" class="btn btn-outline">Resume</a>
-				</div>
-			</div>
-		</div>
-	</section>
 </Layout>

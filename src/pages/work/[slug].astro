@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import VisualFigure from "../../components/VisualFigure.astro";
-import type { CaseStudy, Visual } from "../../content/types";
+import type { CaseStudy } from "../../content/types";
 import { caseStudies } from "../../content/work";
 import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
@@ -12,9 +12,6 @@ export const getStaticPaths: GetStaticPaths = () =>
 	caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
 
 const { study } = Astro.props as { study: CaseStudy };
-
-// Diagrams and wide screens run the full width of the page. Tall screens sit in the text column.
-const isWide = (visual: Visual) => visual.kind === "diagram" || visual.width / visual.height > 1.8;
 
 const position = caseStudies.findIndex((item) => item.slug === study.slug);
 const next = caseStudies[(position + 1) % caseStudies.length] ?? study;
@@ -114,13 +111,10 @@ const article = {
 								</div>
 							);
 						})}
-						{study.bodyVisuals
-							.filter((entry) => entry.after === section.id && !isWide(entry.visual))
-							.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
 						{section.id === lastSection && <p class="note">{study.publicNote}</p>}
 					</div>
 					{study.bodyVisuals
-						.filter((entry) => entry.after === section.id && isWide(entry.visual))
+						.filter((entry) => entry.after === section.id)
 						.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
 				</section>
 			))

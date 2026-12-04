@@ -16,11 +16,9 @@ interface Props {
 	markdown?: string;
 	/** Set on pages that open with the dark top section, so the header joins it. */
 	band?: boolean;
-	/** Set on pages that end with a dark section, so the footer joins it. */
-	joinedFooter?: boolean;
 }
 
-const { title, description = site.description, path = "/", noindex = false, markdown, band = false, joinedFooter = false } = Astro.props;
+const { title, description = site.description, path = "/", noindex = false, markdown, band = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Product Owner and Product Manager, AI and data products`;
 const canonical = new URL(path, site.url).href;
 ---
@@ -69,6 +67,6 @@ const canonical = new URL(path, site.url).href;
 		<main id="main" class="flex-1">
 			<slot />
 		</main>
-		<Footer solo={!joinedFooter} />
+		<Footer />
 	</body>
 </html>

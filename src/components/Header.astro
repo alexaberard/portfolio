@@ -14,7 +14,7 @@ const { solo = false } = Astro.props;
 		<a href="/" class="site-name">{site.name}</a>
 		<nav aria-label="Main" class="site-nav">
 			{nav.map((link) => <a href={link.href}>{link.label}</a>)}
-			<a href="/#contact" class="pill">Contact</a>
+			<a href="#contact" class="pill">Contact</a>
 		</nav>
 	</div>
 </header>
