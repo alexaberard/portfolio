@@ -19,12 +19,7 @@ const resume = nav.find((link) => link.label === "Resume");
 	<div class="wrap foot">
 		<div>
 			<p>
-				{site.location} · <a href={`mailto:${site.email}`}>Email</a> · <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>{resume && (
-					<>
-						{" · "}
-						<a href={resume.href}>Resume</a>
-					</>
-				)} · Last updated {site.lastUpdated}
+				{site.location} · Last updated {site.lastUpdated}
 			</p>
 			<p>This site counts page views without cookies and doesn't track individuals.</p>
 		</div>
