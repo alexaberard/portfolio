@@ -8,20 +8,20 @@ export const b2bOrderingPortal: CaseStudy = {
 	shortTitle: "First B2B ordering portal",
 	company: "International Paper",
 	colour: "peach",
-	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in initial 5-year revenue.",
+	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in 5-year revenue forecast at launch.",
 	summary: {
 		company: "International Paper, Memphis",
-		role: "Product Owner",
+		role: "Product owner on the scrum team (job title: Technical Business Analyst)",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
 		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
-		outcome: "30 enterprise customers live, $10M initial 5-year revenue, and still live today as IP GoBox",
+		outcome: "30 enterprise customers live, $10M 5-year revenue forecast at launch, and still live today as IP GoBox",
 		skills: "Customer discovery, go-to-market, backlog ownership",
 	},
 	card: {
 		description: "I led product ownership of International Paper's first B2B ordering portal, built at Amazon's request and still live today as IP GoBox. I ran discovery with Amazon's packaging buyers and inside sales reps, owned the backlog through an Amazon pilot, and led a staged rollout from a read-only MVP to self-service ordering.",
 		figures: [
 			{ value: "30", label: "enterprise customers live" },
-			{ value: "$10M", label: "initial 5-year revenue" },
+			{ value: "$10M", label: "5-year revenue forecast at launch" },
 		],
 	},
 	hero: { kind: "image", src: "/images/ip-gobox-cart-1920.webp", width: 1920, height: 850, alt: "The IP GoBox order screen, with delivery date, PO number, and order quantities for two products", caption: "IP GoBox today, from International Paper's", source: { label: "public product demo", href: "https://www.internationalpaper.com/packaging-services/gobox" } },
@@ -78,7 +78,7 @@ export const b2bOrderingPortal: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "30 enterprise customers", text: "had logged in or ordered by May 2021, counted from my usage reporting" },
-						{ lead: "$10M", text: "initial 5-year revenue" },
+						{ lead: "$10M", text: "in 5-year revenue forecast at launch, based on customers' ordering history and their migration to the portal" },
 						{ lead: "Adoption in stages:", text: "customers used the stock check first and kept their rep for orders, then ordering grew steadily once the human check came off" },
 						{ lead: "Still live:", text: "International Paper was promoting the portal as IP GoBox in November 2025, four years after I left" },
 					],

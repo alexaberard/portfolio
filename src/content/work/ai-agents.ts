@@ -44,7 +44,7 @@ export const aiAgents: CaseStudy = {
 			heading: "The decision",
 			blocks: [
 				{ type: "p", text: "Most of the potential time savings came from confidential processes, and so did most of the compliance risk. I could keep agents on low-risk drafting tasks, or let them work with confidential data under strict controls." },
-				{ type: "p", text: "I chose the second option and built the controls into the data layer and the workflow, so they don't depend on the prompt. An agent only receives the fields approved for it, and it acts as the person who asked. A named person checks what it produces, and the agent says when it doesn't know." },
+				{ type: "p", text: "I chose the second option and built the controls into the data layer and the workflow, so they don't depend on the prompt. Legal and Security's concern was agents reaching personal data, and we settled it together with two controls: an agent only receives the fields approved for it, and it acts as the person who asked. A named person checks what it produces, and the agent says when it doesn't know." },
 			],
 		},
 		{
@@ -61,7 +61,7 @@ export const aiAgents: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Built an MCP server on Cloud Run that sits in front of our data platform. Any agent can use it to read approved org fields, such as team, manager, location, and start date, but never pay or personal data. The server is read-only and registered in Asana as a custom app with OAuth 2.0, and every request runs as the person who triggered the agent.",
+						"Built an MCP server on Cloud Run that sits in front of our data platform. Any agent can use it to read approved org fields, such as team, manager, location, and start date, but never pay or personal data. The server is read-only and registered in Asana as a custom app with OAuth 2.0. Every request runs as the person who triggered the agent and is logged.",
 						"Built a gateway between Google Workspace and Claude. It skips files labelled restricted and sends everything else through Google's data loss prevention service, which removes sensitive values before the model sees them.",
 						"Ran discovery with the People Partner who owns the team-lead calls. From that, I designed four agents: one sets up each new lead, one writes a brief the day before each call, one structures the notes afterwards, and one writes the weekly report.",
 						"Used the right tool for each part of the job. Fixed steps stay as rules, stable documents are retrieved at run time (RAG), live records come through the MCP server, and repeated procedures become shared skills, like Parity's writing style. In the events pipeline, for example, rules match event names first, Gemini only sees the names the rules can't place, and code checks every match it makes.",
