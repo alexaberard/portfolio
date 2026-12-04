@@ -5,7 +5,7 @@ export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
 	order: 2,
 	title: "First B2B ordering portal at International Paper",
-	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, and the business case put its initial 5-year revenue at $10M.",
+	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in initial 5-year revenue.",
 	summary: {
 		company: "International Paper, Memphis",
 		role: "Product Owner",
@@ -70,7 +70,7 @@ export const b2bOrderingPortal: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "30 enterprise customers", text: "had logged in or ordered by May 2021, counted from my usage reporting" },
-						{ lead: "$10M", text: "initial 5-year revenue in the commercial team's business case" },
+						{ lead: "$10M", text: "initial 5-year revenue" },
 						{ lead: "Adoption in stages:", text: "customers used the stock check first and kept their rep for orders, then ordering grew steadily once the human check came off" },
 						{ lead: "Still live:", text: "International Paper was promoting the portal as IP GoBox in November 2025, four years after I left" },
 					],

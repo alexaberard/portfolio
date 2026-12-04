@@ -146,10 +146,10 @@ const h2 = "margin: 0; font-family: var(--font-heading); font-size: 40px; line-h
 									<span class="work-title">{card.title}</span>
 									<span class="work-metric">{card.metric}</span>
 								</summary>
-								<div class="work-body">
-									<p style="margin: 0; max-width: 700px; color: var(--body)">{card.description}</p>
+								<div class={Visual ? "work-body work-body-split" : "work-body"}>
+									<p>{card.description}</p>
 									{Visual && (
-										<div style="max-width: 560px">
+										<div>
 											<Visual />
 										</div>
 									)}
@@ -248,10 +248,32 @@ const h2 = "margin: 0; font-family: var(--font-heading); font-size: 40px; line-h
 		font-size: 15px;
 		color: var(--body);
 	}
+	.work-row summary:focus {
+		outline: none;
+	}
+	.work-row summary:focus-visible {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+	.work-row[open] .work-title {
+		color: var(--primary);
+	}
+	/* Open row: a panel with the text on the left and any visual on the right. */
 	.work-body {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		padding: 0 0 24px;
+		background: var(--card);
+		border-radius: 16px;
+		padding: 24px;
+		margin: 0 0 24px;
+	}
+	.work-body p {
+		margin: 0;
+		max-width: 700px;
+		color: var(--body);
+	}
+	.work-body-split {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		gap: 24px 40px;
+		align-items: start;
 	}
 </style>
