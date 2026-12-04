@@ -5,23 +5,31 @@ export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
 	order: 2,
 	title: "First B2B ordering portal at International Paper",
-	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, and it was projected at $10M in revenue over 5 years.",
+	shortTitle: "First B2B ordering portal",
+	company: "International Paper",
+	colour: "peach",
+	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in initial 5-year revenue.",
 	summary: {
 		company: "International Paper, Memphis",
-		role: "Technical Business Analyst. I stepped into the product owner role for the backlog",
+		role: "Product Owner",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
-		team: "6 people in the company's first Scrum team: developers, a scrum master, the business's product owner and me, with Security and Legal",
-		outcome: "30 enterprise customers live, $10M projected over 5 years, and still live today as IP GoBox",
+		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
+		outcome: "30 enterprise customers live, $10M initial 5-year revenue, and still live today as IP GoBox",
 		skills: "Customer discovery, go-to-market, backlog ownership",
 	},
 	card: {
 		description: "I led product ownership of International Paper's first B2B ordering portal, built at Amazon's request and still live today as IP GoBox. I ran discovery with Amazon's packaging buyers and inside sales reps, owned the backlog through an Amazon pilot, and led a staged rollout from a read-only MVP to self-service ordering.",
 		figures: [
 			{ value: "30", label: "enterprise customers live" },
-			{ value: "$10M", label: "projected revenue over 5 years" },
+			{ value: "$10M", label: "initial 5-year revenue" },
 		],
 	},
-	visuals: ["release-plan", "gobox-still"],
+	hero: { kind: "image", src: "/images/ip-gobox-cart-1920.webp", width: 1920, height: 850, alt: "The IP GoBox order screen, with delivery date, PO number, and order quantities for two products", caption: "IP GoBox today, from International Paper's", source: { label: "public product demo", href: "https://www.internationalpaper.com/packaging-services/gobox" } },
+	bodyVisuals: [
+		{ after: "context", visual: { kind: "image", src: "/images/ip-gobox-inventory-1920.webp", width: 1920, height: 730, alt: "The IP GoBox inventory screen, with filters and a table of current inventory on hand, unit counts, last ordered dates, and next order quantities", caption: "Checking stock in IP GoBox today, from International Paper's", source: { label: "public product demo", href: "https://www.internationalpaper.com/packaging-services/gobox" } } },
+		{ after: "the-decision", visual: { kind: "diagram", name: "release-plan", alt: "Release plan in three stages. Stage 1 is a read-only MVP where customers check stock and track orders. Stage 2 is ordering with a person checking each order. A release gate of 8 weeks of orders written back with no errors leads to stage 3, self-service ordering. Access moved from a three-month pilot with Amazon alone to other enterprise accounts and then 30 enterprise customers by May 2021.", caption: "The staged rollout, from a read-only MVP to self-service ordering." } },
+		{ after: "what-happened", visual: { kind: "image", src: "/images/ip-gobox-orders-1920.webp", width: 1920, height: 912, alt: "The IP GoBox orders screen, a table of orders with status, due date, location, item, purchase order, and quantities ordered and shipped", caption: "Tracking orders in IP GoBox today, from International Paper's", source: { label: "public product demo", href: "https://www.internationalpaper.com/packaging-services/gobox" } } },
+	],
 	readMinutes: 3,
 	updated: "2026-12",
 	sections: [
@@ -44,7 +52,7 @@ export const b2bOrderingPortal: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release and ran sprint reviews. I also wrote the SLA, process flows and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos. The commercial team wrote the business case and chose Amazon as the pilot customer, the developers built the product, and the business's product owner gave final sign-off." },
+				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release, and ran sprint reviews. I also wrote the SLA, process flows, and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention, and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos." },
 			],
 		},
 		{
@@ -56,7 +64,7 @@ export const b2bOrderingPortal: CaseStudy = {
 					items: [
 						"Prioritised a read-only MVP over waiting for full ordering, so customers could start using the portal while the hardest integration was finished.",
 						"Kept a human in the loop on every order when ordering went live, because a wrong order in a plant's system is hard to undo.",
-						"Cut the dashboards that the developers and I both wanted, since no customer had asked for them, and shipped a plain table with CSV export to protect the launch date.",
+						"Cut the dashboards that the engineers and I both wanted, since no customer had asked for them, and shipped a plain table with CSV export to protect the launch date.",
 						"Ran a three-month pilot with Amazon alone, and added their request for order history by ship-to location before opening the portal to other accounts.",
 					],
 				},
@@ -70,7 +78,7 @@ export const b2bOrderingPortal: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "30 enterprise customers", text: "had logged in or ordered by May 2021, counted from my usage reporting" },
-						{ lead: "$10M in revenue", text: "projected over 5 years in the commercial team's business case" },
+						{ lead: "$10M", text: "initial 5-year revenue" },
 						{ lead: "Adoption in stages:", text: "customers used the stock check first and kept their rep for orders, then ordering grew steadily once the human check came off" },
 						{ lead: "Still live:", text: "International Paper was promoting the portal as IP GoBox in November 2025, four years after I left" },
 					],

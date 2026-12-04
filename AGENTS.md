@@ -66,7 +66,7 @@ A server you did not start in background mode cannot be managed this way (`astro
 ├── src/
 │   ├── components/
 │   │   ├── ui/             shadcn/ui components (generated; see conventions)
-│   │   ├── visuals/        One component per diagram or screenshot; wording and alt text are approved copy
+│   │   ├── VisualFigure.astro  Shows a diagram (src/visuals/*.svg) or product screen on a card or case-study page
 │   │   ├── Header.astro    Site header and navigation (no JavaScript)
 │   │   └── Footer.astro    Site footer: contact links, last updated, privacy line
 │   ├── content/            Approved page copy as typed data: home.ts, resume.ts, work/*.ts (one per case study), types.ts
@@ -135,11 +135,11 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 ### Styling
 
 - Tailwind v4: there is **no `tailwind.config.js`**. Customise the theme with `@theme` in `src/styles/global.css`.
-- Use the shadcn **semantic tokens** (`bg-background`, `text-foreground`, `text-muted-foreground`, `bg-card`, `border`, `bg-muted`, and so on) rather than hardcoded colours like `bg-slate-900`. That keeps light and dark themes working.
-- The site is light by default and follows the visitor's system setting for dark mode (`prefers-color-scheme`). Both palettes are CSS variables in `src/styles/global.css`; there is no `.dark` class and no theme toggle. Tailwind's `dark:` variant is media-based.
-- Site-specific tokens sit beside the shadcn ones: `bg-paper` (tinted section), `bg-band` with `text-band-foreground` and `text-band-muted` (dark sections), `text-body` (reading text), `bg-accent-soft`. `primary` is the indigo accent.
-- Fonts are self-hosted with Fontsource: Inter (`font-sans`) for text and Space Grotesk (`font-heading`) for headings.
-- The page sections and the visuals in `src/components/visuals/` carry the approved design as inline styles that read the same tokens (`var(--primary)`, `var(--paper)`, `var(--band)` and so on). Keep to the tokens there too: a hard-coded colour breaks dark mode. Tailwind's reset applies, so links and lists need their underline or bullets set explicitly.
+- The site has one light theme: white pages, charcoal (`--ink`) top sections, and five pastel card colours (`--lilac`, `--peach`, `--sky`, `--mint`, `--butter`). There is no dark mode. All tokens are CSS variables in `src/styles/global.css`.
+- The shadcn semantic tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border`, and so on) are mapped to the same palette. `primary` is charcoal.
+- The typeface is DM Sans, served from `public/fonts/` under the SIL Open Font License (`font-sans` and `font-heading` both point to it).
+- Page layout lives in plain classes in `src/styles/global.css` (`.band`, `.card`, `.work-row`, `.sec`, and so on), not in inline styles. Tailwind's reset applies, so links and lists need their underline or bullets set explicitly.
+- Diagrams are SVG files in `src/visuals/`, inlined by `src/components/VisualFigure.astro` so their text uses the site typeface. Their wording, captions, and alt text are approved copy. Each case study names its visuals in `hero` and `bodyVisuals`.
 - A visual can be re-skinned by its wrapper with `--visual-bg` and `--visual-chip` (the case-study header does this).
 - Merge conditional classes with `cn()` from `cn` (re-exported by `@/lib/utils`).
 

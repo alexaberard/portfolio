@@ -1,30 +1,11 @@
 ---
-import AgentJourney from "../components/visuals/AgentJourney.astro";
-import CreditFlow from "../components/visuals/CreditFlow.astro";
-import GoBoxStill from "../components/visuals/GoBoxStill.astro";
-import PortfolioReview from "../components/visuals/PortfolioReview.astro";
-import SocialListeningScreen from "../components/visuals/SocialListeningScreen.astro";
-import WorkforcePlanningScreen from "../components/visuals/WorkforcePlanningScreen.astro";
+import VisualFigure from "../components/VisualFigure.astro";
 import { about, additionalWork, additionalWorkHeading, shortBio, stats, timeline } from "../content/home";
 import { caseStudies } from "../content/work";
-import { contact, hero, knowsAbout, site } from "../data/site";
+import { hero, knowsAbout, site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
 export const prerender = true;
-
-// The visual on each home-page card, by case-study slug.
-const cardVisuals: Record<string, any> = {
-	"ai-portfolio": PortfolioReview,
-	"b2b-ordering-portal": GoBoxStill,
-	"social-listening": SocialListeningScreen,
-	"ai-agents": AgentJourney,
-};
-
-// Visuals shown inside an Additional work card when "What I did" is open, by card title.
-const workVisuals: Record<string, any> = {
-	"Complaints system rewrite at International Paper": CreditFlow,
-	"Workforce Planning Tool at Parity": WorkforcePlanningScreen,
-};
 
 // The first sentence of the About text is set larger than the rest.
 const firstParagraph = about.paragraphs[0] ?? "";
@@ -47,160 +28,111 @@ const person = {
 	sameAs: [site.linkedin],
 	knowsAbout,
 };
-
-const wrap = "max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box";
-const h2 = "margin: 0; font-family: var(--font-heading); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em";
 ---
 
-<Layout description={shortBio} markdown="/index.md">
+<Layout markdown="/index.md" band>
 	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
-	<section style="background: var(--paper)">
-		<div style={`${wrap}; padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center`}>
-			<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-				<h1 style="margin: 0; font-family: var(--font-heading); font-size: clamp(38px, 6vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em">
-					{hero.headlineStart}<span style="color: var(--primary)">{hero.headlineAccent}</span>{hero.headlineEnd}
-				</h1>
-				<p style="margin: 0; font-size: 15px; color: var(--muted-foreground)">{site.roleLine}</p>
-				<p style="margin: 0; font-size: 18px; color: var(--body); max-width: 640px">{hero.intro}</p>
-				<div style="display: flex; flex-wrap: wrap; gap: 12px">
-					<a href="#work" style="text-decoration: none; padding: 12px 22px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-weight: 600">See my work</a>
-					<a href="/resume/" style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--foreground); font-weight: 600">Resume</a>
-				</div>
-			</div>
-			<div style="flex: 1 1 240px; max-width: 320px; position: relative; padding: 0 0 18px 18px; box-sizing: border-box">
-				<div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; right: 18px; top: 18px; border-radius: 24px; background: var(--primary)"></div>
-				<img
-					src="/images/alexa-berard.webp"
-					width="640"
-					height="800"
-					alt="Alexa Berard"
-					fetchpriority="high"
-					style="position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px"
-				/>
-			</div>
-		</div>
-	</section>
-
-	<section aria-label="Results" style="background: var(--band)">
-		<div style={`${wrap}; padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 36px 40px`}>
-			{
-				stats.map((stat) => (
-					<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
-						<span aria-hidden="true" style="width: 32px; height: 4px; border-radius: 2px; background: var(--band-foreground); opacity: 0.5" />
-						<p style="margin: 0; font-family: var(--font-heading); font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--band-foreground)">
-							{stat.value}
-						</p>
-						<p style="margin: 0; font-size: 15px; color: var(--band-muted)">{stat.label}</p>
+	<div class="band">
+		<div class="wrap">
+			<div class="hero">
+				<div>
+					<h1>{hero.headlineStart}{hero.headlineAccent}{hero.headlineEnd}</h1>
+					<p class="intro">{hero.intro}</p>
+					<div class="cta">
+						<a href="#work" class="btn btn-light">See my work</a>
+						<a href="/resume/" class="btn btn-outline">Resume</a>
 					</div>
-				))
-			}
-		</div>
-	</section>
-
-	<section id="work" style={`${wrap}; padding-top: 88px; display: flex; flex-direction: column; gap: 72px`}>
-		<h2 style={h2}>Case studies</h2>
-		{
-			caseStudies.map((study, index) => {
-				const Visual = cardVisuals[study.slug];
-				return (
-					<article style="display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center">
-						<div style={`flex: 1 1 380px; min-width: 0; ${index % 2 === 1 ? "order: 2" : ""}`}>
-							{Visual && <Visual />}
+				</div>
+				<figure class="portrait">
+					<img class="face" src="/images/alexa-berard.webp" width="640" height="800" alt="Alexa Berard" fetchpriority="high" />
+					<figcaption class="role">{site.roleLine}</figcaption>
+				</figure>
+			</div>
+			<div class="tiles" aria-label="Results">
+				{
+					stats.map((stat) => (
+						<div>
+							<b>{stat.value}</b>
+							<span>{stat.label}</span>
 						</div>
-						<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
-							<h3 style="margin: 0; font-family: var(--font-heading); font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">
-								{study.title}
-							</h3>
-							<p style="margin: 0; color: var(--body)">{study.card.description}</p>
-							<div style="display: flex; flex-wrap: wrap; gap: 10px; align-self: stretch">
+					))
+				}
+			</div>
+		</div>
+	</div>
+
+	<div class="wrap">
+		<section id="work" aria-labelledby="work-heading" style="scroll-margin-top: 24px">
+			<h2 id="work-heading" class="page-h2">Case studies</h2>
+			{
+				caseStudies.map((study, index) => (
+					<article class:list={["card", study.colour, { last: index === caseStudies.length - 1 }]}>
+						<div>
+							<p class="co">{study.company}</p>
+							<h3>{study.shortTitle}</h3>
+							<p class="d">{study.card.description}</p>
+							<div class="figs">
 								{study.card.figures.map((figure) => (
-									<div style="flex: 1 1 150px; background: var(--paper); border-radius: 14px; padding: 14px 16px">
-										<p style="margin: 0; font-family: var(--font-heading); font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">
-											{figure.value}
-										</p>
-										<p style="margin: 4px 0 0; font-size: 13px; color: var(--body); line-height: 1.4">{figure.label}</p>
+									<div>
+										<b>{figure.value}</b>
+										<span>{figure.label}</span>
 									</div>
 								))}
 							</div>
-							<a href={`/work/${study.slug}/`} style="font-weight: 600; padding: 10px 0; color: var(--primary); text-decoration: underline; text-underline-offset: 3px" aria-label={`Read the case study: ${study.title}`}>
+							<a href={`/work/${study.slug}/`} class="go" aria-label={`Read the case study: ${study.title}`}>
 								Read the case study
 							</a>
 						</div>
+						<VisualFigure visual={study.cardVisual ?? study.hero} variant="card" eager={index === 0} />
 					</article>
-				);
-			})
-		}
-	</section>
+				))
+			}
+		</section>
 
-	<section style="background: var(--paper); margin-top: 88px">
-		<div style={`${wrap}; padding-top: 72px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px`}>
-			<h2 style={h2}>{additionalWorkHeading}</h2>
-			<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start">
-				{
-					additionalWork.map((card) => {
-						const Visual = workVisuals[card.title];
-						return (
-							<article style="border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; background: var(--card)">
-								<h3 style="margin: 0; font-family: var(--font-heading); font-size: 19px; line-height: 1.3; font-weight: 600">{card.title}</h3>
-								<p style="margin: 0; font-size: 15px; color: var(--body)">{card.metric}</p>
-								<details>
-									<summary style="font-size: 15px; font-weight: 600; padding: 8px 0 0; cursor: pointer">What I did</summary>
-									<p style="margin: 8px 0 0; font-size: 15px; color: var(--body)">{card.description}</p>
-									{Visual && (
-										<div style="margin-top: 10px">
-											<Visual />
-										</div>
-									)}
-								</details>
-							</article>
-						);
-					})
-				}
-			</div>
-		</div>
-	</section>
+		<section aria-labelledby="more-heading">
+			<h2 id="more-heading" class="page-h2">{additionalWorkHeading}</h2>
+			{
+				additionalWork.map((card) => (
+					<article class="work-row">
+						<div>
+							<h3>{card.title}</h3>
+							<p class="c">{card.company}</p>
+						</div>
+						<p class="d">{card.description}</p>
+						<div class="num">
+							<p class="f">{card.figure.value}</p>
+							<p class="l">{card.figure.label}</p>
+							<p class="m2">{card.second}</p>
+						</div>
+					</article>
+				))
+			}
+		</section>
 
-	<section id="about" style={`${wrap}; padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 40px 72px`}>
-		<div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 24px">
-			<h2 style={h2}>{about.heading}</h2>
-			<ol style="list-style: none; margin: 0; padding: 0">
-				{
-					timeline.map((entry, index) => (
-						<li style="display: flex; gap: 14px">
-							<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
-								<span style="width: 12px; height: 12px; border-radius: 50%; background: var(--primary); margin-top: 6px; flex: 0 0 auto" />
-								<span style={`flex: 1; width: 2px; background: ${index === timeline.length - 1 ? "transparent" : "var(--border)"}`} />
-							</div>
-							<div style="padding-bottom: 18px">
-								<p style="margin: 0; font-size: 12px; color: var(--muted-foreground)">{entry.years}</p>
-								<p style="margin: 0; font-weight: 600; font-size: 15px">{entry.company}</p>
-								<p style="margin: 0; font-size: 13px; color: var(--body)">{entry.roles}</p>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-		</div>
-		<div style="flex: 999 1 460px; min-width: 0; max-width: 660px; font-size: 17px; color: var(--body); display: flex; flex-direction: column; gap: 16px">
-			<p style="margin: 0; font-family: var(--font-heading); font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--foreground)">{aboutLead}</p>
-			{aboutRest.map((text) => <p style="margin: 0">{text}</p>)}
-		</div>
-	</section>
-
-	<section id="contact" style="background: var(--band)">
-		<div style={`${wrap}; padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 28px 72px; align-items: center`}>
-			<h2 style="margin: 0; flex: 1 1 240px; font-family: var(--font-heading); font-size: 48px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--band-foreground)">
-				{contact.heading}
-			</h2>
-			<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-				<p style="margin: 0; font-size: 18px; color: var(--band-muted); max-width: 600px">{contact.text}</p>
-				<div style="display: flex; flex-wrap: wrap; gap: 12px">
-					<a href={`mailto:${site.email}`} style="text-decoration: none; padding: 12px 22px; border-radius: 10px; background: var(--band-foreground); color: var(--band); font-weight: 600; word-break: break-all">{site.email}</a>
-					<a href={site.linkedin} style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--band-foreground); color: var(--band-foreground); font-weight: 600">LinkedIn</a>
-					<a href="/resume/" style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--band-foreground); color: var(--band-foreground); font-weight: 600">Resume</a>
+		<section id="about" aria-labelledby="about-heading" style="scroll-margin-top: 24px">
+			<h2 id="about-heading" class="page-h2">{about.heading}</h2>
+			<div class="about">
+				<ol class="tl">
+					{
+						timeline.map((entry) => (
+							<li>
+								<i aria-hidden="true" />
+								<div>
+									<small>{entry.years}</small>
+									<b>{entry.company}</b>
+									<span>{entry.roles}</span>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+				<div class="story">
+					<p class="lead">{aboutLead}</p>
+					{aboutRest.map((text) => <p>{text}</p>)}
 				</div>
 			</div>
-		</div>
-	</section>
+		</section>
+
+	</div>
 </Layout>

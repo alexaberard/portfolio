@@ -4,24 +4,24 @@ export const site = {
 	url: "https://alexa-berard.com",
 	productionHost: "alexa-berard.com",
 	name: "Alexa Berard",
-	roleLine: "Senior Product Owner & Product Manager | AI & Data · London, UK",
+	roleLine: "Senior Product Owner, AI & Data · London, UK",
 	location: "London, UK",
 	email: "alexa.g.berard@gmail.com",
 	linkedin: "https://www.linkedin.com/in/alexafila/",
 	lastUpdated: "December 2026",
 	/** The same date for machines, as YYYY-MM-DD. */
-	lastModified: "2026-12-02",
+	lastModified: "2026-12-04",
 	description:
-		"Alexa Berard is a Senior Product Owner and Product Manager for AI and data products, based in London, UK.",
+		"Alexa Berard is a Senior Product Owner for AI and data products in London, open to Product Owner and Product Manager roles. Case studies, results, and resume.",
 } as const;
 
 export const hero = {
-	// The accent colour falls on `headlineAccent`.
+	// The headline is written in three parts and shown as one line.
 	headlineStart: "Product owner for ",
 	headlineAccent: "AI and data",
 	headlineEnd: " products",
 	intro:
-		"I take AI and data products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap and launch with cross-functional teams. At Parity Technologies, I own the AI and data product area for the business teams. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
+		"I take products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap, and launch with cross-functional teams. At Parity Technologies, I own the agents, tools, and data platform that the business teams rely on. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
 } as const;
 
 export const contact = {
@@ -44,8 +44,9 @@ export const sitemapPaths: string[] = [
 	"/",
 	"/work/ai-portfolio/",
 	"/work/b2b-ordering-portal/",
-	"/work/social-listening/",
+	"/work/ses-customer-portal/",
 	"/work/ai-agents/",
+	"/work/social-listening/",
 	"/resume/",
 ];
 

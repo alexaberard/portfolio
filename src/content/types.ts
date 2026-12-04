@@ -17,11 +17,33 @@ export interface Figure {
 	label: string;
 }
 
+export type Colour = "lilac" | "peach" | "sky" | "mint" | "butter";
+
+/** A diagram drawn for the site (an SVG in src/visuals) or a real product screen (an image in public/images). */
+export type Visual =
+	| { kind: "diagram"; name: string; alt: string; caption: string }
+	| {
+			kind: "image";
+			src: string;
+			width: number;
+			height: number;
+			alt: string;
+			/** When `source` is set, the caption runs straight into the link and the full stop is added after it. */
+			caption: string;
+			source?: { label: string; href: string };
+	  };
+
 export interface CaseStudy {
 	slug: string;
 	/** Position on the home page, starting at 1. */
 	order: number;
 	title: string;
+	/** The title without the company, for the home-page card and the page heading. */
+	shortTitle: string;
+	/** The company name on its own, shown above the short title. */
+	company: string;
+	/** The card and page colour. */
+	colour: Colour;
 	/** The one-sentence result under the title. */
 	result: string;
 	summary: {
@@ -36,8 +58,12 @@ export interface CaseStudy {
 		description: string;
 		figures: [Figure, Figure];
 	};
-	/** Names of the visuals on the page, first one under the result sentence. */
-	visuals: string[];
+	/** The visual at the top of the case-study page, and on the home-page card unless `cardVisual` is set. */
+	hero: Visual;
+	/** A smaller diagram drawn for the home-page card, used when the hero is a large diagram. */
+	cardVisual?: Visual;
+	/** Further visuals, each placed at the end of the section with this id. */
+	bodyVisuals: { after: string; visual: Visual }[];
 	readMinutes: number;
 	/** Year and month of the last change, as YYYY-MM. */
 	updated: string;
@@ -47,9 +73,12 @@ export interface CaseStudy {
 }
 
 export interface WorkCard {
-	group: string;
 	title: string;
-	metric: string;
+	company: string;
+	/** The headline result, shown large. */
+	figure: Figure;
+	/** A second result, shown under the first. */
+	second: string;
 	description: string;
 }
 

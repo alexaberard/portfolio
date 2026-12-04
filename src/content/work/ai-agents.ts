@@ -5,23 +5,30 @@ export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
 	order: 4,
 	title: "Governed AI agents for Parity's back-office teams",
+	shortTitle: "Governed AI agents for back-office teams",
+	company: "Parity Technologies",
+	colour: "mint",
 	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
 	summary: {
 		company: "Parity Technologies, London",
-		role: "Senior Product Owner, AI & Data. I designed and built the agents, the governed data layer they use and the shared skills they reuse, and wrote the AI policy they run under",
+		role: "Senior Product Owner, AI & Data",
 		timeline: "December 2025 to now",
-		team: "Me, with an owner for each agent in the team that uses it (People, Talent, Events, Operations), and Legal and Security on the policy and data rules",
+		team: "Product owner (me) and an agent owner in each team (People, Talent, Events, and Operations)",
 		outcome: "40+ hours of work automated a month, and the most-used agent in the company in May 2026",
 		skills: "AI governance, agent design, human-in-the-loop",
 	},
 	card: {
-		description: "I designed and launched AI agents for Parity's most confidential back-office workflows, including People Partner 1:1s and monthly governance reporting for directors. These workflows offered the largest time savings and carried the highest compliance risk, so I built governance into the data layer rather than the prompt. A custom MCP server enforces least-privilege access to approved fields and runs as the signed-in user, and every high-impact output goes through human-in-the-loop review.",
+		description: "I launched AI agents for Parity's confidential back-office workflows, including People Partner 1:1s and monthly governance reporting for directors. These workflows offered the largest time savings and carried the highest compliance risk, so I built governance into the data layer rather than the prompt. A custom MCP server enforces least-privilege access to approved fields and runs as the signed-in user, and every high-impact output goes through human-in-the-loop review.",
 		figures: [
 			{ value: "40+ hours", label: "of work automated a month" },
 			{ value: "88%", label: "less 1:1 admin for People Partners" },
 		],
 	},
-	visuals: ["agent-journey", "mcp-server"],
+	hero: { kind: "diagram", name: "agent-architecture", alt: "Container diagram of how Parity's AI agents reach company data and documents. A team member asks an agent in Asana. The agent calls a custom MCP app, which sends the request as the signed-in user to a read-only MCP server on Cloud Run. The server reads the data platform and returns only team, manager, location, and start date, never pay or personal data. Output goes to a named reviewer. Separately, a gateway between Claude and Google Workspace skips files labelled restricted and redacts sensitive values from everything else.", caption: "How agents reach company data and documents, with the product decisions marked." },
+	cardVisual: { kind: "diagram", name: "card-agent-architecture", alt: "Diagram of the agent design: a team member asks an AI Teammate in Asana, which calls a read-only MCP server that runs as the signed-in user and returns team, manager, location, and start date, never pay or personal data. A named reviewer checks every output that's hard to undo.", caption: "" },
+	bodyVisuals: [
+		{ after: "what-i-did", visual: { kind: "diagram", name: "people-partner-journey", alt: "User journey of a People Partner's team-lead calls. Before, the People Partner set up tracking, prepared for the call, wrote up the notes, and compiled the weekly report by hand, taking 2 hours a week. Now four agents do those steps and the People Partner reviews every output, taking 15 minutes a week.", caption: "A People Partner's team-lead calls before and after the four agents." } },
+	],
 	readMinutes: 4,
 	updated: "2026-12",
 	sections: [
@@ -29,7 +36,7 @@ export const aiAgents: CaseStudy = {
 			id: "context",
 			heading: "Context",
 			blocks: [
-				{ type: "p", text: "Parity's most manual back-office processes also handle its most confidential data: People Partner calls with every team lead, hiring committee decisions and monthly governance updates for company directors. Our agents run in Asana's AI Teammates, but they had no governed access to org data. They couldn't see who worked in which team or who managed whom, so they either lacked context or relied on exports that quickly went out of date." },
+				{ type: "p", text: "Parity's most manual back-office processes also handle its most confidential data: People Partner calls with every team lead, hiring committee decisions, and monthly governance updates for company directors. Our agents run in Asana's AI Teammates, but they had no governed access to org data. They couldn't see who worked in which team or who managed whom, so they either lacked context or relied on exports that quickly went out of date." },
 			],
 		},
 		{
@@ -44,7 +51,7 @@ export const aiAgents: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I designed and built the governed data layer, the shared skills and most of the agents myself. I also wrote the AI policy they run under with Legal and Security, and I built four agents jointly with Talent, programme management and Operations." },
+				{ type: "p", text: "I designed and built the governed data layer, the shared skills, and most of the agents myself. I also wrote the AI policy they run under with Legal and Security, and I built four agents jointly with Talent, programme management, and Operations." },
 			],
 		},
 		{
@@ -54,9 +61,9 @@ export const aiAgents: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Built an MCP server on Cloud Run that sits in front of our data platform. Any agent can use it to read approved org fields, such as team, manager, location and start date, but never pay or personal data. The server is read-only and registered in Asana as a custom app with OAuth 2.0, and every request runs as the person who triggered the agent.",
+						"Built an MCP server on Cloud Run that sits in front of our data platform. Any agent can use it to read approved org fields, such as team, manager, location, and start date, but never pay or personal data. The server is read-only and registered in Asana as a custom app with OAuth 2.0, and every request runs as the person who triggered the agent.",
 						"Built a gateway between Google Workspace and Claude. It skips files labelled restricted and sends everything else through Google's data loss prevention service, which removes sensitive values before the model sees them.",
-						"Ran discovery with the People Partner who owns the team-lead calls. From that, I designed four agents: one sets up each new lead, one writes a brief the day before each call, one structures the notes afterwards and one writes the weekly report.",
+						"Ran discovery with the People Partner who owns the team-lead calls. From that, I designed four agents: one sets up each new lead, one writes a brief the day before each call, one structures the notes afterwards, and one writes the weekly report.",
 						"Used the right tool for each part of the job. Fixed steps stay as rules, stable documents are retrieved at run time (RAG), live records come through the MCP server, and repeated procedures become shared skills, like Parity's writing style. In the events pipeline, for example, rules match event names first, Gemini only sees the names the rules can't place, and code checks every match it makes.",
 						"Put a person on every output that's hard to undo. People Partners review every call output, the process owner reviews every directors' update, and the hiring committee keeps every verdict.",
 						"Chose the agent platform we already had wherever the work lives in Asana. It gives me less control over the model, but the People team can maintain their own agents.",
@@ -76,7 +83,7 @@ export const aiAgents: CaseStudy = {
 						{ lead: "2 hours to 15 minutes a week", text: "for People Partner call prep and write-up" },
 						{ lead: "Most-used agent in the company", text: "in May 2026: the call-notes agent, with 214 of 1,600+ requests" },
 						{ lead: "Directors' updates:", text: "20 monthly updates from four functions and five entities now become draft documents automatically. I built it without ever seeing the board material." },
-						{ lead: "Speaker roster:", text: "three agents find events each week, fill in the details and match them to our speakers. They show which fields they inferred and leave weak matches out." },
+						{ lead: "Speaker roster:", text: "three agents find events each week, fill in the details, and match them to our speakers. They show which fields they inferred and leave weak matches out." },
 					],
 				},
 				{ type: "p", text: "People Partners check every call output. I also spot-check 20% of the events analysis each month and adjust the prompts based on what I find." },
