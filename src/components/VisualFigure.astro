@@ -26,7 +26,7 @@ if (visual.kind === "diagram") {
 }
 const loading = eager ? "eager" : "lazy";
 // A screen is never shown wider than its pixels allow on a high-resolution display.
-const cap = visual.kind === "image" ? `max-width: ${Math.round(visual.width / 1.8)}px` : undefined;
+const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}px` : undefined;
 ---
 
 {
