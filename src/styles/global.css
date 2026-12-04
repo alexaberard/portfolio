@@ -227,6 +227,8 @@ body { font-size: 17px; }
 .contact h2 { margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
 .contact p { margin: 0; font-size: 17px; color: #d4d4d8; max-width: 440px; }
 .contact .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+/* Light green marks contact: the header pill and the email button it leads to. */
+.contact .btn-light { background: var(--mint); }
 
 /* ---------- Case-study page ---------- */
 .crumb { font-size: 14.5px; color: #c8c8cc; margin: 0; padding: 36px 0 24px; }
