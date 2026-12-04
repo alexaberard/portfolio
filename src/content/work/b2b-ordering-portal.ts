@@ -10,7 +10,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		company: "International Paper, Memphis",
 		role: "Technical Business Analyst. I stepped into the product owner role for the backlog",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
-		team: "6 people in the company's first Scrum team: developers, a scrum master, the business's product owner and me, with Security and Legal",
+		team: "6 people in the company's first Scrum team: developers, a scrum master, the business's product owner, and me, with Security and Legal",
 		outcome: "30 enterprise customers live, $10M projected over 5 years, and still live today as IP GoBox",
 		skills: "Customer discovery, go-to-market, backlog ownership",
 	},
@@ -44,7 +44,7 @@ export const b2bOrderingPortal: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release and ran sprint reviews. I also wrote the SLA, process flows and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos. The commercial team wrote the business case and chose Amazon as the pilot customer, the developers built the product, and the business's product owner gave final sign-off." },
+				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release, and ran sprint reviews. I also wrote the SLA, process flows, and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention, and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos. The commercial team wrote the business case and chose Amazon as the pilot customer, the developers built the product, and the business's product owner gave final sign-off." },
 			],
 		},
 		{

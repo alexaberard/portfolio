@@ -10,7 +10,7 @@ export const aiPortfolio: CaseStudy = {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data, and owner of the AI return key result",
 		timeline: "January to November 2026",
-		team: "Me, two co-leads in the AI community I founded, and cross-functional builders across Finance, Legal, People, Talent and Operations",
+		team: "Me, two co-leads in the AI community I founded, and cross-functional builders across Finance, Legal, People, Talent, and Operations",
 		outcome: "Return up from 0.8x to 2.2x. The community's 115+ use cases save £300K a year",
 		skills: "Portfolio strategy, discovery, prioritisation",
 	},
@@ -54,9 +54,9 @@ export const aiPortfolio: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Shared each use case's adoption data with its owner, then prioritised every one on value, usage and cost to maintain. I walked the community through the results before archiving, merging or reviving each one.",
+						"Shared each use case's adoption data with its owner, then prioritised every one on value, usage, and cost to maintain. I walked the community through the results before archiving, merging, or reviving each one.",
 						"Set conservative rules for the metric, because a saved hour isn't money until someone uses it: freed-up time counts at 70%, cash savings at 100%, estimates for less, and guesses for nothing.",
-						"Counted every cost of AI, including tool spend, builder time and hosting.",
+						"Counted every cost of AI, including tool spend, builder time, and hosting.",
 						"Measured engineering's savings for the first time, with anonymous surveys that subtract code-review time and a joint analysis with a senior engineering manager.",
 						"Set the AI tooling strategy. Gemini became the default because our data already lives in Google, I took Claude from business case to rollout for 10 power users, and we dropped ChatGPT.",
 						"Shifted the community from personal assistants to shared team agents through regular enablement sessions, with reusable skills that any agent can draw on.",
@@ -73,7 +73,7 @@ export const aiPortfolio: CaseStudy = {
 					items: [
 						{ lead: "Return on AI spend:", text: "0.8x in January, 2.2x in November, nearly three-quarters of the way to target" },
 						{ lead: "£300K a year", text: "saved by the community's 115+ use cases" },
-						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents and automations I built" },
+						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents, and automations I built" },
 						{ lead: "80% of back-office staff", text: "proficient in AI tools, with 65% of their AI use in automated workflows or agents" },
 						{ lead: "86 agents", text: "built by 18 colleagues and adopted by 37 people by mid-2026" },
 						{ lead: "Build vs buy:", text: "£20K+ saved by replacing old finance tooling with a tool built with Finance, and a £35K-a-year subscription avoided by building our own social-listening product" },

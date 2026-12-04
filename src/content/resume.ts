@@ -20,7 +20,7 @@ export const resume: Resume = {
 			title: "Senior Product Owner, AI & Data",
 			dates: "February 2024 – Present",
 			bullets: [
-				"Saved 10+ hours a week by building an AI social-listening product with Claude Code for Comms, Legal and Developer Experience teams",
+				"Saved 10+ hours a week by building an AI social-listening product with Claude Code for Comms, Legal, and Developer Experience teams",
 				"Cut payroll review time by 60% and saved £20K+ by building a Claude-powered payroll tool on NetSuite, Xero, and other financial systems’ data",
 				"Lifted AI ROI from 0.8x to 2.2x between January and November 2026 by re-prioritising the portfolio",
 				"Product Owner for 3 Polkadot prototypes across 10 teams: a 250-user encrypted company handbook, an HRIS-synced work identity layer, and a decentralised publishing site",
@@ -37,7 +37,7 @@ export const resume: Resume = {
 			dates: "June 2022 – February 2024",
 			bullets: [
 				"Architected and built Parity’s first business data platform on GCP, integrating APIs for 5 business systems into 60 pipelines for 50 users and cutting basic reporting requests by 70%",
-				"Secured £2M in projected 5-year savings by modelling a company-wide redesign of total compensation, including levels, salary, bonus and long-term incentives",
+				"Secured £2M in projected 5-year savings by modelling a company-wide redesign of total compensation, including levels, salary, bonus, and long-term incentives",
 				"Cut pay-related offer declines 45% by designing a market-based new-hire compensation model on a 9-source salary benchmarking engine in Python, BigQuery, and Metabase",
 			],
 		},

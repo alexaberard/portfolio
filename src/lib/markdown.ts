@@ -119,7 +119,7 @@ export function llmsText(): string {
 		`${site.roleLine}. ${contact.text}`,
 		"## Pages",
 		[
-			`- [Home](${abs("/index.md")}): who Alexa is, her results, four case studies and additional work`,
+			`- [Home](${abs("/index.md")}): who Alexa is, her results, four case studies, and additional work`,
 			`- [Resume](${abs("/resume.md")}): the full public resume`,
 		].join("\n"),
 		"## Case studies",

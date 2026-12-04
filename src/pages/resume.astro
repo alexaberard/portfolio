@@ -19,13 +19,12 @@ const withLinks = (text: string) =>
 >
 	<article class="resume">
 		<header class="resume-head">
-			<h1>{site.name}</h1>
+			<div class="resume-title">
+				<h1>{site.name}</h1>
+				<a href="/resume.pdf" class="resume-button" target="_blank" rel="noopener">Download PDF</a>
+			</div>
 			<p>
-				{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin}>linkedin.com/in/alexafila</a> · <a href={site.url}>{site.productionHost}</a>
-			</p>
-			<p class="resume-actions">
-				<a href="/resume.pdf" class="resume-button">Download PDF</a>
-				<a href="/resume.md">Markdown version</a>
+				{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/alexafila</a> · <a href={site.url}>{site.productionHost}</a>
 			</p>
 		</header>
 
@@ -90,6 +89,9 @@ const withLinks = (text: string) =>
 				))
 			}
 		</section>
+		<p class="resume-alt">
+			For AI tools and plain-text readers, this resume is also available as <a href="/resume.md">Markdown</a>.
+		</p>
 	</article>
 </Layout>
 
@@ -115,12 +117,19 @@ const withLinks = (text: string) =>
 		margin: 8px 0 0;
 		font-size: 15px;
 	}
-	.resume-actions {
+	.resume-title {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 16px;
-		padding-top: 8px;
+		justify-content: space-between;
+		gap: 12px 24px;
+	}
+	.resume-alt {
+		margin-top: 40px !important;
+		padding-top: 16px;
+		border-top: 1px solid var(--border);
+		font-size: 14px;
+		color: var(--muted-foreground);
 	}
 	.resume-button {
 		padding: 10px 18px;
@@ -187,7 +196,8 @@ const withLinks = (text: string) =>
 		body > header,
 		body > footer,
 		body > a,
-		.resume-actions {
+		.resume-button,
+		.resume-alt {
 			display: none !important;
 		}
 		.resume {

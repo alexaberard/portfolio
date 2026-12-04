@@ -136,24 +136,25 @@ const h2 = "margin: 0; font-family: var(--font-heading); font-size: 40px; line-h
 	<section style="background: var(--paper); margin-top: 88px">
 		<div style={`${wrap}; padding-top: 72px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px`}>
 			<h2 style={h2}>{additionalWorkHeading}</h2>
-			<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start">
+			<div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--border)">
 				{
 					additionalWork.map((card) => {
 						const Visual = workVisuals[card.title];
 						return (
-							<article style="border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; background: var(--card)">
-								<h3 style="margin: 0; font-family: var(--font-heading); font-size: 19px; line-height: 1.3; font-weight: 600">{card.title}</h3>
-								<p style="margin: 0; font-size: 15px; color: var(--body)">{card.metric}</p>
-								<details>
-									<summary style="font-size: 15px; font-weight: 600; padding: 8px 0 0; cursor: pointer">What I did</summary>
-									<p style="margin: 8px 0 0; font-size: 15px; color: var(--body)">{card.description}</p>
+							<details name="additional-work" class="work-row">
+								<summary>
+									<span class="work-title">{card.title}</span>
+									<span class="work-metric">{card.metric}</span>
+								</summary>
+								<div class="work-body">
+									<p style="margin: 0; max-width: 700px; color: var(--body)">{card.description}</p>
 									{Visual && (
-										<div style="margin-top: 10px">
+										<div style="max-width: 560px">
 											<Visual />
 										</div>
 									)}
-								</details>
-							</article>
+								</div>
+							</details>
 						);
 					})
 				}
@@ -197,10 +198,60 @@ const h2 = "margin: 0; font-family: var(--font-heading); font-size: 40px; line-h
 				<p style="margin: 0; font-size: 18px; color: var(--band-muted); max-width: 600px">{contact.text}</p>
 				<div style="display: flex; flex-wrap: wrap; gap: 12px">
 					<a href={`mailto:${site.email}`} style="text-decoration: none; padding: 12px 22px; border-radius: 10px; background: var(--band-foreground); color: var(--band); font-weight: 600; word-break: break-all">{site.email}</a>
-					<a href={site.linkedin} style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--band-foreground); color: var(--band-foreground); font-weight: 600">LinkedIn</a>
+					<a href={site.linkedin} target="_blank" rel="noopener" style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--band-foreground); color: var(--band-foreground); font-weight: 600">LinkedIn</a>
 					<a href="/resume/" style="text-decoration: none; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--band-foreground); color: var(--band-foreground); font-weight: 600">Resume</a>
 				</div>
 			</div>
 		</div>
 	</section>
 </Layout>
+
+<style>
+	/* One row per project. Opening one closes the others (shared name on the details elements). */
+	.work-row {
+		border-top: 1px solid var(--border);
+	}
+	.work-row summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 32px;
+		padding: 18px 36px 18px 0;
+		cursor: pointer;
+		list-style: none;
+		position: relative;
+	}
+	.work-row summary::-webkit-details-marker {
+		display: none;
+	}
+	.work-row summary::after {
+		content: "+";
+		position: absolute;
+		right: 4px;
+		top: 16px;
+		font-size: 22px;
+		line-height: 1;
+		color: var(--muted-foreground);
+	}
+	.work-row[open] summary::after {
+		content: "−";
+	}
+	.work-title {
+		flex: 1 1 320px;
+		font-family: var(--font-heading);
+		font-size: 19px;
+		line-height: 1.3;
+		font-weight: 600;
+	}
+	.work-metric {
+		flex: 1 1 320px;
+		font-size: 15px;
+		color: var(--body);
+	}
+	.work-body {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 0 0 24px;
+	}
+</style>

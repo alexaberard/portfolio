@@ -4,7 +4,7 @@ export const site = {
 	url: "https://alexa-berard.com",
 	productionHost: "alexa-berard.com",
 	name: "Alexa Berard",
-	roleLine: "Senior Product Owner & Product Manager | AI & Data · London, UK",
+	roleLine: "Senior Product Owner, AI & Data · London, UK",
 	location: "London, UK",
 	email: "alexa.g.berard@gmail.com",
 	linkedin: "https://www.linkedin.com/in/alexafila/",
@@ -21,7 +21,7 @@ export const hero = {
 	headlineAccent: "AI and data",
 	headlineEnd: " products",
 	intro:
-		"I take AI and data products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap and launch with cross-functional teams. At Parity Technologies, I own the AI and data product area for the business teams. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
+		"I take AI and data products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap, and launch with cross-functional teams. At Parity Technologies, I own the AI and data product area for the business teams. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
 } as const;
 
 export const contact = {

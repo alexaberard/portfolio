@@ -14,7 +14,7 @@ export const additionalWork: WorkCard[] = [
 		group: "Products at scale",
 		title: "Next-generation satellite customer portal at SES",
 		metric: "£7.5M in contracted revenue supported · 20% faster onboarding projected",
-		description: "As acting product owner, I led product definition of the self-service customer portal behind O3b mPOWER, SES's next-generation satellite system. I rewrote all 95 user stories with acceptance criteria after the original supplier was released, ran backlog refinement across conflicting stakeholder requirements and led user acceptance testing. I also defined the integration architecture across 11 TM Forum Open APIs as interim solution architect.",
+		description: "As acting product owner, I led product definition of the self-service customer portal behind O3b mPOWER, SES's next-generation satellite system. I rewrote all 95 user stories with acceptance criteria after the original supplier was released, ran backlog refinement across conflicting stakeholder requirements, and led user acceptance testing. I also defined the integration architecture across 11 TM Forum Open APIs as interim solution architect.",
 	},
 	{
 		group: "Products at scale",
@@ -32,19 +32,19 @@ export const additionalWork: WorkCard[] = [
 		group: "AI in production",
 		title: "R&D tax-credit evidence pipeline at Parity",
 		metric: "£280K in estimated reimbursable R&D costs · 160 hours of manual review replaced",
-		description: "I owned the evidence base for Parity's German R&D tax credit and translated the law into requirements and classification rules. I chose Claude as the classifier after a blind evaluation against Gemini, with a principal engineer reviewing the labels. I built an auditable seven-stage BigQuery pipeline that classified nearly 5,000 engineering items and modelled the qualifying R&D costs per person, project and month.",
+		description: "I owned the evidence base for Parity's German R&D tax credit and translated the law into requirements and classification rules. I chose Claude as the classifier after a blind evaluation against Gemini, with a principal engineer reviewing the labels. I built an auditable seven-stage BigQuery pipeline that classified nearly 5,000 engineering items and modelled the qualifying R&D costs per person, project, and month.",
 	},
 	{
 		group: "AI in production",
 		title: "Events ROI pipeline at Parity",
 		metric: "Under a minute to analyse each attendee report, down from 30 minutes by hand",
-		description: "I designed Parity's events ROI framework, so every external event has a business case, visible spend and recorded outcomes. I replaced three separate post-event requests with one form, joined the responses to actual spend and attendance data, and used Gemini to assess outcomes against cost. The Events team and Operations leadership now compare ROI across 47 external events in one dashboard.",
+		description: "I designed Parity's events ROI framework, so every external event has a business case, visible spend, and recorded outcomes. I replaced three separate post-event requests with one form, joined the responses to actual spend and attendance data, and used Gemini to assess outcomes against cost. The Events team and Operations leadership now compare ROI across 47 external events in one dashboard.",
 	},
 	{
 		group: "Self-serve data",
 		title: "First business data platform at Parity",
 		metric: "70% fewer basic reporting requests · 50 users across 5 departments",
-		description: "I led Parity's first business data platform from zero to one, so five departments could self-serve reporting from one governed source of truth instead of manual spreadsheets. I defined the data model and access rules, including least-privilege access and purpose-limited views for HR and pay data, and built the integrations with Humaans, Ashby, NetSuite, Planful and Asana on GCP. Leadership now self-serves headcount, hiring, budget and attrition reporting, and Parity's AI agents and internal tools run on the same platform.",
+		description: "I led Parity's first business data platform from zero to one, so five departments could self-serve reporting from one governed source of truth instead of manual spreadsheets. I defined the data model and access rules, including least-privilege access and purpose-limited views for HR and pay data, and built the integrations with Humaans, Ashby, NetSuite, Planful, and Asana on GCP. Leadership now self-serves headcount, hiring, budget, and attrition reporting, and Parity's AI agents and internal tools run on the same platform.",
 	},
 	{
 		group: "Self-serve data",
@@ -64,15 +64,15 @@ export const about = {
 	heading: "About me",
 	paragraphs: [
 		"In my first year at university, I was torn between my passion for writing and my desire for job security. Job security won out, and I switched my major to Management Information Systems. It was a hard transition at first, until I realised a coding language is still a language, and analysing data isn't so different from analysing a poem, because both involve spotting patterns and explaining what they mean.",
-		"Almost 10 years later, I've got the best of both worlds. As a product owner, the writer in me sits down with people, works out what they need and puts it into words that engineering teams can build from. The analyst in me uses the data to decide what's worth building next and to show whether it worked (and, quite often, to build it myself).",
+		"Almost 10 years later, I've got the best of both worlds. As a product owner, the writer in me sits down with people, works out what they need, and puts it into words that engineering teams can build from. The analyst in me uses the data to decide what's worth building next and to show whether it worked (and, quite often, to build it myself).",
 		"I started in business intelligence at International Paper and stepped into product ownership of its first B2B ordering portal. Since then, I've shaped the payment orchestration roadmap at Payoneer, led product definition of SES's next-generation satellite customer portal, and now own AI and data for Parity Technologies' business teams.",
-		"In 2026, I spoke on a Data Decoded panel in Manchester about AI, privacy and Web3.",
+		"In 2026, I spoke on a Data Decoded panel in Manchester about AI, privacy, and Web3.",
 	],
 } as const;
 
 /** Identical on the site, the resume and LinkedIn. */
 export const shortBio =
-	"Product, AI, and data leader with almost 10 years turning business data into products that people and AI agents rely on. Leads AI for the business teams at a blockchain infrastructure company and owns company-wide AI ROI and a 115+ use-case portfolio saving £300K a year. Built its first business data platform and 20+ AI and data tools, agents and automations on it.";
+	"Product, AI, and data leader with almost 10 years turning business data into products that people and AI agents rely on. Leads AI for the business teams at a blockchain infrastructure company and owns company-wide AI ROI and a 115+ use-case portfolio saving £300K a year. Built its first business data platform and 20+ AI and data tools, agents, and automations on it.";
 
 /** Career timeline beside the About text, newest first. */
 export const timeline = [
