@@ -5,6 +5,9 @@ export const aiPortfolio: CaseStudy = {
 	slug: "ai-portfolio",
 	order: 1,
 	title: "AI product portfolio for Parity's business teams",
+	shortTitle: "AI product portfolio for the business teams",
+	company: "Parity Technologies",
+	colour: "lilac",
 	result: "I nearly tripled Parity's return on AI spend, from 0.8x in January 2026 to 2.2x in November, against a 3.0x target.",
 	summary: {
 		company: "Parity Technologies, London",
@@ -21,7 +24,10 @@ export const aiPortfolio: CaseStudy = {
 			{ value: "£300K", label: "a year in savings" },
 		],
 	},
-	visuals: ["portfolio-review", "roi-chart"],
+	hero: { kind: "diagram", name: "portfolio-review", alt: "Process diagram of the portfolio review. I mapped each department's processes, audited 115 live use cases against the map, shared adoption data with each owner, scored each one together on value, usage, and cost to maintain, prioritised every use case, and walked the AI community through the results. Each use case was then archived, merged, revived, or scaled.", caption: "How I reviewed the portfolio with each use case's owner." },
+	bodyVisuals: [
+		{ after: "what-happened", visual: { kind: "diagram", name: "roi-chart", alt: "Bar chart of return on AI spend in 2026: 0.8x in January, 1.25x mid-year, and 2.2x in November, against a break-even line at 1.0x and a target line at 3.0x.", caption: "Return on AI spend in 2026, counting only live, validated savings." } },
+	],
 	readMinutes: 3,
 	updated: "2026-12",
 	sections: [

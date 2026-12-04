@@ -5,6 +5,9 @@ export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
 	order: 4,
 	title: "Governed AI agents for Parity's back-office teams",
+	shortTitle: "Governed AI agents for back-office teams",
+	company: "Parity Technologies",
+	colour: "mint",
 	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
 	summary: {
 		company: "Parity Technologies, London",
@@ -21,7 +24,10 @@ export const aiAgents: CaseStudy = {
 			{ value: "88%", label: "less 1:1 admin for People Partners" },
 		],
 	},
-	visuals: ["agent-journey", "mcp-server"],
+	hero: { kind: "diagram", name: "agent-architecture", alt: "Container diagram of how Parity's AI agents reach company data and documents. A team member asks an agent in Asana. The agent calls a custom MCP app, which sends the request as the signed-in user to a read-only MCP server on Cloud Run. The server reads the data platform and returns only team, manager, location, and start date, never pay or personal data. Output goes to a named reviewer. Separately, a gateway between Claude and Google Workspace skips files labelled restricted and redacts sensitive values from everything else.", caption: "How agents reach company data and documents, with the product decisions marked." },
+	bodyVisuals: [
+		{ after: "what-i-did", visual: { kind: "diagram", name: "people-partner-journey", alt: "User journey of a People Partner's team-lead calls. Before, the People Partner set up tracking, prepared for the call, wrote up the notes, and compiled the weekly report by hand, taking 2 hours a week. Now four agents do those steps and the People Partner reviews every output, taking 15 minutes a week.", caption: "A People Partner's team-lead calls before and after the four agents." } },
+	],
 	readMinutes: 4,
 	updated: "2026-12",
 	sections: [

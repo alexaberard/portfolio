@@ -5,6 +5,9 @@ export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
 	order: 2,
 	title: "First B2B ordering portal at International Paper",
+	shortTitle: "First B2B ordering portal",
+	company: "International Paper",
+	colour: "peach",
 	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in initial 5-year revenue.",
 	summary: {
 		company: "International Paper, Memphis",
@@ -21,7 +24,10 @@ export const b2bOrderingPortal: CaseStudy = {
 			{ value: "$10M", label: "initial 5-year revenue" },
 		],
 	},
-	visuals: ["release-plan", "gobox-still"],
+	hero: { kind: "image", src: "/images/ip-gobox-order-screen.webp", width: 800, height: 340, alt: "The IP GoBox order screen, with delivery date, PO number, and order quantities for two products", caption: "IP GoBox today, from International Paper's", source: { label: "public product demo", href: "https://www.internationalpaper.com/packaging-services/gobox" } },
+	bodyVisuals: [
+		{ after: "the-decision", visual: { kind: "diagram", name: "release-plan", alt: "Release plan in three stages. Stage 1 is a read-only MVP where customers check stock and track orders. Stage 2 is ordering with a person checking each order. A release gate of 8 weeks of orders written back with no errors leads to stage 3, self-service ordering. Access moved from a three-month pilot with Amazon alone to other enterprise accounts and then 30 enterprise customers by May 2021.", caption: "The staged rollout, from a read-only MVP to self-service ordering." } },
+	],
 	readMinutes: 3,
 	updated: "2026-12",
 	sections: [

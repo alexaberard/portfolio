@@ -5,6 +5,9 @@ export const socialListening: CaseStudy = {
 	slug: "social-listening",
 	order: 5,
 	title: "AI social-listening product at Parity",
+	shortTitle: "AI social-listening product",
+	company: "Parity Technologies",
+	colour: "butter",
 	result: "I built Parity's AI social-listening product in place of a subscription quoted at £35K a year. Five teams now use it every morning, and it saves 10+ hours a week.",
 	summary: {
 		company: "Parity Technologies, London",
@@ -21,7 +24,11 @@ export const socialListening: CaseStudy = {
 			{ value: "10+ hours", label: "a week saved" },
 		],
 	},
-	visuals: ["build-vs-buy", "label-evaluation"],
+	hero: { kind: "image", src: "/images/social-listening-search.webp", width: 962, height: 1042, alt: "Screenshot of the social-listening product showing a search for Polkadot, with an AI-generated summary, post counts, sentiment, and sources", caption: "A search for Polkadot in the product, with the AI summary, sentiment, and sources." },
+	bodyVisuals: [
+		{ after: "the-decision", visual: { kind: "diagram", name: "build-vs-buy", alt: "Decision matrix comparing a commercial social-listening tool with a scoped MVP on cost, scope, labels, and commitment. The commercial tool was quoted at £35K a year and covered far more than Comms needed. The scoped MVP had capped running costs, five sources chosen in discovery, and labels specific to Polkadot. I chose to build.", caption: "The build-vs-buy decision." } },
+		{ after: "what-i-did", visual: { kind: "diagram", name: "social-listening-data-flow", alt: "Data flow diagram of the social-listening product. Posts from five public sources are collected into the data platform, pass keyword rules, and are labelled once by Gemini on Vertex AI. Five teams search the labelled posts in an app that allows search by topic but never by author. Posts that users mark irrelevant feed a prompt revision loop.", caption: "How the product collects, labels, and serves posts, with the product decisions marked." } },
+	],
 	readMinutes: 4,
 	updated: "2026-12",
 	sections: [

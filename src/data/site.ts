@@ -10,13 +10,13 @@ export const site = {
 	linkedin: "https://www.linkedin.com/in/alexafila/",
 	lastUpdated: "December 2026",
 	/** The same date for machines, as YYYY-MM-DD. */
-	lastModified: "2026-12-02",
+	lastModified: "2026-12-04",
 	description:
 		"Alexa Berard is a Senior Product Owner for AI and data products in London, open to Product Owner and Product Manager roles. Case studies, results, and resume.",
 } as const;
 
 export const hero = {
-	// The accent colour falls on `headlineAccent`.
+	// The headline is written in three parts and shown as one line.
 	headlineStart: "Product owner for ",
 	headlineAccent: "AI and data",
 	headlineEnd: " products",
@@ -44,8 +44,9 @@ export const sitemapPaths: string[] = [
 	"/",
 	"/work/ai-portfolio/",
 	"/work/b2b-ordering-portal/",
-	"/work/social-listening/",
+	"/work/ses-customer-portal/",
 	"/work/ai-agents/",
+	"/work/social-listening/",
 	"/resume/",
 ];
 

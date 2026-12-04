@@ -33,7 +33,13 @@ export function homeMarkdown(): string {
 			`**${study.card.figures.map((figure) => `${figure.value} ${figure.label}`).join(" · ")}**`,
 		].join("\n\n"),
 	);
-	const more = additionalWork.map((card) => [`### ${card.title}`, `*${card.metric}*`, card.description].join("\n\n"));
+	const more = additionalWork.map((card) =>
+		[
+			`### ${card.title} at ${card.company}`,
+			`*${card.figure.value} ${card.figure.label} · ${card.second}*`,
+			card.description,
+		].join("\n\n"),
+	);
 
 	return [
 		`# ${site.name}`,
@@ -119,7 +125,7 @@ export function llmsText(): string {
 		`${site.roleLine}. ${contact.text}`,
 		"## Pages",
 		[
-			`- [Home](${abs("/index.md")}): who Alexa is, her results, four case studies, and additional work`,
+			`- [Home](${abs("/index.md")}): who Alexa is, her results, five case studies, and additional work`,
 			`- [Resume](${abs("/resume.md")}): the full public resume`,
 		].join("\n"),
 		"## Case studies",
