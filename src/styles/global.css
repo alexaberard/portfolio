@@ -141,7 +141,8 @@ body { font-size: 17px; }
 
 .site-header { background: var(--ink); color: #ffffff; }
 .site-header.solo { border-radius: 0 0 28px 28px; }
-.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 24px; padding-bottom: 24px; }
+.site-header.solo .wrap { padding-bottom: 24px; }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 24px; padding-bottom: 12px; }
 .site-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
 .site-nav { display: flex; gap: 6px; align-items: center; font-size: 15px; }
 .site-nav a { padding: 9px 16px; border-radius: 999px; text-decoration: none; }
@@ -167,7 +168,7 @@ body { font-size: 17px; }
 .site-footer a { text-decoration: underline; }
 
 /* ---------- Home page ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-top: 44px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-top: 20px; }
 .hero .role { margin: 0 0 20px; font-size: 16px; color: var(--mint); }
 .hero .intro { margin: 0 0 30px; max-width: 600px; font-size: 19px; color: #d4d4d8; }
 .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -220,10 +221,10 @@ body { font-size: 17px; }
 .tl b { display: block; font-size: 16px; }
 .tl span { font-size: 14px; color: var(--body); }
 
-.contact { background: var(--ink); color: #ffffff; border-radius: 40px 40px 0 0; padding: 88px 0 72px; margin: 96px 0 0; scroll-margin-top: 24px; }
+.contact { background: var(--ink); color: #ffffff; border-radius: 40px 40px 0 0; padding: 56px 0 44px; margin: 88px 0 0; scroll-margin-top: 24px; }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; align-items: center; }
-.contact h2 { margin: 0; font-size: 84px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
-.contact p { margin: 0 0 22px; font-size: 19px; color: #d4d4d8; max-width: 560px; }
+.contact h2 { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+.contact p { margin: 0 0 18px; font-size: 18px; color: #d4d4d8; max-width: 560px; }
 .contact .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ---------- Case-study page ---------- */
