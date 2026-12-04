@@ -68,7 +68,7 @@ export const resume: Resume = {
 			title: "Technical Business Analyst",
 			dates: "April 2019 – May 2021",
 			bullets: [
-				"Led product ownership of the company’s first B2B ordering portal, built at Amazon’s request: 30 enterprise customers live and $10M in projected 5-year revenue",
+				"Led product ownership of the company’s first B2B ordering portal, built at Amazon’s request: 30 enterprise customers live and $10M in initial 5-year revenue",
 				"Reduced complaint closure time by 40% and defect rates by 10% as product owner of a 6,000-user system rewrite",
 				"Cut an 18-month backlog of 120 CRM enhancement requests to 15 in 2 months by redesigning prioritisation across 6 businesses and leading weekly cross-team reviews",
 				"Won an IT Innovation Award for pitching and delivering the department’s first Azure Cloud project",
