@@ -165,7 +165,7 @@ body { font-size: 17px; }
 .site-footer a { text-decoration: underline; }
 
 /* ---------- Home page ---------- */
-.hero { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: center; padding-top: 44px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-top: 28px; }
 .hero .role { margin: 0 0 20px; font-size: 16px; color: var(--mint); }
 .hero .intro { margin: 0 0 30px; max-width: 600px; font-size: 19px; color: #d4d4d8; }
 .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -175,7 +175,7 @@ body { font-size: 17px; }
 .tiles b { display: block; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
 .tiles span { font-size: 14.5px; color: #c8c8cc; }
 
-.card { position: relative; border-radius: 32px; padding: 40px 44px 72px; display: grid; grid-template-columns: 1fr 540px; gap: 56px; align-items: center; overflow: hidden; scroll-margin-top: 24px; }
+.card { position: relative; border-radius: 32px; padding: 44px 44px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 56px; align-items: center; overflow: hidden; scroll-margin-top: 24px; }
 .card + .card { margin-top: -36px; }
 .card.last { padding-bottom: 44px; }
 .card .co { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
@@ -185,11 +185,14 @@ body { font-size: 17px; }
 .figs div { background: rgba(255, 255, 255, 0.55); border-radius: 18px; padding: 12px 18px; }
 .figs b { display: block; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
 .figs span { font-size: 13.5px; }
-/* The screen or diagram on a card is enlarged and runs off the card's right and bottom edges. */
-.shot { align-self: stretch; margin: 8px -44px -72px 0; min-width: 0; border-radius: 18px 0 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); min-height: 340px; position: relative; }
+/* A product screen sits in a frame that runs off the card's bottom edge. It is never shown larger than
+   its real size, so it stays sharp. A diagram is shown whole. */
+.shot { align-self: end; margin: 0 0 -72px; min-width: 0; height: 380px; border-radius: 18px 18px 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); }
 .card.last .shot { margin-bottom: -44px; }
-.shot img { position: absolute; inset: 0; display: block; width: 135%; max-width: none; height: auto; min-height: 100%; object-fit: cover; object-position: top left; }
-.shot svg { position: absolute; top: 20px; left: 24px; display: block; width: 1000px; max-width: none; height: auto; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.whole { align-self: center; margin: 0; height: auto; border-radius: 18px; padding: 20px 22px; }
+.shot.whole svg { display: block; width: 100%; height: auto; }
+.shot.whole img { border-radius: 6px; }
 
 .work-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line); align-items: start; }
 .work-row:last-child { border-bottom: 1px solid var(--line); }
@@ -201,10 +204,10 @@ body { font-size: 17px; }
 .work-row .l { margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; }
 .work-row .m2 { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
 
-.about { display: grid; grid-template-columns: 340px 1fr; gap: 72px; }
+.about { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
 .about .story { max-width: 660px; }
 .about .story p { margin: 0 0 16px; color: var(--body); }
-.about .story .lead { font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 20px; }
+.about .story .lead { font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin: -4px 0 20px; }
 .tl { list-style: none; margin: 0; padding: 0; }
 .tl li { display: flex; gap: 16px; }
 .tl i { display: flex; flex-direction: column; align-items: center; flex: 0 0 14px; }
@@ -226,22 +229,29 @@ body { font-size: 17px; }
 .crumb a { text-decoration: underline; }
 .band.cs h1 { font-size: 72px; max-width: 1000px; }
 .result { font-size: 24px; line-height: 1.4; max-width: 900px; margin: 0; color: #ececf0; }
-.sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 44px 0 0; }
-.sum div { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 22px; padding: 16px 20px; }
-.sum dt { font-size: 13.5px; color: var(--mint); margin-bottom: 4px; }
-.sum dd { margin: 0; font-size: 15.5px; line-height: 1.4; }
+/* Facts in two rows. The outcome takes the case study's colour so it reads first. */
+.sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 48px 0 0; }
+.sum div { border-top: 1px solid rgba(255, 255, 255, 0.28); padding: 16px 0 22px; }
+.sum dt { font-size: 13.5px; color: #b9b9be; margin-bottom: 4px; }
+.sum dd { margin: 0; font-size: 16px; line-height: 1.4; }
+.sum .key { grid-column: 1 / -1; order: -1; border-top: 0; border-radius: 22px; padding: 20px 24px; margin-bottom: 26px; color: var(--ink); }
+.sum .key dt { color: var(--ink); font-weight: 600; }
+.sum .key dd { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; }
 
 .fig { margin: 0; min-width: 0; }
 .sec > * { min-width: 0; }
-.heroimg { border-radius: 32px; padding: 44px 88px 0; margin-top: 40px; overflow: hidden; }
-.heroimg img { display: block; width: 100%; height: auto; max-height: 500px; object-fit: cover; object-position: top left; border-radius: 14px 14px 0 0; }
+.heroimg { border-radius: 32px; padding: 48px 48px 0; margin-top: 40px; overflow: hidden; }
+.heroimg img { display: block; width: 100%; max-width: 720px; margin: 0 auto; height: auto; max-height: 440px; object-fit: cover; object-position: top left; border-radius: 14px 14px 0 0; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); }
 .heroimg.has-diagram { padding: 28px; }
 .diagram-card { background: #ffffff; border-radius: 16px; padding: 24px; }
 .diagram-scroll { overflow-x: auto; }
 .diagram-scroll svg { display: block; width: 100%; min-width: 940px; height: auto; }
-.bshot { margin-top: 24px; border-radius: 24px; padding: 28px 28px 0; overflow: hidden; background: var(--soft); }
-.bshot img { display: block; width: 100%; height: 380px; object-fit: cover; object-position: top left; border-radius: 12px 12px 0 0; }
-.bdiagram { border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+.bshot { border-radius: 24px; padding: 32px 32px 0; overflow: hidden; background: var(--soft); }
+.bshot img { display: block; width: 100%; max-width: 540px; margin: 0 auto; height: 360px; object-fit: cover; object-position: top left; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 6px #ffffff; }
+.bdiagram { background: var(--soft); border-radius: 24px; padding: 28px; }
+.bdiagram .diagram-scroll { background: #ffffff; border-radius: 14px; padding: 24px; }
+.sec .fig { margin-top: 32px; }
+.sec .fig.wide { margin-top: 16px; }
 
 .sec { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px 56px; margin-top: 72px; scroll-margin-top: 24px; }
 .sec h2 { margin: 0; font-size: 32px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
@@ -252,7 +262,13 @@ body { font-size: 17px; }
 .sec > div { max-width: 700px; }
 .sec .wide { grid-column: 1 / -1; }
 .sec .note { font-size: 14.5px; color: var(--mute); font-style: italic; margin-top: 20px; }
+.sec > div.roomy { max-width: none; }
+.outnote { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px 36px; align-items: start; }
+.outnote .out b { font-size: 22px; }
+.outnote .aside { margin: 0; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 15.5px; }
 .out { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.out div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.roomy > .out { max-width: 700px; }
 .out div { background: var(--soft); border-radius: 22px; padding: 18px 20px; }
 .out b { display: block; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
 .out span { font-size: 15px; color: var(--body); }
@@ -266,10 +282,11 @@ body { font-size: 17px; }
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 1000px) {
     .card { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-    .shot { margin: 0 -44px -72px 0; min-height: 260px; }
+    .shot { height: 300px; }
     .work-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .sec { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .outnote { grid-template-columns: minmax(0, 1fr); }
     .heroimg { padding: 28px 28px 0; }
 }
 @media (max-width: 800px) {
@@ -282,22 +299,26 @@ body { font-size: 17px; }
     .band.cs h1 { font-size: 40px; }
     .hero .intro { font-size: 17px; }
     .result { font-size: 19px; }
-    .tiles, .sum { grid-template-columns: 1fr; margin-top: 28px; gap: 10px; }
+    .tiles { grid-template-columns: 1fr; margin-top: 28px; gap: 10px; }
+    .sum { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+    .sum .key dd { font-size: 19px; }
     .tiles b { font-size: 30px; }
     .page-h2 { font-size: 34px; margin: 48px 0 20px; }
     .card { padding: 26px 22px 60px; border-radius: 26px; }
     .card.last { padding-bottom: 26px; }
     .card h3 { font-size: 28px; }
-    .shot { margin: 0 -22px -60px 0; min-height: 200px; }
+    .shot { height: 220px; margin-bottom: -60px; }
     .card.last .shot { margin-bottom: -26px; }
+    .shot.whole { padding: 12px; margin: 0; height: auto; }
     .about .story .lead { font-size: 22px; }
     .contact { grid-template-columns: minmax(0, 1fr); padding: 30px 24px; border-radius: 28px; gap: 16px; margin-top: 56px; }
     .contact h2 { font-size: 40px; }
     .heroimg, .heroimg.has-diagram { padding: 14px 14px 0; border-radius: 24px; margin-top: 24px; }
     .heroimg.has-diagram { padding-bottom: 14px; }
-    .diagram-card, .bdiagram { padding: 14px; border-radius: 16px; }
-    .bshot { padding: 14px 14px 0; }
+    .diagram-card, .bdiagram { padding: 12px; border-radius: 16px; }
+    .bshot { padding: 18px 18px 0; }
     .bshot img { height: 260px; }
+    .bdiagram .diagram-scroll { padding: 12px; }
     .sec { margin-top: 48px; }
     .sec h2 { font-size: 26px; }
     .out { grid-template-columns: 1fr; }

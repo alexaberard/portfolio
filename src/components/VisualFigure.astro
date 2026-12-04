@@ -25,11 +25,13 @@ if (visual.kind === "diagram") {
 	svg = file.replace("<svg ", `<svg role="img" aria-label="${escapeAttribute(visual.alt)}" `);
 }
 const loading = eager ? "eager" : "lazy";
+// On a card, a diagram or a wide, short screen is shown whole. A tall screen runs off the card's bottom edge.
+const whole = visual.kind === "diagram" || visual.height / visual.width < 0.6;
 ---
 
 {
 	variant === "card" && (
-		<div class="shot">
+		<div class:list={["shot", { whole }]}>
 			{visual.kind === "diagram" ? (
 				<Fragment set:html={svg} />
 			) : (

@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import VisualFigure from "../../components/VisualFigure.astro";
-import type { CaseStudy } from "../../content/types";
+import type { Block, CaseStudy } from "../../content/types";
 import { caseStudies } from "../../content/work";
 import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
@@ -16,6 +16,18 @@ const { study } = Astro.props as { study: CaseStudy };
 const position = caseStudies.findIndex((item) => item.slug === study.slug);
 const next = caseStudies[(position + 1) % caseStudies.length] ?? study;
 const lastSection = study.sections[study.sections.length - 1]?.id;
+
+// A paragraph that follows the outcome tiles is shown beside them.
+const sections = study.sections.map((section) => {
+	const groups: { block: Block; aside?: string }[] = [];
+	section.blocks.forEach((block, index) => {
+		const previous = section.blocks[index - 1];
+		if (block.type === "p" && previous?.type === "outcomes") return;
+		const following = section.blocks[index + 1];
+		groups.push({ block, aside: block.type === "outcomes" && following?.type === "p" ? following.text : undefined });
+	});
+	return { ...section, groups, roomy: groups.some((group) => group.aside) };
+});
 
 const path = `/work/${study.slug}/`;
 const summaryRows = [
@@ -49,7 +61,7 @@ const article = {
 			<dl class="sum">
 				{
 					summaryRows.map(([label, value]) => (
-						<div>
+						<div class:list={label === "Outcome" ? ["key", study.colour] : []}>
 							<dt>{label}</dt>
 							<dd>{value}</dd>
 						</div>
@@ -63,11 +75,11 @@ const article = {
 		<VisualFigure visual={study.hero} variant="hero" colour={study.colour} eager />
 
 		{
-			study.sections.map((section) => (
+			sections.map((section) => (
 				<section id={section.id} class="sec">
 					<h2>{section.heading}</h2>
-					<div>
-						{section.blocks.map((block) => {
+					<div class:list={{ roomy: section.roomy }}>
+						{section.groups.map(({ block, aside }) => {
 							if (block.type === "p") return <p>{block.text}</p>;
 							if (block.type === "list")
 								return (
@@ -77,7 +89,7 @@ const article = {
 										))}
 									</ul>
 								);
-							return (
+							const tiles = (
 								<div class="out">
 									{block.items.map((item) => (
 										<div>
@@ -86,6 +98,14 @@ const article = {
 										</div>
 									))}
 								</div>
+							);
+							return aside ? (
+								<div class="outnote">
+									{tiles}
+									<p class="aside">{aside}</p>
+								</div>
+							) : (
+								tiles
 							);
 						})}
 						{study.bodyVisuals
