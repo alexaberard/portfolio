@@ -21,7 +21,7 @@ export const resume: Resume = {
 				"Led discovery, build-vs-buy, and launch of an AI social-listening product adopted by 5 teams, saving 10+ hours a week and avoiding a subscription quoted at £35K a year",
 				"Shipped AI agents on a custom MCP server that take 40+ hours of manual work a month off business teams, with access controls agreed with Legal and Security",
 				"Founded Parity’s AI community of practice, which brought 80% of business staff to AI proficiency, with 65% of their AI use now in automated workflows or AI agents",
-				"Scoped an LLM classifier from German R&D tax-credit law, chose its model in a blind test reviewed by a principal engineer and sized an estimated £280K in reimbursable costs in 3 days",
+				"Scoped an LLM classifier from German R&D tax-credit law, chose its model in a blind test reviewed by a principal engineer, and sized an estimated £280K in reimbursable costs in 3 days",
 				"Productised workforce planning as a self-serve app for 35 managers, replacing hand-built pay spreadsheets and automating 150+ hours a year of planning work",
 				"Set the business teams’ AI tooling strategy and rolled it out to 100% of them, making Gemini the default at no extra cost and leading Claude’s business case and security review for power users",
 			],
