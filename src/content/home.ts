@@ -59,7 +59,7 @@ export const about = {
 
 /** Identical on the site, the resume and LinkedIn. */
 export const shortBio =
-	"Product, AI, and data leader with almost 10 years turning business data into products that people and AI agents rely on. Leads AI for the business teams at a blockchain infrastructure company and owns company-wide AI ROI and a 115+ use-case portfolio saving £300K a year. Built its first business data platform and 20+ AI and data tools, agents, and automations on it.";
+	"Product, AI, and data leader with almost 10 years turning business data into products that people and agents rely on. Leads product for the business teams at a blockchain infrastructure company. Owns the company-wide AI return target and founded the community of practice behind 115+ use cases saving £300K a year. Built its first business data platform and 20+ tools and automations on it. Earlier, led product ownership of two customer portals and a complaints system at SES and International Paper.";
 
 /** Career timeline beside the About text, newest first. */
 export const timeline = [

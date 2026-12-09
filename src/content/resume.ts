@@ -6,12 +6,9 @@ import type { Resume } from "./types";
 export const resume: Resume = {
 	summary: shortBio,
 	skills: [
-		{ label: "Product", items: "Product discovery, user research, roadmapping, user stories, UAT, KPIs, Agile/Scrum, Jira, Figma" },
-		{ label: "AI", items: "Agent building, MCP, LLMs, AI governance, Claude, Gemini, Vertex AI" },
-		{
-			label: "Data & cloud",
-			items: "SQL, Python, BigQuery, GCP, data modelling, data visualisation, APIs, Looker, Metabase, Power BI, Tableau, Google Analytics",
-		},
+		{ label: "Product", items: "Product strategy, discovery, user research, roadmaps, PRDs, success metrics, UAT, Scrum, Jira, Figma" },
+		{ label: "AI", items: "Agent building, MCP, context engineering, LLM evaluation, AI governance, Claude, Gemini, Vertex AI" },
+		{ label: "Data & cloud", items: "SQL, Python, BigQuery, GCP, APIs, data modelling, Looker Studio, Metabase, Power BI, Tableau" },
 	],
 	experience: [
 		{
@@ -20,14 +17,12 @@ export const resume: Resume = {
 			title: "Senior Product Owner, AI & Data",
 			dates: "February 2024 – Present",
 			bullets: [
-				"Led discovery, build-vs-buy, and launch of an AI social-listening product now used by Comms, Legal, and Developer Experience teams, avoiding a £35K-a-year subscription",
-				"Defined how Parity measures AI return, then re-prioritised the portfolio to lift it from 0.8x to 2.2x between January and November 2026",
-				"Shipped AI agents that automate 40+ hours of work a month on a custom MCP server, limiting them to approved fields and running each request as the person who asked",
-				"Identified an estimated £280K in reimbursable R&D costs by turning German tax-credit law into requirements for an AI classification pipeline and running a blind Claude-versus-Gemini test",
-				"Product Owner for 3 Polkadot prototypes across 10 teams: a 250-user encrypted company handbook, an HRIS-synced work identity layer, and a decentralised publishing site",
-				"Cut payroll review time by 60% and saved £20K+ with a Claude-powered payroll tool designed with Finance on NetSuite, Xero, and payroll data",
-				"Authored Parity’s AI policy for 250 staff with Legal and Security, in line with the EU AI Act, and set the business teams’ AI tooling strategy",
-				"Removed a response-rate bias from event ROI ratings for 47 external events by rewriting the Gemini scoring rubric",
+				"Led discovery, build-vs-buy, and launch of an AI social-listening product now adopted by 5 teams, including Comms and Developer Experience, avoiding a £35K-a-year subscription",
+				"Lifted Parity’s AI return from 0.8x to 2.2x between January and November 2026 by defining how it’s measured, reporting it monthly to the COO, and re-prioritising the portfolio",
+				"Built a custom MCP server that lets AI agents act as the signed-in user and see approved HR fields only, then shipped agents on it that automate 40+ hours of work a month",
+				"Identified an estimated £280K in reimbursable R&D costs by turning German tax-credit law into requirements for an LLM classification pipeline and running a blind Claude-versus-Gemini test",
+				"Product Owner for 3 in-house Polkadot prototypes, aligning up to 10 stakeholder groups, and scoped a shared work identity layer so each new business product won’t need to rebuild its own HR integration",
+				"Authored Parity’s AI policy for 250 staff with Legal and Security, in line with the EU AI Act, and set a tooling strategy that made Gemini the default for back-office teams and kept Claude for power users",
 			],
 		},
 		{
@@ -37,8 +32,8 @@ export const resume: Resume = {
 			dates: "June 2022 – February 2024",
 			bullets: [
 				"Led Parity’s first business data platform from zero to one on GCP, integrating APIs for 5 business systems into 60 pipelines for 50 users and cutting basic reporting requests by 70%",
+				"Delivered 3 system implementations (HRIS, ATS, FP&A) end to end, including vendor selection and training, and migrated 900 employee histories and 60,000 candidate records",
 				"Secured £2M in projected 5-year savings by modelling a company-wide redesign of total compensation, including levels, salary, bonus, and long-term incentives",
-				"Cut pay-related offer declines 45% by designing a market-based new-hire compensation model on a 9-source salary benchmarking engine in Python, BigQuery, and Metabase",
 			],
 		},
 		{
@@ -48,7 +43,7 @@ export const resume: Resume = {
 			dates: "October 2021 – June 2022",
 			bullets: [
 				"Led product definition of a next-gen satellite portal supporting £7.5M in contracted revenue: all 95 user stories, UAT, and a projected 20% cut in onboarding time",
-				"Designed the portal’s integration architecture and defined 11 TM Forum Open APIs as interim solution architect",
+				"Designed the portal’s integration architecture as interim solution architect, defining how 11 TM Forum Open APIs would link it to back-office systems",
 			],
 		},
 		{
@@ -57,9 +52,8 @@ export const resume: Resume = {
 			title: "Analytics Consultant",
 			dates: "May 2021 – October 2021",
 			bullets: [
-				"Recovered £250K in failed payments for a customer and helped win new ones by analysing millions of transactions in BigQuery",
 				"Shaped the payment orchestration roadmap by cutting a 300+ question client survey to 15 and analysing the responses alongside years of historical RFP data",
-				"Built a market intelligence database of 100+ payment methods and providers across 150+ countries for sales pitches and automated RFP response processes",
+				"Recovered £250K in failed payments for a customer and helped win new ones by analysing millions of transactions in BigQuery",
 			],
 		},
 		{
@@ -68,10 +62,10 @@ export const resume: Resume = {
 			title: "Technical Business Analyst",
 			dates: "April 2019 – May 2021",
 			bullets: [
-				"Led product ownership of the company’s first B2B ordering portal, built at Amazon’s request: 30 enterprise customers live and $10M in 5-year revenue forecast at launch",
+				"Led product ownership of the company’s first B2B ordering portal, built at Amazon’s request and demoed to customers each sprint: 30 enterprise customers live and $10M in 5-year revenue forecast at launch",
 				"Cut complaint closure time by 40% and defect rates by 10% as product owner of a 6,000-user system rewrite",
-				"Won an IT Innovation Award for pitching and delivering the department’s first Azure Cloud project",
-				"Cut an 18-month backlog of 120 CRM enhancement requests to 15 in 2 months by redesigning prioritisation across 6 businesses and leading weekly cross-team reviews",
+				"Pinpointed where to invest CRM development and which features to retire by redesigning usage analytics for 6 businesses’ sales teams",
+				"Cut an 18-month backlog of 120 CRM enhancement requests to 15 in 2 months by moving every business onto one shared intake and leading weekly cross-team reviews",
 			],
 		},
 		{
@@ -81,17 +75,17 @@ export const resume: Resume = {
 			dates: "June 2017 – April 2019",
 			bullets: [
 				"Led the BI workstream that separated SAP BW data and access for a $1.8B divestiture in 10 weeks",
-				"Cut break-fix work by 78% by replacing fragile dashboards with one configurable template for 6 businesses",
-				"Designed and implemented the SAP BW migration and interim reporting for a newly acquired $2.2B pulp business",
+				"Cut break-fix work by 78% by replacing fragile dashboards with one configurable template",
+				"Became CRM sales reporting lead within 7 months, then led the SAP BW migration and interim reporting for a newly acquired $2.2B pulp business",
 			],
 		},
 	],
 	achievements: [
 		"Panellist, [Data Decoded Manchester](https://datadecoded.com/mcr/speakers/alexa-berard/); selected for Parity’s media & speaker training with Heidi Mallace (2026)",
 		"Promoted within 18 months at Parity",
-		"Founded Parity’s Polkadot Product Working Group, which identified 10 services with viable Polkadot alternatives and seeded 2 in-house Polkadot prototypes",
-		"Promoted to CRM sales reporting lead for 6 businesses within 7 months of joining International Paper",
-		"Founded a monthly CRM Innovation Council for engineers and business teams at International Paper",
+		"Ran 20+ sessions for Parity’s AI community of practice, helping bring 80% of back-office staff to proficiency with AI and automation tools",
+		"Mentor on She Does Data’s She Mentors programme for women in data (2026–27); mentored graduate hires at International Paper",
+		"Won an IT Innovation Award at International Paper (2019) for pitching and delivering the department’s first Azure Cloud project",
 	],
 	certifications: [
 		"Applied Generative AI Specialization, Purdue University (2026)",
