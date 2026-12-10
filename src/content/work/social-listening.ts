@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const socialListening: CaseStudy = {
 	slug: "social-listening",
-	order: 3,
+	order: 5,
 	title: "AI social-listening product at Parity",
 	shortTitle: "AI social-listening product",
 	company: "Parity Technologies",

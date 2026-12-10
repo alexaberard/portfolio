@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
-	order: 4,
+	order: 2,
 	title: "First B2B ordering portal at International Paper",
 	shortTitle: "First B2B ordering portal",
 	company: "International Paper",
