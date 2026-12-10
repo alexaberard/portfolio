@@ -18,12 +18,27 @@ const files = import.meta.glob<string>("../visuals/*.svg", { query: "?raw", impo
 const escapeAttribute = (text: string) =>
 	text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// A diagram can come in up to three versions: the wide original, one for the 680px reading column
+// (name-col.svg) and one for phones (name-phone.svg). Each is drawn at the size it's shown, so text
+// stays readable and nothing scrolls sideways.
+const diagram = (name: string) => {
+	const file = files[`../visuals/${name}.svg`];
+	return file ? file.replace("<svg ", `<svg role="img" aria-label="${escapeAttribute(visual.alt)}" `) : "";
+};
 let svg = "";
+let col = "";
+let phone = "";
 if (visual.kind === "diagram") {
-	const file = files[`../visuals/${visual.name}.svg`];
-	if (!file) throw new Error(`No diagram called ${visual.name} in src/visuals`);
-	svg = file.replace("<svg ", `<svg role="img" aria-label="${escapeAttribute(visual.alt)}" `);
+	svg = diagram(visual.name);
+	if (!svg) throw new Error(`No diagram called ${visual.name} in src/visuals`);
+	col = diagram(`${visual.name}-col`);
+	phone = diagram(`${visual.name}-phone`);
 }
+const versions = [
+	{ cls: "v-wide", html: variant === "body" && col ? "" : svg },
+	{ cls: "v-col", html: col },
+	{ cls: "v-phone", html: phone },
+].filter((version) => version.html);
 const loading = eager ? "eager" : "lazy";
 // A screen is never shown wider than its pixels allow on a high-resolution display.
 const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}px` : undefined;
@@ -42,11 +57,13 @@ const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}p
 }
 {
 	variant !== "card" && (
-		<figure class:list={["fig", { wide: variant === "body" }]}>
+		<figure class="fig">
 			{variant === "hero" && visual.kind === "diagram" && (
 				<div class:list={["heroimg", "has-diagram", colour]}>
 					<div class="diagram-card">
-						<div class="diagram-scroll" tabindex="0" set:html={svg} />
+						<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]}>
+							{versions.map((version) => <div class={`v ${version.cls}`} set:html={version.html} />)}
+						</div>
 					</div>
 				</div>
 			)}
@@ -57,7 +74,9 @@ const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}p
 			)}
 			{variant === "body" && visual.kind === "diagram" && (
 				<div class="bdiagram">
-					<div class="diagram-scroll" tabindex="0" set:html={svg} />
+					<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]}>
+						{versions.map((version) => <div class={`v ${version.cls}`} set:html={version.html} />)}
+					</div>
 				</div>
 			)}
 			{variant === "body" && visual.kind === "image" && (

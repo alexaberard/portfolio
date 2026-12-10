@@ -57,19 +57,20 @@ export function caseStudyMarkdown(study: CaseStudy): string {
 		"| | |",
 		"|---|---|",
 		`| Company | ${summary.company} |`,
-		`| My role | ${summary.role} |`,
+		`| Role | ${summary.role} |`,
 		`| Timeline | ${summary.timeline} |`,
 		`| Team | ${summary.team} |`,
-		`| Outcome | ${summary.outcome} |`,
-		`| Skills | ${summary.skills} |`,
 	].join("\n");
+	const results = study.stats.map((stat) => `- **${stat.value}** ${stat.label}`).join("\n");
 	const sections = study.sections.flatMap((section) => [
-		`## ${section.heading}`,
+		`## ${section.heading}: ${section.title}`,
 		...section.blocks.map(blockToMarkdown),
+		...(section.id === "the-decision" ? [`**${study.decision}**`] : []),
 	]);
 
 	return [
-		`# ${study.title}`,
+		`# ${study.headline}`,
+		results,
 		table,
 		...sections,
 		`*${study.publicNote}*`,

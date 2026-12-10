@@ -63,6 +63,8 @@ A server you did not start in background mode cannot be managed this way (`astro
 ├── lambda/
 │   └── server.mjs          WebFunction entrypoint wrapper (copied into dist/ at build)
 ├── public/                 Static assets served as-is: favicon, images/, og.png, resume.pdf
+├── scripts/
+│   └── diagrams/           Python scripts that draw each diagram's column and phone versions (see its README)
 ├── src/
 │   ├── components/
 │   │   ├── ui/             shadcn/ui components (generated; see conventions)
@@ -140,6 +142,7 @@ Use a free port, and **kill the process afterwards**. A leftover server holding 
 - The typeface is DM Sans, served from `public/fonts/` under the SIL Open Font License (`font-sans` and `font-heading` both point to it).
 - Page layout lives in plain classes in `src/styles/global.css` (`.band`, `.card`, `.work-row`, `.sec`, and so on), not in inline styles. Tailwind's reset applies, so links and lists need their underline or bullets set explicitly.
 - Diagrams are SVG files in `src/visuals/`, inlined by `src/components/VisualFigure.astro` so their text uses the site typeface. Their wording, captions, and alt text are approved copy. Each case study names its visuals in `hero` and `bodyVisuals`.
+- Each case-study diagram also has a column version (`name-col.svg`) and a phone version (`name-phone.svg`), drawn by `scripts/diagrams/`. A wording change goes in the wide original and the script, then `python3 scripts/diagrams/build_all.py` redraws the other two. See `scripts/diagrams/README.md`.
 - A visual can be re-skinned by its wrapper with `--visual-bg` and `--visual-chip` (the case-study header does this).
 - Merge conditional classes with `cn()` from `cn` (re-exported by `@/lib/utils`).
 
