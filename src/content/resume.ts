@@ -87,6 +87,7 @@ export const resume: Resume = {
 		"Led a 4-person Comms, engineering, and design team as Product Owner of Parity’s decentralised CMS",
 		"Founded Parity’s Polkadot Product Working Group, which identified 10 services with viable Polkadot alternatives and seeded 2 products",
 		"Mentor on She Does Data’s She Mentors programme for women in data (2026–27); mentored graduate hires at International Paper",
+		"Won an IT Innovation Award at International Paper (2019) for pitching and delivering the department’s first Azure Cloud project",
 	],
 	certifications: [
 		"Applied Generative AI Specialization, Purdue University (2026)",
