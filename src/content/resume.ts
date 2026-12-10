@@ -6,9 +6,9 @@ import type { Resume } from "./types";
 export const resume: Resume = {
 	summary: shortBio,
 	skills: [
-		{ label: "Product", items: "Product strategy, roadmaps, discovery, user research, prioritisation, build vs buy, success metrics, PRDs" },
-		{ label: "AI", items: "LLM evaluation, agent design, MCP, context engineering, AI and data governance, Claude, Gemini, Vertex AI" },
-		{ label: "Data & cloud", items: "SQL, Python, BigQuery, GCP, APIs, data modelling, Looker Studio, Metabase, Power BI, Tableau" },
+		{ label: "Product", items: "Strategy, roadmaps, OKRs, discovery, user research, prioritisation, build vs buy, success metrics, PRDs" },
+		{ label: "AI", items: "LLM evaluation, agent design, MCP, AI and data governance, Claude, Gemini, Vertex AI" },
+		{ label: "Data & cloud", items: "SQL, Python, BigQuery, GCP, APIs, data modelling, Metabase, Power BI, Google Analytics" },
 	],
 	experience: [
 		{
@@ -17,7 +17,7 @@ export const resume: Resume = {
 			title: "Senior Product Owner, AI & Data",
 			dates: "February 2024 – Present",
 			bullets: [
-				"Owned Parity’s AI return target and re-prioritised the roadmap on ROI with department leads, nearly tripling return on AI tool spend to 2.2x between January and November 2026",
+				"Owned the business teams’ AI and data OKRs, setting success metrics and the roadmap with department leads each half, and took return on AI tool spend from 0.8x to 2.2x between January and November 2026",
 				"Led discovery, build-vs-buy, and launch of an AI social-listening product adopted by 5 teams, saving 10+ hours a week and avoiding a subscription quoted at £35K a year",
 				"Shipped AI agents on a custom MCP server that take 40+ hours of manual work a month off business teams, with access controls agreed with Legal and Security",
 				"Founded Parity’s AI community of practice, which brought 80% of business staff to AI proficiency, with 65% of their AI use now in automated workflows or AI agents",
@@ -34,8 +34,8 @@ export const resume: Resume = {
 			dates: "June 2022 – February 2024",
 			bullets: [
 				"Secured £2M in projected 5-year savings by modelling a company-wide redesign of total compensation, including levels, salary, bonus, and long-term incentives",
-				"Led Parity’s first business data platform from zero to one, giving 50 users across 5 departments self-serve reporting and cutting basic reporting requests 70%",
-				"Cut pay-related offer declines 45% by designing a market-based new-hire pay model on a 9-source salary benchmarking engine",
+				"Led Parity’s first business data platform from zero to one on GCP, giving 50 users across 5 departments self-serve reporting and cutting basic reporting requests 70%",
+				"Cut pay-related offer declines 45% by designing a market-based new-hire pay model on a 9-source salary benchmarking engine built in Python, BigQuery, and Metabase",
 			],
 		},
 		{
@@ -55,7 +55,7 @@ export const resume: Resume = {
 			title: "Analytics Consultant",
 			dates: "May 2021 – October 2021",
 			bullets: [
-				"Recovered £250K for a customer by analysing millions of card transactions and correcting an error-code mapping that stopped recoverable declines being retried",
+				"Recovered £250K for a customer by analysing millions of card transactions in SQL and correcting an error-code mapping that stopped recoverable declines being retried",
 				"Shaped the payment orchestration roadmap by cutting a 300+ question client survey to 15 and analysing the responses alongside years of historical RFP data",
 			],
 		},
@@ -66,7 +66,7 @@ export const resume: Resume = {
 			dates: "April 2019 – May 2021",
 			bullets: [
 				"Led product ownership of IP GoBox, the company’s first B2B ordering portal, built at Amazon’s request: 30 enterprise customers live and $10M in 5-year revenue forecast at launch",
-				"Planned the backlog around an Amazon-only pilot and, when order write-back overran, released read-only first, since discovery with buyers and sales reps showed most calls were stock checks or order chases",
+				"Pinpointed where to invest CRM development and which features to retire by redesigning usage analytics for 6 businesses’ sales teams in Power BI and Google Analytics",
 				"Reduced complaint closure time 40% and defect rates 10% as product owner of a complaints system rewrite for 6,000 users across mills and box plants",
 				"Cut an 18-month CRM backlog 88% in 2 months by moving 6 businesses onto one shared intake and leading weekly prioritisation",
 			],
