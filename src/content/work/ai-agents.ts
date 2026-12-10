@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
-	order: 2,
+	order: 4,
 	title: "Governed AI agents for Parity's business teams",
 	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
@@ -94,7 +94,6 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "how-its-built",
 			heading: "How it's built",
-			collapsed: true,
 			blocks: [
 				{
 					type: "list",

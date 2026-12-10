@@ -2,9 +2,9 @@
 import type { Figure } from "./types";
 
 export const stats: Figure[] = [
-	{ value: "0.8x → 2.2x", label: "Return on AI tool spend, 2026" },
-	{ value: "950+ hours", label: "Saved a year across business teams" },
-	{ value: "£15M+", label: "Revenue supported by the customer portals I led" },
+	{ value: "0.8x → 2.2x", label: "AI ROI, 2026" },
+	{ value: "950+ hours", label: "Saved per year across business teams" },
+	{ value: "£15M+", label: "In product revenue supported" },
 ];
 
 export const about = {
