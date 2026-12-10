@@ -15,7 +15,7 @@ export const sesCustomerPortal: CaseStudy = {
 		timeline: "October 2021 to June 2022",
 		team: "Product owner (me), 3 engineers, 2 business leads, a solution architect, and QA",
 		outcome: "£7.5M in contracted revenue supported, and a projected 20% cut in customer onboarding time",
-		skills: "Product definition, backlog ownership, API integration",
+		skills: "Product definition, MVP scope, customer migration",
 	},
 	card: {
 		description: "I led product definition of SES's new self-service portal, from a rewritten backlog to user acceptance testing.",
@@ -37,21 +37,22 @@ export const sesCustomerPortal: CaseStudy = {
 			id: "context",
 			heading: "Context",
 			blocks: [
-				{ type: "p", text: "O3b mPOWER needed a new self-service portal to replace SES's customer extranet before the satellites entered service. Customers in the cruise, aviation, and government sectors would use it to manage contracts, monitor service performance, and raise tickets. When I joined, the third-party supplier that wrote the original requirements had been released, and the backlog they left couldn't be built from." },
+				{ type: "p", text: "SES needed a self-service portal for O3b mPOWER, its next-generation satellite system, to replace the old customer extranet before the satellites entered service. Customers in cruise, aviation, and government would use it to manage contracts, track their service and terminals, and raise tickets. When I joined, the supplier that wrote the original requirements had been released, and the backlog they left couldn't be built from." },
 			],
 		},
 		{
 			id: "the-decision",
 			heading: "The decision",
 			blocks: [
-				{ type: "p", text: "I could patch the supplier's stories one sprint at a time, or rewrite the backlog. I chose to rewrite all 95 user stories with acceptance criteria, so engineering had one consistent definition of the product. Stakeholders also held conflicting requirements, so I split any blocked item into its own story and kept the MVP moving while those were settled." },
+				{ type: "p", text: "I could patch the supplier's stories one sprint at a time, or redefine the product first. I chose to redefine it, and rewrote all 95 user stories with acceptance criteria so engineering had one consistent definition of the MVP." },
+				{ type: "p", text: "Stakeholders also disagreed on parts of the scope, such as how service-level dates should work. Rather than hold the MVP until every question was settled, I split each blocked item into its own story and kept the rest moving." },
 			],
 		},
 		{
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog and the product requirements, reviewed the screens with the UI designer in Figma, ran refinement and sprint demos, and led user acceptance testing. For two months I was also interim solution architect and led the portal's API and integration design." },
+				{ type: "p", text: "I owned the product definition and the backlog for a team of 3 engineers, with 2 business leads, a solution architect, and QA. I reviewed the screens with the UI designer in Figma, ran refinement and sprint demos with the business leads, and led user acceptance testing." },
 			],
 		},
 		{
@@ -61,11 +62,10 @@ export const sesCustomerPortal: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Turned specifications into build-ready features, including real-time service and terminal tracking, service tickets, and interfaces customised for the cruise, aviation, and government sectors.",
-						"Defined the integration architecture across 11 TM Forum Open APIs, the telecom industry's standard REST APIs, to connect the portal to SES's back-office systems, including ServiceNow.",
-						"Prioritised across three workstreams: the portal backlog, the API architecture, and the existing extranet, which had to keep running while I planned its retirement and the customer migration.",
-						"Led user acceptance testing for the MVP with test scenarios and defect triage.",
-						"Ran train-the-trainer sessions and wrote the user guides, so internal teams could onboard and support customers.",
+						"Shaped the MVP around what each sector needed, including real-time service and terminal tracking, service tickets, and views customised for cruise, aviation, and government customers.",
+						"Planned the retirement of the old extranet and the move of its customers onto the portal, and kept the extranet running for current customers in the meantime.",
+						"Checked the business case's onboarding target against time on task in user acceptance testing.",
+						"Ran train-the-trainer sessions so SES's own teams could onboard and support customers after handover.",
 					],
 				},
 			],
@@ -78,8 +78,7 @@ export const sesCustomerPortal: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "£7.5M in contracted revenue", text: "supported by the portal" },
-						{ lead: "20% faster onboarding", text: "projected for new customers" },
-						{ lead: "95 user stories", text: "rewritten with acceptance criteria, and engineering never blocked mid-sprint" },
+						{ lead: "20% faster onboarding", text: "projected for new customers, checked in user acceptance testing" },
 						{ lead: "Launched as The Link", text: "after I left, with the MVP in user acceptance testing when I handed over" },
 					],
 				},
@@ -89,7 +88,20 @@ export const sesCustomerPortal: CaseStudy = {
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
 			blocks: [
-				{ type: "p", text: "I'd use the old extranet's usage data to decide which features the MVP needed. I rebuilt the backlog from the supplier's scope, and the extranet I was keeping running already showed what customers used most." },
+				{ type: "p", text: "I'd use the old extranet's usage data to decide the MVP's scope. I rebuilt the backlog from the supplier's scope, and the extranet I was keeping running already showed which features customers used most." },
+			],
+		},
+		{
+			id: "how-its-built",
+			heading: "How it's built",
+			collapsed: true,
+			blocks: [
+				{
+					type: "list",
+					items: [
+						"For two months I led the integration design. I defined how the portal would connect to SES's business systems, including ServiceNow, through the telecom industry's standard TM Forum Open APIs, among them Product Catalog, Product Ordering, Service Inventory, and Trouble Ticket.",
+					],
+				},
 			],
 		},
 	],

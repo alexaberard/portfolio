@@ -9,6 +9,8 @@ export interface Section {
 	/** Anchor id, used by the section links on the page. */
 	id: string;
 	heading: string;
+	/** Technical detail for readers who want it: shown closed, opened with one tap. */
+	collapsed?: boolean;
 	blocks: Block[];
 }
 

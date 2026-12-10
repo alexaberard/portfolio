@@ -13,7 +13,7 @@ export const socialListening: CaseStudy = {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data",
 		timeline: "April 2026 to now",
-		team: "Product owner (me), the Comms lead, and 3 engineers",
+		team: "Product owner (me), the Comms lead, and an engineer",
 		outcome: "A £35K-a-year subscription avoided, 10+ hours a week saved, and adoption grown from 2 people in Comms to 5 teams",
 		skills: "Build vs buy, LLM evaluation, adoption",
 	},
@@ -44,14 +44,14 @@ export const socialListening: CaseStudy = {
 			heading: "The decision",
 			blocks: [
 				{ type: "p", text: "The idea came out of a team retreat I led, where each team mapped one pain point that automation could help with. I sat with Comms to walk through their process step by step, and that discovery set the scope: a handful of sources, labels specific to Polkadot, and a history they could search." },
-				{ type: "p", text: "Comms already had a quote for a commercial social-listening tool at £35K a year, but it covered far more than they needed. I chose to build a small first version for two people instead, so we could test whether it was used before committing to a full tool. AI work has to be cost-effective for its purpose, and a narrow build on the data platform I already ran was the cheaper way to find out." },
+				{ type: "p", text: "Comms already had a quote for a commercial social-listening tool at £35K a year, but it covered far more than they needed. I chose to test demand first with a small version for two people, built on the data platform I already ran, and to commit to a full tool only if it was used." },
 			],
 		},
 		{
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I own the product end to end, from the scope I wrote with Comms to the prompts, privacy rules, data flow, and scoring. I built most of it hands-on with Claude Code: BigQuery for the data, Gemini on Vertex AI for the labels, and a Next.js search app on Cloud Run behind Google sign-in. I still run its sources, costs, and releases." },
+				{ type: "p", text: "I own the product end to end, from the scope I wrote with Comms to the privacy rules, the labels, the quality checks, and the roadmap. I built most of it hands-on with Claude Code, on BigQuery, Gemini on Vertex AI, and a Next.js app, starting small to keep the test cheap. An engineer contributed, and engineering reviewed infrastructure changes. I still decide what it collects, what it costs, and what ships next." },
 			],
 		},
 		{
@@ -61,13 +61,11 @@ export const socialListening: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Started with five sources (Polkadot Forum, Reddit, Google News, Stack Overflow, and X) and left out Quora and 4chan, where scraping breaks often and adult content would make us liable for what we collected and stored.",
-						"Added X because Comms wanted it most, with daily and monthly spend caps and a cost estimate before any pull of history, alongside a daily cap on AI spend.",
-						"Designed for privacy: people can search by topic but never by author, because a product that can follow individuals would be the wrong thing for a Web3 company to own.",
-						"Chose Gemini on Vertex AI because it runs in the same Google Cloud project as the data, so posts never leave our environment. Before launch I ran the same 50 posts through a faster and a larger Gemini model and compared both with my own labels, and the faster one matched closely at a fraction of the cost. The misses were mostly price talk and off-topic matches, with some sarcasm. When a newer version came out, I re-ran stored posts under both and switched once it cut what users marked irrelevant.",
-						"Labelled each post once, when it's collected, so costs don't grow with every search. Each label stores its prompt version, so old posts can be re-run under a new prompt and compared.",
-						"Built evaluation into the product: anyone can mark a post as irrelevant, and I used what they flagged to improve the labels. Boolean keyword rules now stop obvious collisions, such as polka-dot fashion or price parity, before they reach the model, and uncertain labels carry a confidence marker rather than counting as certain.",
-						"Wrote a second prompt from the flagged posts, re-ran stored posts under it, and compared the labels with the first version before switching. It also labels price talk, audience, and bug reports. Users can filter price talk instead of losing it, because people often start with the price and go on to real criticism.",
+						"Scoped it with Comms to five starting sources. I left out sources that were costly to keep running and risky to store, and added X early because Comms wanted it most, with daily and monthly spend caps.",
+						"Designed for privacy. People can search by topic but never by author, because a product that can follow individuals would be the wrong thing for a Web3 company to own.",
+						"Chose the model on quality and cost. I ran the same 50 posts through a faster and a larger Gemini model and compared both with my own labels, and the faster one matched closely at a fraction of the cost. When a newer version came out, I re-ran stored posts under both and switched once it cut what users marked irrelevant.",
+						"Made quality part of the product. Anyone can mark a post as irrelevant, and I used what they flagged to write a second prompt, re-ran stored posts under it, and compared the labels before switching. Uncertain labels carry a confidence marker rather than counting as certain.",
+						"Labelled each post once, when it's collected, so costs don't grow with every search.",
 						"Took it through Parity's standard procurement review with Legal, Security, and DevOps, the same as any SaaS tool, and built usage tracking into the app to follow adoption.",
 					],
 				},
@@ -80,11 +78,11 @@ export const socialListening: CaseStudy = {
 				{
 					type: "outcomes",
 					items: [
-						{ lead: "10+ hours a week saved:", text: "a two-hour daily manual check became a ten-minute read" },
-						{ lead: "Irrelevant posts cut from 15–25% a week to 5–10%,", text: "measured by what users marked" },
 						{ lead: "£35K a year avoided:", text: "the commercial subscription was never needed, and running costs are capped" },
 						{ lead: "Two people to five teams", text: "in seven months, including Comms, Legal, and developer experience" },
-						{ lead: "Faster response:", text: "during a security incident on the network in autumn 2026, Comms used it to follow the reaction and get Parity's account out early. The coverage that followed quoted Parity's post-mortem." },
+						{ lead: "Irrelevant posts cut from 15–25% a week to 5–10%,", text: "measured by what users marked" },
+						{ lead: "10+ hours a week saved:", text: "a two-hour daily manual check became a ten-minute read" },
+						{ lead: "Faster response:", text: "during a security incident on the network in autumn 2026, Comms used it to follow the reaction and get Parity's account out early" },
 					],
 				},
 				{ type: "p", text: "Adoption shaped the roadmap. Developer experience asked for more developer conversation, so I measured how active each candidate subreddit was and added the ones with real traffic. Once the pilot proved its use, I also raised the X budget." },
@@ -94,7 +92,23 @@ export const socialListening: CaseStudy = {
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
 			blocks: [
-				{ type: "p", text: "I'd set up a staging environment on day one. The product began as a proof of concept for two people, so I released straight to production. By October five teams relied on it each morning, so I added separate development, staging, and production environments and promoted each tested build. I now assume a proof of concept that works will grow, and build the release process for that from the start." },
+				{ type: "p", text: "I'd plan for growth from the first release. I scoped a proof of concept for two people, and within seven months five teams relied on it each morning, so the release process had to catch up with the adoption. I now give a promising proof of concept a product's release process from the start." },
+			],
+		},
+		{
+			id: "how-its-built",
+			heading: "How it's built",
+			collapsed: true,
+			blocks: [
+				{
+					type: "list",
+					items: [
+						"Nightly jobs collect posts from the Polkadot Forum, Reddit, Google News, Stack Overflow, and X into BigQuery. Boolean keyword rules stop obvious collisions, such as polka-dot fashion or price parity, before they reach the model.",
+						"Gemini on Vertex AI labels each post once, for sentiment, topics, audience, price talk, and bug reports. It runs in the same Google Cloud project as the data, so posts never leave our environment, and a daily cap limits AI spend.",
+						"Each label stores its prompt version, so old posts can be re-run under a new prompt and compared before a switch.",
+						"People search in a Next.js app on Cloud Run behind Google sign-in, with separate development, staging, and production environments.",
+					],
+				},
 			],
 		},
 	],

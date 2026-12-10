@@ -13,14 +13,14 @@ export const aiPortfolio: CaseStudy = {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data",
 		timeline: "January to November 2026",
-		team: "Product owner (me), 2 AI community co-leads, and builders across Finance, Legal, People, Talent, and Operations",
+		team: "Product owner (me), 2 AI community co-leads, and use-case owners across Finance, Legal, People, Talent, and Operations",
 		outcome: "Return up from 0.8x to 2.2x. The community's 115+ use cases save £300K a year",
-		skills: "Portfolio strategy, discovery, prioritisation",
+		skills: "Portfolio strategy, success metrics, prioritisation",
 	},
 	card: {
 		description: "I own the AI roadmap for Parity's business teams, and moved spend from personal assistants to shared team agents.",
 		figures: [
-			{ value: "115+", label: "use cases in production" },
+			{ value: "115+", label: "use cases from the AI community I founded" },
 			{ value: "£300K", label: "a year saved" },
 		],
 	},
@@ -36,22 +36,22 @@ export const aiPortfolio: CaseStudy = {
 			id: "context",
 			heading: "Context",
 			blocks: [
-				{ type: "p", text: "Leadership wanted proof that Parity's investment in AI was paying off, so they set a target of a 3.0x return. In January 2026 the return was 0.8x, so AI cost more than it gave back. The heads of each function also had no reliable way to tell which AI work was worth funding." },
+				{ type: "p", text: "I own the AI and data roadmap for Parity's business teams, including the key result for return on AI spend. Leadership set a target of 3.0x. In January 2026 the return was 0.8x, so AI cost more than it gave back. The portfolio had grown from whatever looked promising at the time, and the heads of each function had no reliable way to tell which AI work was worth funding." },
 			],
 		},
 		{
 			id: "the-decision",
 			heading: "The decision",
 			blocks: [
-				{ type: "p", text: "Since early 2025 I'd been running discovery with each department and mapping its processes. That showed me where AI was worth the cost and where a simple script would do. When I audited our 115 live use cases against that map, almost half were dormant. The biggest returns came from tools that whole teams relied on, not from personal assistants." },
-				{ type: "p", text: "I could keep reporting a growing count, or rebuild the portfolio around adoption and value. I chose to rebuild, even though it meant shrinking a number I'd built and archiving work that colleagues cared about." },
+				{ type: "p", text: "Since early 2025 I'd been mapping each department's processes with its leads. That showed me where AI was worth the cost and where a rule or a script would do. When I audited the community's 115 use cases against that map, almost half were dormant. The biggest returns came from tools that whole teams relied on, not from personal assistants." },
+				{ type: "p", text: "I could keep growing the count, or rebuild the portfolio around adoption and value. I chose to rebuild, even though it meant shrinking a number I'd built and archiving work that colleagues cared about. The hardest calls were agents with high usage that all came from one person, since they worked as a personal assistant rather than a team tool." },
 			],
 		},
 		{
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I own AI and data for Parity's business teams, from the tool strategy and AI governance to the community I founded and the return key result. I defined the success metric and how it's measured, report it to leadership every month, and built many of the highest-return tools myself on the business data platform I created." },
+				{ type: "p", text: "I set the strategy and the success metric, ran the audit, and report the return to leadership every month. I founded the AI community and ran every session, and two co-leads joined later. Use-case owners in each team built and maintain most of the use cases, and Finance and engineering leads challenged and shaped how I measure value." },
 			],
 		},
 		{
@@ -61,11 +61,10 @@ export const aiPortfolio: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Shared each use case's adoption data with its owner, then prioritised every one on value, usage, and cost to maintain. I walked the community through the results before archiving, merging, or reviving each one.",
-						"Set conservative rules for the metric, so only validated savings count and freed-up time is discounted to 70%.",
-						"Counted every cost of AI, including tool spend, builder time, and hosting.",
-						"Set the AI tooling strategy. Gemini became the default because our data already lives in Google, I took Claude from business case to rollout for 10 power users, and we dropped ChatGPT.",
-						"Shifted the community from personal assistants to shared team agents through regular enablement sessions, with reusable skills that any agent can draw on.",
+						"Prioritised every use case with its owner on value, usage, and cost to maintain, then archived, merged, revived, or scaled each one. I walked the community through the results before anything changed.",
+						"Made the success metric harder to hit. Only validated savings count, freed-up time counts at 70%, and every cost is included, from tool spend to builder time and hosting.",
+						"Cut duplicate tool spend. Gemini became the default because our data already lives in Google, Claude went only to 10 power users who made a case for it, and we dropped ChatGPT and duplicate tools.",
+						"Moved the roadmap from personal assistants to shared team agents, with reusable skills that any agent can draw on.",
 					],
 				},
 			],
@@ -77,23 +76,21 @@ export const aiPortfolio: CaseStudy = {
 				{
 					type: "outcomes",
 					items: [
-						{ lead: "Return on AI spend:", text: "0.8x in January, 2.2x in November, nearly three-quarters of the way to target" },
-						{ lead: "£300K a year", text: "saved by the community's 115+ use cases" },
-						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents, and automations I built" },
-						{ lead: "80% of back-office staff", text: "proficient in AI tools, with 65% of their AI use in automated workflows or agents" },
-						{ lead: "86 agents", text: "built by 18 colleagues and adopted by 37 people by mid-2026" },
-						{ lead: "Build vs buy:", text: "£20K+ saved by replacing old finance tooling with a tool built with Finance, and a £35K-a-year subscription avoided by building our own social-listening product" },
+						{ lead: "Return on AI spend:", text: "0.8x in January, 2.2x in November, against a 3.0x target" },
+						{ lead: "£300K a year", text: "saved across the community's 115+ use cases" },
+						{ lead: "65% of AI use", text: "by business staff now in automated workflows or agents rather than basic chat" },
+						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents, and automations I've launched for the business teams" },
 						{ lead: "AI governance:", text: "a policy for 250 staff, written with Legal and Security in line with the EU AI Act, that requires human oversight of every AI tool" },
 					],
 				},
-				{ type: "p", text: "The rise came from two places: more value from team agents and tools, and lower spend on duplicate tools." },
+				{ type: "p", text: "The rise came from more value from team agents and tools, and from lower spend on duplicate tools." },
 			],
 		},
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
 			blocks: [
-				{ type: "p", text: "The community logged use cases from the start, but many early entries were guesses. I'd set the measurement rules on day one, so every saving had a recorded before and after. I'd also review dormant use cases every quarter. Next, I'm improving how we measure ahead of 2027, when most of our vendor contracts renew." },
+				{ type: "p", text: "I'd set the measurement rules before the first use case was logged. The community logged use cases from the start, but many early entries were estimates with no recorded before and after. I'd also review dormant use cases every quarter. Next, I'm improving how we measure value ahead of 2027, when most of our vendor contracts renew." },
 			],
 		},
 	],
