@@ -8,12 +8,19 @@ export const aiPortfolio: CaseStudy = {
 	shortTitle: "AI product portfolio for the business teams",
 	company: "Parity Technologies",
 	colour: "lilac",
-	result: "I nearly tripled Parity's return on AI spend, from 0.8x in January 2026 to 2.2x in November, against a 3.0x target.",
+	headline: "Raising Parity's return on AI from 0.8x to 2.2x",
+	result: "Parity's business teams had 115 AI use cases and no reliable way to tell which were worth the money. I rebuilt the portfolio around adoption and value, and the return rose from 0.8x to 2.2x between January and November 2026.",
+	stats: [
+		{ value: "0.8x → 2.2x", label: "AI ROI, January to November 2026" },
+		{ value: "£300K", label: "a year saved by live use cases" },
+		{ value: "65%", label: "of AI use now in workflows or agents" },
+	],
+	decision: "Rebuild around adoption and value, even though it meant shrinking a number I'd built.",
 	summary: {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data",
 		timeline: "January to November 2026",
-		team: "Product owner (me), 2 AI community co-leads, and use-case owners across Finance, Legal, People, Talent, and Operations",
+		team: "Product owner (me), 2 AI community co-leads, and use-case owners in five functions",
 		outcome: "Return up from 0.8x to 2.2x. The community's 115+ use cases save £300K a year",
 		skills: "Portfolio strategy, success metrics, prioritisation",
 	},
@@ -35,6 +42,7 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
+			title: "AI cost Parity more than it gave back",
 			blocks: [
 				{ type: "p", text: "I own the AI and data roadmap for Parity's business teams, including the key result for return on AI spend. Leadership set a target of 3.0x. In January 2026 the return was 0.8x, so AI cost more than it gave back. The portfolio had grown from whatever looked promising at the time, and the heads of each function had no reliable way to tell which AI work was worth funding." },
 			],
@@ -42,6 +50,7 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "the-decision",
 			heading: "The decision",
+			title: "Shrink the portfolio to grow the return",
 			blocks: [
 				{ type: "p", text: "Since early 2025 I'd been mapping each department's processes with its leads. That showed me where AI was worth the cost and where a rule or a script would do. When I audited the community's 115 use cases against that map, almost half were dormant or duplicated. The biggest returns came from tools that whole teams relied on, not from personal assistants." },
 				{ type: "p", text: "I could keep growing the count, or rebuild the portfolio around adoption and value. I chose to rebuild, even though it meant shrinking a number I'd built and reworking use cases that colleagues cared about. Most of the dormant ones became shared skills or reusable agents, or were folded into team agents, so a team ran one agent instead of everyone running their own. The rest were retired once nobody used them. The hardest calls were agents with high usage that all came from one person, since they worked as a personal assistant rather than a team tool." },
@@ -50,6 +59,7 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "my-role",
 			heading: "My role",
+			title: "I own the strategy, the metric, and the monthly report",
 			blocks: [
 				{ type: "p", text: "I set the strategy and the success metric, ran the audit, and report the return to leadership every month. I founded the AI community and ran every session, and two co-leads joined later. Use-case owners in each team built and maintain most of the use cases, and Finance and engineering leads challenged and shaped how I measure value." },
 			],
@@ -57,6 +67,7 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "what-i-did",
 			heading: "What I did",
+			title: "Prioritised with each owner and tightened the metric",
 			blocks: [
 				{
 					type: "list",
@@ -72,6 +83,7 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "what-happened",
 			heading: "What happened",
+			title: "The return nearly tripled, against a 3.0x target",
 			blocks: [
 				{
 					type: "outcomes",
@@ -89,8 +101,9 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
+			title: "Set the measurement rules before the first use case",
 			blocks: [
-				{ type: "p", text: "I'd set the measurement rules before the first use case was logged. The community logged use cases from the start, but many early entries were estimates with no recorded before and after. I'd also review dormant use cases every quarter. Next, I'm closing the gap to 3.0x with more advanced agent capabilities, and improving how we measure value ahead of 2027, when most of our vendor contracts renew." },
+				{ type: "p", text: "The community logged use cases from the start, but many early entries were estimates with no recorded before and after. I'd also review dormant use cases every quarter. Next, I'm closing the gap to 3.0x with more advanced agent capabilities, and improving how we measure value ahead of 2027, when most of our vendor contracts renew." },
 			],
 		},
 	],

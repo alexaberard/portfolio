@@ -8,7 +8,10 @@ export type Block =
 export interface Section {
 	/** Anchor id, used by the section links on the page. */
 	id: string;
+	/** The small label above the heading, such as "Context". */
 	heading: string;
+	/** The heading itself: the section's takeaway in one line. */
+	title: string;
 	blocks: Block[];
 }
 
@@ -44,8 +47,14 @@ export interface CaseStudy {
 	company: string;
 	/** The card and page colour. */
 	colour: Colour;
-	/** The one-sentence result under the title. */
+	/** The page heading: the result, in one line. */
+	headline: string;
+	/** The summary under the page heading. Also the page's meta description. */
 	result: string;
+	/** Three results, shown in the side rail. */
+	stats: [Figure, Figure, Figure];
+	/** The decision in one line, shown beside a rule in The decision section. */
+	decision: string;
 	summary: {
 		company: string;
 		role: string;

@@ -8,7 +8,14 @@ export const aiAgents: CaseStudy = {
 	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
 	colour: "mint",
-	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
+	headline: "AI agents that work safely with Parity's confidential data",
+	result: "Parity's most manual processes also handle its most confidential data. I agreed governed access with Legal and Security and launched agents that take 40+ hours of manual work off the business teams each month.",
+	stats: [
+		{ value: "40+ hours", label: "of manual work automated a month" },
+		{ value: "No. 1", label: "most-used agent in the company, May 2026" },
+		{ value: "20", label: "directors' updates drafted each month" },
+	],
+	decision: "Build access once, as a shared layer: approved fields only, acting as the person who asked.",
 	summary: {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data",
@@ -34,6 +41,7 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
+			title: "The most manual work sits on the most sensitive data",
 			blocks: [
 				{ type: "p", text: "Parity's most manual business processes also handle its most confidential data, from People Partner calls with every team lead to hiring committee decisions and monthly updates for company directors. Teams were building agents in Asana's AI Teammates, but the agents had no governed access to company data. They couldn't see who worked in which team or who managed whom, so they either lacked context or relied on exports that went out of date." },
 			],
@@ -41,6 +49,7 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "the-decision",
 			heading: "The decision",
+			title: "Let agents use confidential data, with controls built in",
 			blocks: [
 				{ type: "p", text: "Most of the potential time savings came from confidential processes, and so did most of the compliance risk. I could keep agents on low-risk drafting, or let them work with confidential data under strict controls. I chose the second, and designed the controls into the data layer and the workflow so they don't depend on the prompt." },
 				{ type: "p", text: "Legal and Security's concern was agents reaching personal data, and we agreed two controls together. An agent only receives the fields approved for it, and it acts as the person who asked. I also chose to build that access once, as a shared layer any team's agent can use, rather than a data feed for each agent." },
@@ -49,6 +58,7 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "my-role",
 			heading: "My role",
+			title: "I own the agent roadmap and the shared data layer",
 			blocks: [
 				{ type: "p", text: "I own the agent roadmap for the business teams and the shared data layer the agents use. I ran discovery with each process owner, designed the agents and their review steps, and wrote the AI policy they run under with Legal and Security. Parity assigns engineering teams to its larger business-team products, such as the three Polkadot products I own, while smaller agents and automations are built inside the business teams. I built the shared layer and most of these agents, four of them jointly with Talent, programme management, and Operations, and each agent has a named owner in its team." },
 			],
@@ -56,6 +66,7 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "what-i-did",
 			heading: "What I did",
+			title: "Designed each agent around its process owner",
 			blocks: [
 				{
 					type: "list",
@@ -72,6 +83,7 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "what-happened",
 			heading: "What happened",
+			title: "40+ hours of manual work off the business teams each month",
 			blocks: [
 				{
 					type: "outcomes",
@@ -87,13 +99,15 @@ export const aiAgents: CaseStudy = {
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
+			title: "Build the shared layer before the first agent",
 			blocks: [
-				{ type: "p", text: "I'd build the shared data layer before the first agent. My first agents each read their own copy of a headcount sheet that refreshed overnight, until the shared layer replaced them. I'd also write test cases for each agent before launch, so every prompt change is checked against the same examples. I chose the model for Parity's R&D tax-credit classifier through a blind test, with a principal engineer reviewing the labels, and the agents deserve the same discipline. People review their output today, which suits sensitive work but is slow to scale." },
+				{ type: "p", text: "My first agents each read their own copy of a headcount sheet that refreshed overnight, until the shared layer replaced them. I'd also write test cases for each agent before launch, so every prompt change is checked against the same examples. I chose the model for Parity's R&D tax-credit classifier through a blind test, with a principal engineer reviewing the labels, and the agents deserve the same discipline. People review their output today, which suits sensitive work but is slow to scale." },
 			],
 		},
 		{
 			id: "how-its-built",
 			heading: "How it's built",
+			title: "A read-only MCP server and a filtering gateway",
 			blocks: [
 				{
 					type: "list",

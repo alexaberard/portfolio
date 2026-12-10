@@ -17,26 +17,11 @@ const position = caseStudies.findIndex((item) => item.slug === study.slug);
 const next = caseStudies[(position + 1) % caseStudies.length] ?? study;
 const lastSection = study.sections[study.sections.length - 1]?.id;
 
-// A paragraph that follows the outcome tiles is shown under the section heading.
-const sections = study.sections.map((section) => {
-	const asides: string[] = [];
-	const blocks = section.blocks.filter((block, index) => {
-		if (block.type === "p" && section.blocks[index - 1]?.type === "outcomes") {
-			asides.push(block.text);
-			return false;
-		}
-		return true;
-	});
-	return { ...section, blocks, asides };
-});
-
 const path = `/work/${study.slug}/`;
-const summaryRows = [
-	["Company", study.summary.company],
-	["My role", study.summary.role],
+const facts = [
+	["Role", study.summary.role],
 	["Timeline", study.summary.timeline],
 	["Team", study.summary.team],
-	["Skills", study.summary.skills],
 ];
 
 const article = {
@@ -53,80 +38,91 @@ const article = {
 <Layout title={study.title} description={study.result} path={path} markdown={`/work/${study.slug}.md`} band>
 	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(article)} />
 
-	<div class="band cs">
-		<div class="wrap">
-			<p class="crumb"><a href="/#work">Work</a> / {study.company}</p>
-			<div class="cs-top">
-				<div>
-					<h1>{study.shortTitle}</h1>
-					<p class:list={["outcome", study.colour]}>
-						<small>Outcome</small>
-						{study.summary.outcome}
-					</p>
+	<div class="cs-page">
+		<div class="band cs">
+			<div class="wrap">
+				<p class="crumb"><a href="/#work">Work</a> / {study.company}</p>
+				<div class="cs-intro">
+					<h1>{study.headline}</h1>
+					<p class="cs-lede">{study.result}</p>
 				</div>
-				<dl class="facts">
+			</div>
+		</div>
+
+		<div class="wrap">
+			<div class="cs-grid">
+				<aside class="cs-rail" aria-label="Results and facts">
 					{
-						summaryRows.map(([label, value]) => (
-							<div>
-								<dt>{label}</dt>
-								<dd>{value}</dd>
+						study.stats.map((stat) => (
+							<div class="st">
+								<b>{stat.value}</b>
+								<span>{stat.label}</span>
 							</div>
 						))
 					}
-				</dl>
-			</div>
-		</div>
-	</div>
-
-	<div class="wrap">
-		<VisualFigure visual={study.hero} variant="hero" colour={study.colour} eager />
-
-		{
-			sections.map((section) => (
-				<section id={section.id} class="sec">
-					<div>
-						<h2>{section.heading}</h2>
-						{section.asides.map((text) => <p class="aside">{text}</p>)}
-					</div>
-					<div>
-						{section.blocks.map((block) => {
-							if (block.type === "p") return <p>{block.text}</p>;
-							if (block.type === "list")
-								return (
-									<ul>
-										{block.items.map((item) => (
-											<li>{item}</li>
-										))}
-									</ul>
-								);
-							return (
-								<div class="out">
-									{block.items.map((item) => (
-										<div>
-											<b>{item.lead.replace(/[:,]$/, "")}</b>
-											<span>{item.text}</span>
-										</div>
-									))}
+					<dl>
+						{
+							facts.map(([label, value]) => (
+								<div>
+									<dt>{label}</dt>
+									<dd>{value}</dd>
 								</div>
-							);
-						})}
-						{section.id === lastSection && <p class="note">{study.publicNote}</p>}
-					</div>
-					{study.bodyVisuals
-						.filter((entry) => entry.after === section.id)
-						.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
-				</section>
-			))
-		}
+							))
+						}
+					</dl>
+				</aside>
 
-		<div class="nextwrap">
-			<a href={`/work/${next.slug}/`} class:list={["next", next.colour]}>
-				<span>
-					<small>Next case study</small>
-					<b>{next.shortTitle}</b>
-				</span>
-				<span class="go">Read it</span>
-			</a>
+				<div class="cs-hero">
+					<VisualFigure visual={study.hero} variant="hero" colour={study.colour} eager />
+				</div>
+
+				<div class="cs-main">
+					{
+						study.sections.map((section) => (
+							<section id={section.id} class="sec">
+								<span class="sec-label">{section.heading}</span>
+								<h2>{section.title}</h2>
+								{section.blocks.map((block) => {
+									if (block.type === "p") return <p>{block.text}</p>;
+									if (block.type === "list")
+										return (
+											<ul>
+												{block.items.map((item) => (
+													<li>{item}</li>
+												))}
+											</ul>
+										);
+									return (
+										<div class="out">
+											{block.items.map((item) => (
+												<div>
+													<b>{item.lead.replace(/[:,]$/, "")}</b>
+													<span>{item.text}</span>
+												</div>
+											))}
+										</div>
+									);
+								})}
+								{section.id === "the-decision" && <p class="cs-call">{study.decision}</p>}
+								{section.id === lastSection && <p class="note">{study.publicNote}</p>}
+								{study.bodyVisuals
+									.filter((entry) => entry.after === section.id)
+									.map((entry) => <VisualFigure visual={entry.visual} variant="body" />)}
+							</section>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="nextwrap">
+				<a href={`/work/${next.slug}/`} class:list={["next", next.colour]}>
+					<span>
+						<small>Next case study</small>
+						<b>{next.shortTitle}</b>
+					</span>
+					<span class="go">Read it</span>
+				</a>
+			</div>
 		</div>
 	</div>
 </Layout>

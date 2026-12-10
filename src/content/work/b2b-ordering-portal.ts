@@ -8,11 +8,18 @@ export const b2bOrderingPortal: CaseStudy = {
 	shortTitle: "First B2B ordering portal",
 	company: "International Paper",
 	colour: "peach",
-	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in 5-year revenue forecast at launch.",
+	headline: "International Paper's first online ordering portal, still live as IP GoBox",
+	result: "Amazon asked International Paper for online ordering, and the company had none. I led discovery with its buyers and released the portal in stages, from checking stock online to ordering without a rep.",
+	stats: [
+		{ value: "30", label: "enterprise customers live" },
+		{ value: "$10M", label: "5-year revenue forecast at launch" },
+		{ value: "Still live", label: "as IP GoBox, four years after I left" },
+	],
+	decision: "Ship a read-only portal first, because most calls were about stock and order status, not new orders.",
 	summary: {
 		company: "International Paper, Memphis",
 		role: "Product owner for the ordering portal",
-		timeline: "2019 to 2021, live for a year before I left in May 2021",
+		timeline: "2019 to 2021",
 		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
 		outcome: "30 enterprise customers live, $10M 5-year revenue forecast at launch, and still live today as IP GoBox",
 		skills: "Customer discovery, go-to-market, backlog ownership",
@@ -36,6 +43,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
+			title: "Amazon wanted online ordering, and there was none",
 			blocks: [
 				{ type: "p", text: "International Paper's box customers were large enterprises that ordered by phoning or emailing a sales rep they trusted. When Amazon asked for digital self-service, the company had no online ordering at all. International Paper was reported at the time to make close to half of Amazon's boxes, so the first version had to work for them. The business case also depended on moving other enterprise accounts online after Amazon." },
 			],
@@ -43,6 +51,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "the-decision",
 			heading: "The decision",
+			title: "Release what works, then add ordering in stages",
 			blocks: [
 				{ type: "p", text: "I started with discovery. I joined calls with Amazon's packaging buyers, sat with the inside sales reps who took phone and email orders to map what customers asked them most, and worked through the system requirements with the team that ran the box plants' order and inventory system. Most calls were customers checking stock or chasing an order rather than placing one, and the orders themselves were mostly reorders of the same products." },
 				{ type: "p", text: "During the build, writing orders back into that system took far longer than planned. I could hold the launch until ordering was ready, or release what worked and add ordering in stages. A read-only version would already answer most of those calls, so I chose to release in three stages. Customers could first check stock and track orders, then place orders with a person checking each one, and finally order on their own. The plant system's team and I agreed the threshold for that last step together: 8 weeks of orders written back with no errors." },
@@ -51,6 +60,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "my-role",
 			heading: "My role",
+			title: "I owned the backlog, the releases, and adoption",
 			blocks: [
 				{ type: "p", text: "I led product ownership on International Paper's first scrum team. I owned the backlog and every user story, planned each release, ran sprint reviews, and led user acceptance testing with customers. The commercial team wrote the business case and chose to pilot with Amazon alone, and I planned the roadmap around that pilot. I also set up the reporting that tracked adoption, from recurring users and feature usage to retention and churn, and supported the go-live with the user manual, customer training, and a fortnightly update to the customers in our demos." },
 			],
@@ -58,6 +68,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "what-i-did",
 			heading: "What I did",
+			title: "Protected the launch by cutting what customers didn't ask for",
 			blocks: [
 				{
 					type: "list",
@@ -73,6 +84,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "what-happened",
 			heading: "What happened",
+			title: "Customers moved online at their own pace",
 			blocks: [
 				{
 					type: "outcomes",
@@ -89,8 +101,9 @@ export const b2bOrderingPortal: CaseStudy = {
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
+			title: "Measure phone orders before launch",
 			blocks: [
-				{ type: "p", text: "I'd measure phone and email orders before launch. We could see customers moving online, but without a baseline I couldn't show how many orders had shifted from the phone to the portal." },
+				{ type: "p", text: "We could see customers moving online, but without a baseline I couldn't show how many orders had shifted from the phone to the portal." },
 			],
 		},
 	],

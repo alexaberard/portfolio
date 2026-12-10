@@ -8,7 +8,14 @@ export const socialListening: CaseStudy = {
 	shortTitle: "AI social-listening product",
 	company: "Parity Technologies",
 	colour: "butter",
-	result: "I built Parity's AI social-listening product in place of a subscription quoted at £35K a year. Five teams now use it every morning, and it saves 10+ hours a week.",
+	headline: "A social-listening product five teams use every morning",
+	result: "Comms had a quote for a commercial tool at £35K a year. I tested demand first with a small AI product for two people, and grew it only as teams asked for more.",
+	stats: [
+		{ value: "£35K", label: "a year avoided" },
+		{ value: "5 teams", label: "use it every morning" },
+		{ value: "10+ hours", label: "saved a week" },
+	],
+	decision: "Build a small version for two people first, and buy a full tool only if it gets used.",
 	summary: {
 		company: "Parity Technologies, London",
 		role: "Senior Product Owner, AI & Data",
@@ -35,6 +42,7 @@ export const socialListening: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
+			title: "Comms checked every site by hand, every day",
 			blocks: [
 				{ type: "p", text: "Parity builds the core software for Polkadot. Developers, journalists, and the wider community discuss it in public every day, and that conversation shapes its adoption. One person in Comms checked each site by hand every day, judged the tone, and told the right people. Nothing was stored, so nobody could compare the reaction to one release with the last." },
 			],
@@ -42,6 +50,7 @@ export const socialListening: CaseStudy = {
 		{
 			id: "the-decision",
 			heading: "The decision",
+			title: "Test demand before paying £35K a year",
 			blocks: [
 				{ type: "p", text: "The idea came out of a team retreat I led, where each team mapped one pain point that automation could help with. I sat with Comms to walk through their process step by step, and that discovery set the scope: a handful of sources, labels specific to Polkadot, and a history they could search." },
 				{ type: "p", text: "Comms already had a quote for a commercial social-listening tool at £35K a year, but it covered far more than they needed. I chose to test demand first with a small version for two people, built on the data platform I already ran, and to commit to a full tool only if it was used." },
@@ -50,6 +59,7 @@ export const socialListening: CaseStudy = {
 		{
 			id: "my-role",
 			heading: "My role",
+			title: "I owned the product, and engineering joined once it proved itself",
 			blocks: [
 				{ type: "p", text: "I own the product end to end, from the scope I wrote with Comms to the privacy rules, the labels, the quality checks, and the roadmap. I built the MVP myself to keep the test cheap, and once it proved its use, it earned engineering support. I still decide what it collects, what it costs, and what ships next." },
 			],
@@ -57,6 +67,7 @@ export const socialListening: CaseStudy = {
 		{
 			id: "what-i-did",
 			heading: "What I did",
+			title: "Scoped small, kept privacy in, and measured quality",
 			blocks: [
 				{
 					type: "list",
@@ -74,6 +85,7 @@ export const socialListening: CaseStudy = {
 		{
 			id: "what-happened",
 			heading: "What happened",
+			title: "Five teams use it every morning",
 			blocks: [
 				{
 					type: "outcomes",
@@ -91,13 +103,15 @@ export const socialListening: CaseStudy = {
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
+			title: "Give a promising proof of concept a release process early",
 			blocks: [
-				{ type: "p", text: "I'd plan for growth from the first release. I scoped a proof of concept for two people, and within seven months five teams relied on it each morning, so the release process had to catch up with the adoption. I now give a promising proof of concept a product's release process from the start." },
+				{ type: "p", text: "I scoped a proof of concept for two people, and within seven months five teams relied on it each morning, so the release process had to catch up with the adoption. I now give a promising proof of concept a product's release process from the start." },
 			],
 		},
 		{
 			id: "how-its-built",
 			heading: "How it's built",
+			title: "BigQuery, Gemini on Vertex AI, and a Next.js app",
 			blocks: [
 				{
 					type: "list",

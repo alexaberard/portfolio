@@ -8,7 +8,14 @@ export const sesCustomerPortal: CaseStudy = {
 	shortTitle: "Next-generation satellite customer portal",
 	company: "SES Satellites",
 	colour: "sky",
-	result: "I led product definition of the self-service customer portal for O3b mPOWER, SES's next-generation satellite system. I took it from a rewritten backlog through user acceptance testing of the MVP, and it launched as The Link, supporting £7.5M in contracted revenue.",
+	headline: "A satellite customer portal that onboarded customers 18% faster in testing",
+	result: "SES needed a self-service portal live on the day its O3b mPOWER satellites entered service, and the supplier's backlog couldn't be built from. I redefined the product with SES's account managers and took the MVP into user acceptance testing.",
+	stats: [
+		{ value: "£7.5M", label: "contracted revenue supported" },
+		{ value: "18%", label: "faster onboarding in testing" },
+		{ value: "3 sectors", label: "cruise, aviation, and government" },
+	],
+	decision: "Rewrite the backlog as one MVP definition, and split anything blocked so the rest kept moving.",
 	summary: {
 		company: "SES Satellites, Munich",
 		role: "Product owner for the customer portal",
@@ -36,6 +43,7 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
+			title: "A new satellite system needed a portal on day one",
 			blocks: [
 				{ type: "p", text: "SES needed a self-service portal for O3b mPOWER, its next-generation satellite system, to replace the old customer extranet before the satellites entered service. Customers in cruise, aviation, and government would use it to manage contracts, track their service and terminals, and raise tickets. The portal had to be live when the satellites entered service, because new customers would onboard there from the first day. When I joined, the supplier that wrote the original requirements had been released, and the backlog they left couldn't be built from." },
 			],
@@ -43,6 +51,7 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "the-decision",
 			heading: "The decision",
+			title: "Redefine the product before building more of it",
 			blocks: [
 				{ type: "p", text: "I could patch the supplier's stories one sprint at a time, or redefine the product first. I chose to redefine it, and rewrote all 95 user stories with acceptance criteria so engineering had one consistent definition of the MVP." },
 				{ type: "p", text: "Stakeholders also disagreed on parts of the scope, such as how service-level dates should work. Rather than hold the MVP until every question was settled, I split each blocked item into its own story and kept the rest moving." },
@@ -51,6 +60,7 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "my-role",
 			heading: "My role",
+			title: "I owned the product definition and the backlog",
 			blocks: [
 				{ type: "p", text: "I owned the product definition and the backlog for a team of 3 engineers, with 2 business leads, a solution architect, and QA. I reviewed the screens with the UI designer in Figma, ran refinement and sprint demos with the business leads, and led user acceptance testing." },
 			],
@@ -58,6 +68,7 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "what-i-did",
 			heading: "What I did",
+			title: "Shaped the MVP around what each sector needed",
 			blocks: [
 				{
 					type: "list",
@@ -73,6 +84,7 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "what-happened",
 			heading: "What happened",
+			title: "Onboarding 18% faster in testing, against a 20% target",
 			blocks: [
 				{
 					type: "outcomes",
@@ -87,13 +99,15 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
+			title: "Start from how customers used the old extranet",
 			blocks: [
-				{ type: "p", text: "I'd use the old extranet's usage data to decide the MVP's scope. I rebuilt the backlog from the supplier's scope, and the extranet I was keeping running already showed which features customers used most." },
+				{ type: "p", text: "I rebuilt the backlog from the supplier's scope, and the extranet I was keeping running already showed which features customers used most." },
 			],
 		},
 		{
 			id: "how-its-built",
 			heading: "How it's built",
+			title: "Industry-standard APIs into SES's business systems",
 			blocks: [
 				{
 					type: "list",
