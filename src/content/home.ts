@@ -59,7 +59,7 @@ export const about = {
 
 /** Identical on the site, the resume and LinkedIn. */
 export const shortBio =
-	"Product, AI, and data leader with almost 10 years turning business data into products that people and AI agents rely on. Leads AI for the business teams at a blockchain infrastructure company and owns company-wide AI ROI and a 115+ use-case portfolio saving £300K a year. Built its first business data platform and 20+ AI and data tools, agents, and automations on it.";
+	"Product leader with 10 years of experience. Owns the AI and data roadmap for business teams at Parity Technologies, a blockchain infrastructure company, and leads the community behind 115+ use cases saving £300K a year. Also led product ownership of B2B customer portals supporting £15M+ in revenue, and product for Gutchek, a consumer app with 30,000+ users.";
 
 /** Career timeline beside the About text, newest first. */
 export const timeline = [
