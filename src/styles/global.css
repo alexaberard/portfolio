@@ -226,12 +226,12 @@ body { font-size: 17px; }
 
 .contact { color: #ffffff; padding: 44px 0 36px; scroll-margin-top: 24px; }
 /* One row across the page: heading, sentence, then the buttons at the right edge. */
-.contact .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 56px; align-items: center; }
+.contact .wrap { display: grid; justify-items: start; gap: 20px; }
 .contact h2 { margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
-.contact p { margin: 0; font-size: 17px; color: #d4d4d8; max-width: 440px; }
 .contact .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 /* Light green marks contact: the header pill and the email button it leads to. */
 .contact .btn-light { background: var(--mint); }
+.contact .ext { display: none; }
 
 /* ---------- Case-study page ---------- */
 /* One left edge for the whole page: the breadcrumb, title, results, hero, rail and story.
@@ -332,8 +332,6 @@ body { font-size: 17px; }
     .work-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .heroimg { padding: 28px; }
-    .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .contact p { max-width: 560px; }
 }
 @media (max-width: 800px) {
     .wrap { padding: 0 18px; }
@@ -361,6 +359,10 @@ body { font-size: 17px; }
     .contact { padding: 44px 0 36px; }
     .site-footer { border-radius: 28px 28px 0 0; margin-top: 56px; }
     .contact h2 { font-size: 36px; }
+    /* On phones the email address and LinkedIn are large underlined links rather than buttons. */
+    .contact .cta { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .contact .cta .btn { padding: 0; border: 0; border-radius: 0; background: none; color: #ffffff; font-size: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .contact .ext { display: inline; }
     .heroimg, .heroimg.has-diagram { padding: 14px; border-radius: 24px; margin-top: 24px; }
     .diagram-card, .bdiagram { padding: 12px; border-radius: 16px; }
     .heroimg, .bshot { padding: 18px; border-radius: 24px; }

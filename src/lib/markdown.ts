@@ -39,14 +39,14 @@ export function homeMarkdown(): string {
 		site.roleLine,
 		`## ${hero.headlineStart}${hero.headlineAccent}${hero.headlineEnd}`,
 		hero.intro,
+		`[Resume](${abs("/resume.md")})`,
 		stats.map((stat) => `- **${stat.value}** ${stat.label}`).join("\n"),
 		"## Case studies",
 		...cards,
 		`## ${about.heading}`,
 		...about.paragraphs,
 		`## ${contact.heading}`,
-		contact.text,
-		`${contactLine} · [Resume](${abs("/resume.md")})`,
+		contactLine,
 		`Last updated ${site.lastUpdated}`,
 	].join("\n\n") + "\n";
 }
@@ -113,7 +113,7 @@ export function llmsText(): string {
 	return [
 		`# ${site.name}`,
 		`> ${shortBio}`,
-		`${site.roleLine}. ${contact.text}`,
+		`${site.roleLine}.`,
 		"## Pages",
 		[
 			`- [Home](${abs("/index.md")}): who Alexa is, her results, and five case studies`,
