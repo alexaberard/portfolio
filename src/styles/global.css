@@ -234,9 +234,9 @@ body { font-size: 17px; }
 .contact .btn-light { background: var(--mint); }
 
 /* ---------- Case-study page ---------- */
-/* One left edge for the whole page: the breadcrumb, title, rail, hero and story.
-   On wide screens the results and facts sit in a rail beside the story. Below 1100px the results
-   move into the dark band under the title, and role, timeline and team sit above the hero. */
+/* One left edge for the whole page: the breadcrumb, title, results, hero, rail and story.
+   The three results sit in the dark band under the title at every width. On wide screens role,
+   timeline and team sit in a rail beside the story; below 1100px they sit above the hero. */
 .cs-page { --rail: 200px; --gap: 64px; --col: 680px; --page: calc(var(--rail) + var(--gap) + var(--col)); }
 .cs-page .crumb, .cs-intro { max-width: var(--page); margin-left: auto; margin-right: auto; }
 .crumb { font-size: 14.5px; color: #c8c8cc; margin: 0; padding: 36px 0 24px; }
@@ -244,22 +244,14 @@ body { font-size: 17px; }
 .band.cs { padding-bottom: 56px; }
 .band.cs h1 { margin: 0 0 18px; max-width: 820px; font-size: 52px; line-height: 1.06; letter-spacing: -0.035em; }
 .band.cs h1 { margin-bottom: 0; }
-.cs-bandstats { display: none; }
-.cs-page > .wrap { container-type: inline-size; }
+.cs-bandstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: var(--col); margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.cs-bandstats b { display: block; color: #ffffff; font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+.cs-bandstats span { display: block; margin-top: 6px; color: #c8c8cc; font-size: 14.5px; line-height: 1.4; }
 .cs-grid { display: grid; grid-template-columns: var(--rail) minmax(0, var(--col)); column-gap: var(--gap); justify-content: center; align-items: start; }
 .cs-hero { grid-column: 1 / -1; grid-row: 1; }
-/* A diagram at the top of the page runs the full site width on desktop, so its text stays readable. */
-.cs-hero.is-diagram { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); }
-/* Browsers without container queries (before Safari 16 and Chrome 105) measure from the window instead,
-   leaving 20px for a scrollbar. */
-@supports not (width: 1cqw) {
-    .cs-hero.is-diagram { width: min(1168px, calc(100vw - 132px)); margin-left: calc((100% - min(1168px, calc(100vw - 132px))) / 2); }
-}
 .cs-rail { grid-column: 1; grid-row: 2; margin-top: 56px; display: grid; gap: 22px; }
 .cs-main { grid-column: 2; grid-row: 2; margin-top: 56px; min-width: 0; }
-.cs-rail .st b { display: block; font-size: 28px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
-.cs-rail .st span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--body); }
-.cs-rail dl { margin: 0; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+.cs-rail dl { margin: 0; display: grid; gap: 14px; }
 .cs-rail dt { margin: 0 0 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
 .cs-rail dd { margin: 0; font-size: 14.5px; line-height: 1.4; }
 
@@ -274,6 +266,11 @@ body { font-size: 17px; }
 .heroimg.has-diagram, .bdiagram { padding: 28px; border-radius: 32px; }
 .bdiagram { background: var(--soft); }
 .diagram-card, .bdiagram .diagram-scroll { background: #ffffff; border-radius: 16px; padding: 24px; }
+/* On desktop a diagram at the top of the page lines up with the title, with a slimmer frame so it stays as large as it can. */
+@media (min-width: 1101px) {
+    .heroimg.has-diagram { padding: 16px; }
+    .heroimg .diagram-card { padding: 16px; }
+}
 .diagram-scroll { overflow-x: auto; }
 .diagram-scroll svg { display: block; width: 100%; min-width: 940px; height: auto; }
 .sec .fig { margin-top: 24px; }
@@ -310,16 +307,13 @@ body { font-size: 17px; }
 /* Case-study pages switch to one column below 1100px: from there up, the rail layout (1,056px with
    the page margins) fits with room for a full-width diagram at the top. */
 @media (max-width: 1100px) {
-    /* One 680px column. The results move into the dark band; role, timeline and team stay stacked above the hero. */
+    /* One 680px column, with role, timeline and team stacked above the hero. */
     .cs-grid { grid-template-columns: minmax(0, var(--col)); justify-content: start; }
-    .cs-bandstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: var(--col); margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-    .cs-bandstats b { display: block; color: #ffffff; font-size: 24px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
-    .cs-bandstats span { display: block; margin-top: 5px; color: #c8c8cc; font-size: 13.5px; line-height: 1.35; }
+    .cs-bandstats { gap: 12px; margin-top: 28px; padding-top: 22px; }
+    .cs-bandstats b { font-size: 24px; }
+    .cs-bandstats span { margin-top: 5px; font-size: 13.5px; line-height: 1.35; }
     .cs-rail { grid-column: 1; grid-row: 1; margin-top: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-    .cs-rail .st { display: none; }
-    .cs-rail dl { padding-top: 0; border-top: 0; }
     .cs-hero { grid-column: 1; grid-row: 2; }
-    .cs-hero.is-diagram { width: auto; margin-left: 0; }
     .cs-main { grid-column: 1; grid-row: 3; margin-top: 40px; }
     .heroimg .has-col .v-wide { display: none; }
     .heroimg .has-col .v-col { display: block; }

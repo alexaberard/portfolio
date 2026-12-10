@@ -44,7 +44,6 @@ const article = {
 				<p class="crumb"><a href="/#work">Work</a> / {study.company}</p>
 				<div class="cs-intro">
 					<h1>{study.headline}</h1>
-					{/* Below 1100px the three results sit in the dark band; above it they sit in the rail. */}
 					<div class="cs-bandstats">
 						{
 							study.stats.map((stat) => (
@@ -61,15 +60,7 @@ const article = {
 
 		<div class="wrap">
 			<div class="cs-grid">
-				<aside class="cs-rail" aria-label="Results and facts">
-					{
-						study.stats.map((stat) => (
-							<div class="st">
-								<b>{stat.value}</b>
-								<span>{stat.label}</span>
-							</div>
-						))
-					}
+				<aside class="cs-rail" aria-label="Role, timeline and team">
 					<dl>
 						{
 							facts.map(([label, value]) => (
@@ -82,7 +73,7 @@ const article = {
 					</dl>
 				</aside>
 
-				<div class:list={["cs-hero", { "is-diagram": study.hero.kind === "diagram" }]}>
+				<div class="cs-hero">
 					<VisualFigure visual={study.hero} variant="hero" colour={study.colour} eager />
 				</div>
 
