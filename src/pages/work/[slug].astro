@@ -91,7 +91,7 @@ const article = {
 					<div>
 						{section.collapsed ? (
 							<details class="tech">
-								<summary>Show the technical notes</summary>
+								<summary><span class="show">Show</span><span class="hide">Hide</span>&nbsp;the technical notes</summary>
 								{section.blocks.map((block) =>
 									block.type === "list" ? (
 										<ul>

@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
-	order: 4,
+	order: 2,
 	title: "Governed AI agents for Parity's business teams",
 	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
@@ -50,7 +50,7 @@ export const aiAgents: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I own the agent roadmap for the business teams and the shared data layer the agents use. I ran discovery with each process owner, designed the agents and their review steps, and wrote the AI policy they run under with Legal and Security. I built four agents jointly with Talent, programme management, and Operations, and each agent has a named owner in its team." },
+				{ type: "p", text: "I own the agent roadmap for the business teams and the shared data layer the agents use. I ran discovery with each process owner, designed the agents and their review steps, and wrote the AI policy they run under with Legal and Security. Parity assigns engineering teams to its larger business-team products, such as the three Polkadot products I own, while smaller agents and automations are built inside the business teams. I built the shared layer and most of these agents, four of them jointly with Talent, programme management, and Operations, and each agent has a named owner in its team." },
 			],
 		},
 		{

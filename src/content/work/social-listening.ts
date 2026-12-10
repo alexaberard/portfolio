@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const socialListening: CaseStudy = {
 	slug: "social-listening",
-	order: 5,
+	order: 3,
 	title: "AI social-listening product at Parity",
 	shortTitle: "AI social-listening product",
 	company: "Parity Technologies",
@@ -51,7 +51,7 @@ export const socialListening: CaseStudy = {
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I own the product end to end, from the scope I wrote with Comms to the privacy rules, the labels, the quality checks, and the roadmap. I built most of it hands-on with Claude Code, on BigQuery, Gemini on Vertex AI, and a Next.js app, starting small to keep the test cheap. An engineer contributed, and engineering reviewed infrastructure changes. I still decide what it collects, what it costs, and what ships next." },
+				{ type: "p", text: "I own the product end to end, from the scope I wrote with Comms to the privacy rules, the labels, the quality checks, and the roadmap. I built the MVP myself to keep the test cheap, and once it proved its use, it earned engineering support. I still decide what it collects, what it costs, and what ships next." },
 			],
 		},
 		{
@@ -103,6 +103,7 @@ export const socialListening: CaseStudy = {
 				{
 					type: "list",
 					items: [
+						"I built the MVP hands-on with Claude Code, on BigQuery, Gemini on Vertex AI, and a Next.js app. An engineer now contributes, and engineering reviews infrastructure changes.",
 						"Nightly jobs collect posts from the Polkadot Forum, Reddit, Google News, Stack Overflow, and X into BigQuery. Boolean keyword rules stop obvious collisions, such as polka-dot fashion or price parity, before they reach the model.",
 						"Gemini on Vertex AI labels each post once, for sentiment, topics, audience, price talk, and bug reports. It runs in the same Google Cloud project as the data, so posts never leave our environment, and a daily cap limits AI spend.",
 						"Each label stores its prompt version, so old posts can be re-run under a new prompt and compared before a switch.",

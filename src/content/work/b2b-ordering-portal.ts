@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
-	order: 2,
+	order: 4,
 	title: "First B2B ordering portal at International Paper",
 	shortTitle: "First B2B ordering portal",
 	company: "International Paper",
@@ -11,7 +11,7 @@ export const b2bOrderingPortal: CaseStudy = {
 	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in 5-year revenue forecast at launch.",
 	summary: {
 		company: "International Paper, Memphis",
-		role: "Product owner on the scrum team (job title: Technical Business Analyst)",
+		role: "Product owner for the ordering portal",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
 		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
 		outcome: "30 enterprise customers live, $10M 5-year revenue forecast at launch, and still live today as IP GoBox",

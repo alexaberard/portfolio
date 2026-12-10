@@ -43,8 +43,8 @@ export const aiPortfolio: CaseStudy = {
 			id: "the-decision",
 			heading: "The decision",
 			blocks: [
-				{ type: "p", text: "Since early 2025 I'd been mapping each department's processes with its leads. That showed me where AI was worth the cost and where a rule or a script would do. When I audited the community's 115 use cases against that map, almost half were dormant. The biggest returns came from tools that whole teams relied on, not from personal assistants." },
-				{ type: "p", text: "I could keep growing the count, or rebuild the portfolio around adoption and value. I chose to rebuild, even though it meant shrinking a number I'd built and archiving work that colleagues cared about. The hardest calls were agents with high usage that all came from one person, since they worked as a personal assistant rather than a team tool." },
+				{ type: "p", text: "Since early 2025 I'd been mapping each department's processes with its leads. That showed me where AI was worth the cost and where a rule or a script would do. When I audited the community's 115 use cases against that map, almost half were dormant or duplicated. The biggest returns came from tools that whole teams relied on, not from personal assistants." },
+				{ type: "p", text: "I could keep growing the count, or rebuild the portfolio around adoption and value. I chose to rebuild, even though it meant shrinking a number I'd built and reworking use cases that colleagues cared about. Most of the dormant ones became shared skills or reusable agents, or were folded into team agents, so a team ran one agent instead of everyone running their own. The rest were retired once nobody used them. The hardest calls were agents with high usage that all came from one person, since they worked as a personal assistant rather than a team tool." },
 			],
 		},
 		{
@@ -61,7 +61,7 @@ export const aiPortfolio: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Prioritised every use case with its owner on value, usage, and cost to maintain, then archived, merged, revived, or scaled each one. I walked the community through the results before anything changed.",
+						"Prioritised every use case with its owner on value, usage, and cost to maintain, then merged, rebuilt, retired, or scaled each one. I walked the community through the results before anything changed.",
 						"Made the success metric harder to hit. Only validated savings count, freed-up time counts at 70%, and every cost is included, from tool spend to builder time and hosting.",
 						"Cut duplicate tool spend. Gemini became the default because our data already lives in Google, Claude went only to 10 power users who made a case for it, and we dropped ChatGPT and duplicate tools.",
 						"Moved the roadmap from personal assistants to shared team agents, with reusable skills that any agent can draw on.",
@@ -77,7 +77,7 @@ export const aiPortfolio: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "Return on AI spend:", text: "0.8x in January, 2.2x in November, against a 3.0x target" },
-						{ lead: "£300K a year", text: "saved across the community's 115+ use cases" },
+						{ lead: "£300K a year", text: "saved by the community's live use cases" },
 						{ lead: "65% of AI use", text: "by business staff now in automated workflows or agents rather than basic chat" },
 						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents, and automations I've launched for the business teams" },
 						{ lead: "AI governance:", text: "a policy for 250 staff, written with Legal and Security in line with the EU AI Act, that requires human oversight of every AI tool" },
@@ -90,7 +90,7 @@ export const aiPortfolio: CaseStudy = {
 			id: "what-id-do-differently",
 			heading: "What I'd do differently",
 			blocks: [
-				{ type: "p", text: "I'd set the measurement rules before the first use case was logged. The community logged use cases from the start, but many early entries were estimates with no recorded before and after. I'd also review dormant use cases every quarter. Next, I'm improving how we measure value ahead of 2027, when most of our vendor contracts renew." },
+				{ type: "p", text: "I'd set the measurement rules before the first use case was logged. The community logged use cases from the start, but many early entries were estimates with no recorded before and after. I'd also review dormant use cases every quarter. Next, I'm closing the gap to 3.0x with more advanced agent capabilities, and improving how we measure value ahead of 2027, when most of our vendor contracts renew." },
 			],
 		},
 	],
