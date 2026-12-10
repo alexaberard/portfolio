@@ -4,8 +4,8 @@ import type { CaseStudy } from "../types";
 export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
 	order: 4,
-	title: "Governed AI agents for Parity's back-office teams",
-	shortTitle: "Governed AI agents for back-office teams",
+	title: "Governed AI agents for Parity's business teams",
+	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
 	colour: "mint",
 	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
@@ -18,10 +18,9 @@ export const aiAgents: CaseStudy = {
 		skills: "AI governance, agent design, human-in-the-loop",
 	},
 	card: {
-		description: "I launched AI agents for Parity's confidential back-office workflows, including People Partner 1:1s and monthly governance reporting for directors. These workflows offered the largest time savings and carried the highest compliance risk, so I built governance into the data layer rather than the prompt. A custom MCP server enforces least-privilege access to approved fields and runs as the signed-in user, and every high-impact output goes through human-in-the-loop review.",
+		description: "I launched agents for People, Talent, Events and Operations, including 1:1 prep and directors' monthly updates, with least-privilege data access and human review.",
 		figures: [
-			{ value: "40+ hours", label: "of work automated a month" },
-			{ value: "88%", label: "less 1:1 admin for People Partners" },
+			{ value: "40+ hours", label: "of manual work automated a month" },
 		],
 	},
 	hero: { kind: "diagram", name: "agent-architecture", alt: "Container diagram of how Parity's AI agents reach company data and documents. A team member asks an agent in Asana. The agent calls a custom MCP app, which sends the request as the signed-in user to a read-only MCP server on Cloud Run. The server reads the data platform and returns only team, manager, location, and start date, never pay or personal data. Output goes to a named reviewer. Separately, a gateway between Claude and Google Workspace skips files labelled restricted and redacts sensitive values from everything else.", caption: "How agents reach company data and documents, with the product decisions marked." },

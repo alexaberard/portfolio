@@ -1,50 +1,10 @@
 // Approved home-page copy. Do not reword: every line here was signed off.
-import type { Figure, WorkCard } from "./types";
+import type { Figure } from "./types";
 
 export const stats: Figure[] = [
-	{ value: "0.8x → 2.2x", label: "Increased AI ROI, 2026" },
-	{ value: "950+ hours", label: "Annual time savings across business teams" },
-	{ value: "£17M+", label: "Revenue and cost savings across customer portals and data products" },
-];
-
-export const additionalWorkHeading = "Additional work";
-
-export const additionalWork: WorkCard[] = [
-	{
-		title: "Complaints system rewrite",
-		company: "International Paper",
-		figure: { value: "40%", label: "faster complaint closure" },
-		second: "10% lower defect rates",
-		description: "As product owner for the rewrite of International Paper's customer complaints system, used by 6,000+ people across its mills and box plants, I owned the backlog and designed automated credit processing, with human-in-the-loop verification against production data before any credit is issued.",
-	},
-	{
-		title: "Payment orchestration",
-		company: "Payoneer",
-		figure: { value: "£250K", label: "recovered for a customer" },
-		second: "300+ question client survey cut to 15",
-		description: "I analysed millions of transactions on Payoneer's payment orchestration platform and found recoverable failures that a generic error-code mapping had marked as final. I corrected the mapping so more failed payments were retried through another acquirer, and turned the analysis into a conversion case study for sales. I also redesigned the client survey and analysed the responses alongside years of RFP data I consolidated in BigQuery, which informed the product roadmap.",
-	},
-	{
-		title: "R&D tax-credit evidence pipeline",
-		company: "Parity",
-		figure: { value: "£280K", label: "in estimated reimbursable R&D costs" },
-		second: "160 hours of manual review replaced",
-		description: "I owned the evidence base for Parity's German R&D tax credit and translated the law into requirements and classification rules. I chose Claude as the classifier after a blind evaluation against Gemini, with a principal engineer reviewing the labels. I built an auditable seven-stage BigQuery pipeline that classified nearly 5,000 engineering items and modelled the qualifying R&D costs per person, project, and month.",
-	},
-	{
-		title: "First business data platform",
-		company: "Parity",
-		figure: { value: "70%", label: "fewer basic reporting requests" },
-		second: "50 users across 5 departments",
-		description: "I led Parity's first business data platform from zero to one, so five departments could self-serve reporting from one governed source of truth instead of manual spreadsheets. I defined the data model and access rules, including least-privilege access and purpose-limited views for HR and pay data, and built the integrations with Humaans, Ashby, NetSuite, Planful, and Asana on GCP. Leadership now self-serves headcount, hiring, budget, and attrition reporting, and Parity's AI agents and internal tools run on the same platform.",
-	},
-	{
-		title: "Workforce Planning Tool",
-		company: "Parity",
-		figure: { value: "35", label: "managers live" },
-		second: "150+ hours a year of manual planning work automated",
-		description: "I launched Parity's workforce planning product to move headcount and compensation planning off fragmented spreadsheets and into one governed process for managers and HR. I designed role-based access that inherits from the HRIS reporting hierarchy, so the product scales across the organisation without onboarding overhead and compensation data stays within each manager's remit. HR now reviews every compensation proposal in one place, and leaders plan exits and backfills against headcount data that refreshes nightly.",
-	},
+	{ value: "0.8x → 2.2x", label: "Return on AI tool spend, 2026" },
+	{ value: "950+ hours", label: "Saved a year across business teams" },
+	{ value: "£17M+", label: "Portal revenue plus AI and data savings" },
 ];
 
 export const about = {

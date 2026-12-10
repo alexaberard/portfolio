@@ -18,10 +18,10 @@ export const aiPortfolio: CaseStudy = {
 		skills: "Portfolio strategy, discovery, prioritisation",
 	},
 	card: {
-		description: "I own Parity's AI product portfolio for the business teams, including 115+ use cases from the AI community I founded. I ran process discovery with each department, prioritised the roadmap by adoption and value, and shifted investment from personal assistants to shared team agents. Leadership now allocates AI budget using the ROI model I defined.",
+		description: "I own the AI roadmap for Parity's business teams, and moved spend from personal assistants to shared team agents.",
 		figures: [
-			{ value: "0.8x → 2.2x", label: "AI ROI in 2026" },
-			{ value: "£300K", label: "a year in savings" },
+			{ value: "115+", label: "use cases in production" },
+			{ value: "£300K", label: "a year saved" },
 		],
 	},
 	hero: { kind: "diagram", name: "portfolio-review", alt: "Process diagram of the portfolio review. I mapped each department's processes, audited 115 live use cases against the map, shared adoption data with each owner, scored each one together on value, usage, and cost to maintain, prioritised every use case, and walked the AI community through the results. Each use case was then archived, merged, revived, or scaled.", caption: "How I reviewed the portfolio with each use case's owner." },

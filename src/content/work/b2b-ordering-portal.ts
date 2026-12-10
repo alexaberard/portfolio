@@ -18,7 +18,7 @@ export const b2bOrderingPortal: CaseStudy = {
 		skills: "Customer discovery, go-to-market, backlog ownership",
 	},
 	card: {
-		description: "I led product ownership of International Paper's first B2B ordering portal, built at Amazon's request and still live today as IP GoBox. I ran discovery with Amazon's packaging buyers and inside sales reps, owned the backlog through an Amazon pilot, and led a staged rollout from a read-only MVP to self-service ordering.",
+		description: "Amazon asked for online ordering. I led discovery with its buyers and a staged launch to self-service. Still live as IP GoBox.",
 		figures: [
 			{ value: "30", label: "enterprise customers live" },
 			{ value: "$10M", label: "5-year revenue forecast at launch" },

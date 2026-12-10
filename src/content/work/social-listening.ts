@@ -18,10 +18,10 @@ export const socialListening: CaseStudy = {
 		skills: "Build vs buy, LLM evaluation, adoption",
 	},
 	card: {
-		description: "I designed and built Parity's AI social-listening product to track the public conversation about Polkadot. I made the build-vs-buy call to launch a scoped MVP for Comms instead of a £35K-a-year subscription. I selected the Gemini model by evaluating two against a hand-labelled sample, then iterated the prompts on errors users flagged after launch. Five teams now use it daily, including Legal and developer experience.",
+		description: "I made the build-vs-buy call, chose the model by testing two against hand-labelled posts, and launched an MVP for Comms.",
 		figures: [
 			{ value: "£35K", label: "a year avoided" },
-			{ value: "10+ hours", label: "a week saved" },
+			{ value: "5 teams", label: "using it daily" },
 		],
 	},
 	hero: { kind: "image", src: "/images/social-listening-search-1924.webp", width: 1924, height: 2084, alt: "Screenshot of the social-listening product showing a search for Polkadot, with an AI-generated summary, post counts, sentiment, and sources", caption: "A search for Polkadot in the product, with the AI summary, sentiment, and sources." },

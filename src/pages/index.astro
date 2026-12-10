@@ -1,6 +1,6 @@
 ---
 import VisualFigure from "../components/VisualFigure.astro";
-import { about, additionalWork, additionalWorkHeading, shortBio, stats, timeline } from "../content/home";
+import { about, shortBio, stats, timeline } from "../content/home";
 import { caseStudies } from "../content/work";
 import { hero, knowsAbout, site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
@@ -37,11 +37,13 @@ const person = {
 		<div class="wrap">
 			<div class="hero">
 				<div>
-					<h1>{hero.headlineStart}{hero.headlineAccent}{hero.headlineEnd}</h1>
-					<p class="role">{site.roleLine}</p>
+					<div class="titlerow">
+						<img class="avatar" src="/images/alexa-berard.webp" width="72" height="72" alt="" />
+						<h1>{hero.headlineStart}<span class="nowrap">{hero.headlineAccent}</span>{hero.headlineEnd}</h1>
+					</div>
 					<p class="intro">{hero.intro}</p>
 					<div class="cta">
-						<a href="#work" class="btn btn-light">See my work</a>
+						<a href={`mailto:${site.email}?subject=${encodeURIComponent("Product Manager role")}`} class="btn btn-light">Email me</a>
 						<a href="/resume/" class="btn btn-outline">Resume</a>
 					</div>
 				</div>
@@ -83,26 +85,6 @@ const person = {
 							</a>
 						</div>
 						<VisualFigure visual={study.cardVisual ?? study.hero} variant="card" eager={index === 0} />
-					</article>
-				))
-			}
-		</section>
-
-		<section aria-labelledby="more-heading">
-			<h2 id="more-heading" class="page-h2">{additionalWorkHeading}</h2>
-			{
-				additionalWork.map((card) => (
-					<article class="work-row">
-						<div>
-							<h3>{card.title}</h3>
-							<p class="c">{card.company}</p>
-						</div>
-						<p class="d">{card.description}</p>
-						<div class="num">
-							<p class="f">{card.figure.value}</p>
-							<p class="l">{card.figure.label}</p>
-							<p class="m2">{card.second}</p>
-						</div>
 					</article>
 				))
 			}
