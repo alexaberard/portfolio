@@ -290,8 +290,8 @@ body { font-size: 17px; }
 .sec li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--body); font-size: 18px; line-height: 1.65; }
 .sec li:last-child { border-bottom: 1px solid var(--line); }
 .sec .note { font-size: 14.5px; color: var(--mute); font-style: italic; margin-top: 20px; }
-/* The one emphasis on the page: the decision, in one line. */
-.cs-call { margin: 22px 0 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--ink); font-size: 21px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; color: var(--ink) !important; }
+/* The one emphasis on the page: the decision, in one line, marked in the case study's own colour. */
+.cs-call { margin: 22px 0 0; padding: 2px 0 2px 18px; border-left: 5px solid var(--accent, var(--ink)); font-size: 21px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; color: var(--ink) !important; }
 /* Diagram versions: the wide original in the hero, the column version in the story, the phone
    version on phones. A diagram without a phone version keeps its scroll width as a fallback. */
 .diagram-scroll .v { display: none; }

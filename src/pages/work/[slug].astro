@@ -38,7 +38,7 @@ const article = {
 <Layout title={study.title} description={study.result} path={path} markdown={`/work/${study.slug}.md`} band>
 	<script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(article)} />
 
-	<div class="cs-page">
+	<div class="cs-page" style={`--accent: var(--${study.colour})`}>
 		<div class="band cs">
 			<div class="wrap">
 				<p class="crumb"><a href="/#work">Work</a> / {study.company}</p>
