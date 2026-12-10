@@ -266,6 +266,13 @@ body { font-size: 17px; }
 .heroimg.has-diagram, .bdiagram { padding: 28px; border-radius: 32px; }
 .bdiagram { background: var(--soft); }
 .diagram-card, .bdiagram .diagram-scroll { background: #ffffff; border-radius: 16px; padding: 24px; }
+/* On desktop, role, timeline and team sit in a light grey card beside the story. */
+@media (min-width: 1101px) {
+    .cs-page { --rail: 220px; --gap: 44px; }
+    .cs-rail { padding: 22px 20px; border-radius: 22px; background: var(--soft); }
+    .cs-rail dl { gap: 24px; }
+    .cs-rail dt { margin-bottom: 6px; }
+}
 /* On desktop a diagram at the top of the page lines up with the title, with a slimmer frame so it stays as large as it can. */
 @media (min-width: 1101px) {
     .heroimg.has-diagram { padding: 16px; }
