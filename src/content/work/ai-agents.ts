@@ -18,7 +18,7 @@ export const aiAgents: CaseStudy = {
 		skills: "AI governance, agent design, human-in-the-loop",
 	},
 	card: {
-		description: "I launched agents for People, Talent, Events and Operations, including 1:1 prep and directors' monthly updates, with least-privilege data access and human review.",
+		description: "I launched agents for People, Talent, Events, and Operations, including 1:1 prep and directors' monthly updates, with least-privilege data access and human review.",
 		figures: [
 			{ value: "40+ hours", label: "of manual work automated a month" },
 		],
