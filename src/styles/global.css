@@ -250,6 +250,11 @@ body { font-size: 17px; }
 .cs-hero { grid-column: 1 / -1; grid-row: 1; }
 /* A diagram at the top of the page runs the full site width on desktop, so its text stays readable. */
 .cs-hero.is-diagram { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); }
+/* Browsers without container queries (before Safari 16 and Chrome 105) measure from the window instead,
+   leaving 20px for a scrollbar. */
+@supports not (width: 1cqw) {
+    .cs-hero.is-diagram { width: min(1168px, calc(100vw - 132px)); margin-left: calc((100% - min(1168px, calc(100vw - 132px))) / 2); }
+}
 .cs-rail { grid-column: 1; grid-row: 2; margin-top: 56px; display: grid; gap: 22px; }
 .cs-main { grid-column: 2; grid-row: 2; margin-top: 56px; min-width: 0; }
 .cs-rail .st b { display: block; font-size: 28px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }

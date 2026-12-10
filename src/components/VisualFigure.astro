@@ -57,11 +57,11 @@ const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}p
 }
 {
 	variant !== "card" && (
-		<figure class:list={["fig", { wide: variant === "body" }]}>
+		<figure class="fig">
 			{variant === "hero" && visual.kind === "diagram" && (
 				<div class:list={["heroimg", "has-diagram", colour]}>
 					<div class="diagram-card">
-						<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]} tabindex="0">
+						<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]}>
 							{versions.map((version) => <div class={`v ${version.cls}`} set:html={version.html} />)}
 						</div>
 					</div>
@@ -74,7 +74,7 @@ const cap = visual.kind === "image" ? `--cap: ${Math.round(visual.width / 1.8)}p
 			)}
 			{variant === "body" && visual.kind === "diagram" && (
 				<div class="bdiagram">
-					<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]} tabindex="0">
+					<div class:list={["diagram-scroll", { "has-col": col, "has-phone": phone }]}>
 						{versions.map((version) => <div class={`v ${version.cls}`} set:html={version.html} />)}
 					</div>
 				</div>
