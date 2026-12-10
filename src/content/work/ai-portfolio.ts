@@ -8,7 +8,7 @@ export const aiPortfolio: CaseStudy = {
 	shortTitle: "AI product portfolio for the business teams",
 	company: "Parity Technologies",
 	colour: "lilac",
-	headline: "Raising Parity's return on AI from 0.8x to 2.2x",
+	headline: "Raising Parity's AI ROI from 0.8x to 2.2x",
 	result: "Parity's business teams had 115 AI use cases and no reliable way to tell which were worth the money. I rebuilt the portfolio around adoption and value, and the return rose from 0.8x to 2.2x between January and November 2026.",
 	stats: [
 		{ value: "0.8x → 2.2x", label: "AI ROI, January to November 2026" },
@@ -34,7 +34,7 @@ export const aiPortfolio: CaseStudy = {
 	hero: { kind: "diagram", name: "portfolio-review", alt: "Process diagram of the portfolio review. I mapped each department's processes, audited 115 live use cases against the map, shared adoption data with each owner, scored each one together on value, usage, and cost to maintain, prioritised every use case, and walked the AI community through the results. Each use case was then archived, merged, revived, or scaled.", caption: "How I reviewed the portfolio with each use case's owner." },
 	cardVisual: { kind: "diagram", name: "card-portfolio-review", alt: "Diagram of the portfolio review: 115 live use cases audited, almost half dormant, each scored with its owner on value, usage, and cost to maintain, then archived, merged, revived, or scaled.", caption: "" },
 	bodyVisuals: [
-		{ after: "what-happened", visual: { kind: "diagram", name: "roi-chart", alt: "Bar chart of return on AI spend in 2026: 0.8x in January, 1.25x mid-year, and 2.2x in November, against a break-even line at 1.0x and a target line at 3.0x.", caption: "Return on AI spend in 2026, counting only live, validated savings." } },
+		{ after: "what-happened", visual: { kind: "diagram", name: "roi-chart", alt: "Bar chart of AI ROI in 2026: 0.8x in January, 1.25x mid-year, and 2.2x in November, against a break-even line at 1.0x and a target line at 3.0x.", caption: "AI ROI in 2026, counting only live, validated savings." } },
 	],
 	readMinutes: 3,
 	updated: "2026-12",
@@ -42,9 +42,9 @@ export const aiPortfolio: CaseStudy = {
 		{
 			id: "context",
 			heading: "Context",
-			title: "AI cost Parity more than it gave back",
+			title: "AI ROI started below break-even",
 			blocks: [
-				{ type: "p", text: "I own the AI and data roadmap for Parity's business teams, including the key result for return on AI spend. Leadership set a target of 3.0x. In January 2026 the return was 0.8x, so AI cost more than it gave back. The portfolio had grown from whatever looked promising at the time, and the heads of each function had no reliable way to tell which AI work was worth funding." },
+				{ type: "p", text: "I own the AI and data roadmap for Parity's business teams, including the key result for AI ROI. Leadership set a target of 3.0x. In January 2026 the return was 0.8x, below break-even. The portfolio had grown from whatever looked promising at the time, and the heads of each function had no reliable way to tell which AI work was worth funding." },
 			],
 		},
 		{
@@ -88,7 +88,7 @@ export const aiPortfolio: CaseStudy = {
 				{
 					type: "outcomes",
 					items: [
-						{ lead: "Return on AI spend:", text: "0.8x in January, 2.2x in November, against a 3.0x target" },
+						{ lead: "AI ROI:", text: "0.8x in January, 2.2x in November, against a 3.0x target" },
 						{ lead: "£300K a year", text: "saved by the community's live use cases" },
 						{ lead: "65% of AI use", text: "by business staff now in automated workflows or agents rather than basic chat" },
 						{ lead: "950+ hours a year", text: "saved by the 20+ AI and data tools, agents, and automations I've launched for the business teams" },

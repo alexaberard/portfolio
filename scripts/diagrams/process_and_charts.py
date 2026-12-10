@@ -89,8 +89,8 @@ def journey(W, marker):
 
 
 # ---------- ROI chart ----------
-R_TITLE = "Return on AI spend in 2026: value returned per £1 spent"
-R_BARS = [("January", 0.8, "0.8x", "AI cost more than it gave back", "#fff"), ("Mid-year", 1.25, "1.25x", "", "#fff"), ("November", 2.2, "2.2x", "£2.20 back per £1 spent", LILAC)]
+R_TITLE = "AI ROI in 2026: value returned per £1 spent"
+R_BARS = [("January", 0.8, "0.8x", "Below break-even", "#fff"), ("Mid-year", 1.25, "1.25x", "", "#fff"), ("November", 2.2, "2.2x", "Well above break-even", LILAC)]
 R_NOTES = [("What moved it", ["More value from team agents and tools", "Lower spend on duplicate tools"]),
            ("How it’s counted", ["Only validated savings count", "Freed-up time is discounted to 70%", "Every cost included: tools, builder time, hosting"])]
 
