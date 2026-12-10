@@ -4,8 +4,8 @@ import type { CaseStudy } from "../types";
 export const aiAgents: CaseStudy = {
 	slug: "ai-agents",
 	order: 4,
-	title: "AI agents for Parity's People Partners and directors",
-	shortTitle: "AI agents for People Partners and directors",
+	title: "Governed AI agents for Parity's business teams",
+	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
 	colour: "mint",
 	result: "I built AI agents that work on restricted HR and company data. They automate 40+ hours of work a month, and in May 2026 one of them was the most-used agent in the company.",
@@ -18,7 +18,7 @@ export const aiAgents: CaseStudy = {
 		skills: "AI governance, agent design, human-in-the-loop",
 	},
 	card: {
-		description: "I launched agents that prepare 1:1s and draft directors' monthly updates, with least-privilege data access and human review of high-impact output.",
+		description: "I launched agents for People, Talent, Events and Operations, including 1:1 prep and directors' monthly updates, with least-privilege data access and human review.",
 		figures: [
 			{ value: "40+ hours", label: "of manual work automated a month" },
 		],

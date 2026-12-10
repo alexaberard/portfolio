@@ -6,8 +6,6 @@ export const site = {
 	name: "Alexa Berard",
 	roleLine: "Senior Product Owner, AI & Data · London, UK",
 	location: "London, UK",
-	/** Shown beside the photo at the top of the home page. */
-	availability: "Open to Product Manager roles in London or UK-remote",
 	email: "alexa.g.berard@gmail.com",
 	linkedin: "https://www.linkedin.com/in/alexafila/",
 	lastUpdated: "December 2026",

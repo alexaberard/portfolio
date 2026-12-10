@@ -37,7 +37,6 @@ export function homeMarkdown(): string {
 	return [
 		`# ${site.name}`,
 		site.roleLine,
-		site.availability,
 		`## ${hero.headlineStart}${hero.headlineAccent}${hero.headlineEnd}`,
 		hero.intro,
 		stats.map((stat) => `- **${stat.value}** ${stat.label}`).join("\n"),
@@ -71,7 +70,6 @@ export function caseStudyMarkdown(study: CaseStudy): string {
 
 	return [
 		`# ${study.title}`,
-		study.result,
 		table,
 		...sections,
 		`*${study.publicNote}*`,
