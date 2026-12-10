@@ -21,7 +21,7 @@ const withLinks = (text: string) =>
 		<header class="resume-head">
 			<h1>{site.name}</h1>
 			<p>
-				{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/alexafila</a> · <a href={site.url}>{site.productionHost}</a>
+				{site.location} · <a href={`mailto:${site.email}`} data-copy-email={site.email}>{site.email}</a> · <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/alexafila</a> · <a href={site.url}>{site.productionHost}</a>
 			</p>
 			<a href="/resume.pdf" class="resume-button" target="_blank" rel="noopener">Download PDF</a>
 		</header>

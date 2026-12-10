@@ -1,18 +1,14 @@
 ---
-import { contact, nav, site } from "../data/site";
-
-const resume = nav.find((link) => link.label === "Resume");
+import { contact, site } from "../data/site";
 ---
 
 <footer class="site-footer">
 	<section id="contact" class="contact" aria-labelledby="contact-heading">
 		<div class="wrap">
 			<h2 id="contact-heading">{contact.heading}</h2>
-			<p>{contact.text}</p>
 			<div class="cta">
-					<a href={`mailto:${site.email}`} class="btn btn-light" style="word-break: break-all">{site.email}</a>
-					<a href={site.linkedin} target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
-					{resume && <a href={resume.href} class="btn btn-outline">Resume</a>}
+					<a href={`mailto:${site.email}`} data-copy-email={site.email} class="btn btn-light" style="word-break: break-all">{site.email}</a>
+					<a href={site.linkedin} target="_blank" rel="noopener" class="btn btn-outline">LinkedIn<span class="ext" aria-hidden="true"> ↗</span></a>
 			</div>
 		</div>
 	</section>
