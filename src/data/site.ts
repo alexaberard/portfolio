@@ -26,7 +26,7 @@ export const hero = {
 
 export const contact = {
 	heading: "Contact",
-	text: "I'm open to Product Manager roles in AI and data, in London or remote in the UK. The best way to reach me is email.",
+	text: "I'm open to Product Manager roles in AI and data, in London or remote in the UK.",
 } as const;
 
 export interface NavLink {

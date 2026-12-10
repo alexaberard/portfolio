@@ -98,7 +98,6 @@ export const socialListening: CaseStudy = {
 		{
 			id: "how-its-built",
 			heading: "How it's built",
-			collapsed: true,
 			blocks: [
 				{
 					type: "list",

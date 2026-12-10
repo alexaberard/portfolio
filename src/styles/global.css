@@ -274,12 +274,6 @@ body { font-size: 17px; }
 .sec > div:nth-of-type(2) { max-width: 700px; }
 .sec .wide { grid-column: 1 / -1; }
 .sec > div:first-child { min-width: 0; }
-/* Technical notes: closed until the reader asks for them. */
-.sec details.tech summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; list-style: none; }
-.sec details.tech summary::-webkit-details-marker { display: none; }
-.sec details.tech[open] summary { margin-bottom: 12px; }
-.sec details.tech .hide, .sec details.tech[open] .show { display: none; }
-.sec details.tech[open] .hide { display: inline; }
 .sec .note { font-size: 14.5px; color: var(--mute); font-style: italic; margin-top: 20px; }
 .sec .aside { margin: 18px 0 0; font-size: 15.5px; color: var(--body); max-width: 280px; }
 .out { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }

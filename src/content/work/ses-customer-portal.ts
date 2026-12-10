@@ -94,7 +94,6 @@ export const sesCustomerPortal: CaseStudy = {
 		{
 			id: "how-its-built",
 			heading: "How it's built",
-			collapsed: true,
 			blocks: [
 				{
 					type: "list",
