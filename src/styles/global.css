@@ -235,7 +235,7 @@ body { font-size: 17px; }
 
 /* ---------- Case-study page ---------- */
 /* One left edge for the whole page: the breadcrumb, title, rail, hero and story.
-   On wide screens the results and facts sit in a rail beside the story. Below 1000px the results
+   On wide screens the results and facts sit in a rail beside the story. Below 1100px the results
    move into the dark band under the title, and role, timeline and team sit above the hero. */
 .cs-page { --rail: 200px; --gap: 64px; --col: 680px; --page: calc(var(--rail) + var(--gap) + var(--col)); }
 .cs-page .crumb, .cs-intro { max-width: var(--page); margin-left: auto; margin-right: auto; }
@@ -302,14 +302,9 @@ body { font-size: 17px; }
 .next .go { padding: 10px 18px; font-size: 14px; flex: 0 0 auto; }
 
 /* ---------- Phones and small tablets ---------- */
-@media (max-width: 1000px) {
-    .card { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-    .shot { min-height: 300px; }
-    .work-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .heroimg { padding: 28px; }
-    .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .contact p { max-width: 560px; }
+/* Case-study pages switch to one column below 1100px: from there up, the rail layout (1,056px with
+   the page margins) fits with room for a full-width diagram at the top. */
+@media (max-width: 1100px) {
     /* One 680px column. The results move into the dark band; role, timeline and team stay stacked above the hero. */
     .cs-grid { grid-template-columns: minmax(0, var(--col)); justify-content: start; }
     .cs-bandstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: var(--col); margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
@@ -324,6 +319,15 @@ body { font-size: 17px; }
     .heroimg .has-col .v-wide { display: none; }
     .heroimg .has-col .v-col { display: block; }
 }
+@media (max-width: 1000px) {
+    .card { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .shot { min-height: 300px; }
+    .work-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .heroimg { padding: 28px; }
+    .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .contact p { max-width: 560px; }
+}
 @media (max-width: 800px) {
     .wrap { padding: 0 18px; }
     .band { border-radius: 0 0 28px 28px; padding-bottom: 28px; }
@@ -334,8 +338,6 @@ body { font-size: 17px; }
     .band.cs h1 { font-size: 34px; }
     .cs-bandstats b { font-size: 22px; }
     .cs-bandstats span { font-size: 13px; }
-    .has-phone .v-wide, .has-phone .v-col { display: none !important; }
-    .has-phone .v-phone { display: block; }
     .hero .intro { font-size: 17px; }
     .tiles { grid-template-columns: 1fr; margin-top: 28px; }
     .tiles div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.3); padding: 16px 0 14px; }
@@ -363,6 +365,13 @@ body { font-size: 17px; }
     .cs-call { font-size: 18px; }
     .out { grid-template-columns: 1fr; }
     .next { gap: 14px; border-radius: 26px; }
+}
+/* Diagrams switch to their phone versions below 600px, where the column version would shrink
+   below 90%. Between 600px and 800px the column version shows at 90% or more. */
+@media (max-width: 600px) {
+    .has-phone .v-wide, .has-phone .v-col { display: none !important; }
+    .has-phone .v-phone { display: block; }
+    .diagram-scroll .v-phone svg { max-width: 400px; margin: 0 auto; }
 }
 
 /* ---------- Phones: the home page ---------- */
