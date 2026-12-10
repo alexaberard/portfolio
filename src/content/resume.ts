@@ -21,6 +21,7 @@ export const resume: Resume = {
 				"Led discovery, build-vs-buy, and launch of an AI social-listening product adopted by 5 teams, saving 10+ hours a week and avoiding a subscription quoted at £35K a year",
 				"Shipped AI agents on a custom MCP server that take 40+ hours of manual work a month off business teams, with access controls agreed with Legal and Security",
 				"Founded Parity’s AI community of practice, which brought 80% of business staff to AI proficiency, with 65% of their AI use now in automated workflows or AI agents",
+				"Led 3 Polkadot products as Product Owner across 10 teams, taking a decentralised CMS to MVP, an encrypted company handbook into build, and an HRIS-synced work identity layer to technical design",
 				"Scoped an LLM classifier from German R&D tax-credit law, chose its model in a blind test reviewed by a principal engineer, and sized an estimated £280K in reimbursable costs in 3 days",
 				"Productised workforce planning as a self-serve app for 35 managers, replacing hand-built pay spreadsheets and automating 150+ hours a year of planning work",
 				"Set the business teams’ AI tooling strategy and rolled it out to 100% of them, making Gemini the default at no extra cost and leading Claude’s business case and security review for power users",
@@ -84,7 +85,7 @@ export const resume: Resume = {
 	achievements: [
 		"Panellist, [Data Decoded Manchester](https://datadecoded.com/mcr/speakers/alexa-berard/); selected for Parity’s media & speaker training with Heidi Mallace (2026)",
 		"Led a 4-person Comms, engineering, and design team as Product Owner of an in-house publishing prototype",
-		"Founded Parity’s Polkadot Product Working Group, which identified 10 services with viable Polkadot alternatives and seeded 2 in-house Polkadot prototypes",
+		"Founded Parity’s Polkadot Product Working Group, which identified 10 services with viable Polkadot alternatives and seeded 2 products",
 		"Mentor on She Does Data’s She Mentors programme for women in data (2026–27); mentored graduate hires at International Paper",
 	],
 	certifications: [
