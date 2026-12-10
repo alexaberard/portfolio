@@ -37,8 +37,10 @@ const person = {
 		<div class="wrap">
 			<div class="hero">
 				<div>
-					<h1>{hero.headlineStart}<span class="nowrap">{hero.headlineAccent}</span>{hero.headlineEnd}</h1>
-					<img class="avatar" src="/images/alexa-berard.webp" width="56" height="56" alt="" />
+					<div class="titlerow">
+						<img class="avatar" src="/images/alexa-berard.webp" width="72" height="72" alt="" />
+						<h1>{hero.headlineStart}<span class="nowrap">{hero.headlineAccent}</span>{hero.headlineEnd}</h1>
+					</div>
 					<p class="intro">{hero.intro}</p>
 					<div class="cta">
 						<a href={`mailto:${site.email}?subject=${encodeURIComponent("Product Manager role")}`} class="btn btn-light">Email me</a>
