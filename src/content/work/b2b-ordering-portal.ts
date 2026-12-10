@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const b2bOrderingPortal: CaseStudy = {
 	slug: "b2b-ordering-portal",
-	order: 2,
+	order: 4,
 	title: "First B2B ordering portal at International Paper",
 	shortTitle: "First B2B ordering portal",
 	company: "International Paper",
@@ -11,7 +11,7 @@ export const b2bOrderingPortal: CaseStudy = {
 	result: "I led product ownership of International Paper's first B2B ordering portal. By the time I left, 30 enterprise customers were using it, with $10M in 5-year revenue forecast at launch.",
 	summary: {
 		company: "International Paper, Memphis",
-		role: "Product owner on the scrum team (job title: Technical Business Analyst)",
+		role: "Product owner for the ordering portal",
 		timeline: "2019 to 2021, live for a year before I left in May 2021",
 		team: "Product owner (me), 3 engineers, a scrum master, and the business lead",
 		outcome: "30 enterprise customers live, $10M 5-year revenue forecast at launch, and still live today as IP GoBox",
@@ -45,14 +45,14 @@ export const b2bOrderingPortal: CaseStudy = {
 			heading: "The decision",
 			blocks: [
 				{ type: "p", text: "I started with discovery. I joined calls with Amazon's packaging buyers, sat with the inside sales reps who took phone and email orders to map what customers asked them most, and worked through the system requirements with the team that ran the box plants' order and inventory system. Most calls were customers checking stock or chasing an order rather than placing one, and the orders themselves were mostly reorders of the same products." },
-				{ type: "p", text: "During the build, writing orders back into that system took far longer than planned. I could hold the launch until ordering was ready, or release what worked and add ordering in stages. A read-only version would already answer most of those calls, so I chose to release in three stages. Customers could first check stock and track orders, then place orders with a person checking each one, and finally order on their own. The plant system's team and I agreed the threshold for that last step together: 8 weeks of orders written back with no errors. Removing the human check was a joint call based on the data." },
+				{ type: "p", text: "During the build, writing orders back into that system took far longer than planned. I could hold the launch until ordering was ready, or release what worked and add ordering in stages. A read-only version would already answer most of those calls, so I chose to release in three stages. Customers could first check stock and track orders, then place orders with a person checking each one, and finally order on their own. The plant system's team and I agreed the threshold for that last step together: 8 weeks of orders written back with no errors." },
 			],
 		},
 		{
 			id: "my-role",
 			heading: "My role",
 			blocks: [
-				{ type: "p", text: "I owned the backlog: I wrote and refined every user story with its acceptance criteria, planned each release, and ran sprint reviews. I also wrote the SLA, process flows, and architecture diagram, and led testing, including user acceptance testing with customers. I built the Power BI reporting that tracked recurring users, feature usage, retention, and churn. To support go-live, I wrote the user manual and customer training and sent a fortnightly update to the customers in our demos." },
+				{ type: "p", text: "I led product ownership on International Paper's first scrum team. I owned the backlog and every user story, planned each release, ran sprint reviews, and led user acceptance testing with customers. The commercial team wrote the business case and chose to pilot with Amazon alone, and I planned the roadmap around that pilot. I also set up the reporting that tracked adoption, from recurring users and feature usage to retention and churn, and supported the go-live with the user manual, customer training, and a fortnightly update to the customers in our demos." },
 			],
 		},
 		{
@@ -65,7 +65,7 @@ export const b2bOrderingPortal: CaseStudy = {
 						"Prioritised a read-only MVP over waiting for full ordering, so customers could start using the portal while the hardest integration was finished.",
 						"Kept a human in the loop on every order when ordering went live, because a wrong order in a plant's system is hard to undo.",
 						"Cut the dashboards that the engineers and I both wanted, since no customer had asked for them, and shipped a plain table with CSV export to protect the launch date.",
-						"Ran a three-month pilot with Amazon alone, and added their request for order history by ship-to location before opening the portal to other accounts.",
+						"Used the three-month Amazon pilot to test the roadmap, and added their request for order history by ship-to location before opening the portal to other accounts.",
 					],
 				},
 			],

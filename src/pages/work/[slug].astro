@@ -89,7 +89,22 @@ const article = {
 						{section.asides.map((text) => <p class="aside">{text}</p>)}
 					</div>
 					<div>
-						{section.blocks.map((block) => {
+						{section.collapsed ? (
+							<details class="tech">
+								<summary><span class="show">Show</span><span class="hide">Hide</span>&nbsp;the technical notes</summary>
+								{section.blocks.map((block) =>
+									block.type === "list" ? (
+										<ul>
+											{block.items.map((item) => (
+												<li>{item}</li>
+											))}
+										</ul>
+									) : block.type === "p" ? (
+										<p>{block.text}</p>
+									) : null,
+								)}
+							</details>
+						) : section.blocks.map((block) => {
 							if (block.type === "p") return <p>{block.text}</p>;
 							if (block.type === "list")
 								return (
