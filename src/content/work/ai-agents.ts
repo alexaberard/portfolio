@@ -8,7 +8,7 @@ export const aiAgents: CaseStudy = {
 	shortTitle: "Governed AI agents for business teams",
 	company: "Parity Technologies",
 	colour: "mint",
-	headline: "AI agents that work safely with Parity's confidential data",
+	headline: "AI agents that work safely with confidential data",
 	result: "Parity's most manual processes also handle its most confidential data. I agreed governed access with Legal and Security and launched agents that take 40+ hours of manual work off the business teams each month.",
 	stats: [
 		{ value: "40+ hours", label: "of manual work automated a month" },

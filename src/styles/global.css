@@ -415,3 +415,9 @@ body { font-size: 17px; }
     .card .figs span { font-size: 12.5px; }
     .card .go { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; font-size: 15px; line-height: 1; }
 }
+
+/* ---------- The smallest phones (320px) ---------- */
+/* Tighter header links, so Contact stays on screen. */
+@media (max-width: 360px) {
+    .site-nav a, .site-nav a:not(.pill) { padding: 8px 6px; }
+}
