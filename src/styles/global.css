@@ -173,6 +173,8 @@ body { font-size: 17px; }
 .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 /* Light green marks contact: the Email me button here and the underlines on the footer links. */
 .hero .cta .btn-light { background: var(--mint); }
+/* Centred, so "Copied" sits in the middle of the button after the address is copied. */
+.hero .cta .btn { text-align: center; }
 .nowrap { white-space: nowrap; }
 /* The small photo beside the headline is for phones; wider screens show the large photo. */
 .hero .avatar { display: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }

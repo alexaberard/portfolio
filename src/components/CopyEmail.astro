@@ -1,0 +1,40 @@
+---
+// On computers, email links copy the address instead of opening a mail app, because many people
+// use Gmail or Outlook in the browser, where a mailto link opens the wrong app or nothing at all.
+// On phones and tablets the links open the mail app as normal. Without this script, every link
+// still opens the mail app.
+---
+
+<p id="copy-email-status" class="sr-only" aria-live="polite"></p>
+
+<script>
+	const computer = window.matchMedia("(hover: hover) and (pointer: fine)");
+	const status = document.getElementById("copy-email-status");
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-copy-email]")) {
+		const label = link.textContent ?? "";
+		let timer: number | undefined;
+
+		link.addEventListener("click", async (event) => {
+			const email = link.dataset.copyEmail;
+			if (!computer.matches || !navigator.clipboard || !email) return;
+			event.preventDefault();
+			try {
+				await navigator.clipboard.writeText(email);
+			} catch {
+				window.location.href = link.href;
+				return;
+			}
+			// Keep the link at least as wide as before, so nothing next to it moves.
+			link.style.minWidth = `${link.getBoundingClientRect().width}px`;
+			link.textContent = "Copied";
+			if (status) status.textContent = `Email address copied: ${email}`;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				link.textContent = label;
+				link.style.minWidth = "";
+				if (status) status.textContent = "";
+			}, 2000);
+		});
+	}
+</script>

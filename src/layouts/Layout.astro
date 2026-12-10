@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
+import CopyEmail from "../components/CopyEmail.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
 
@@ -68,5 +69,6 @@ const canonical = new URL(path, site.url).href;
 			<slot />
 		</main>
 		<Footer />
+		<CopyEmail />
 	</body>
 </html>
