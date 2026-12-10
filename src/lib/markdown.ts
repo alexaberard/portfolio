@@ -70,7 +70,6 @@ export function caseStudyMarkdown(study: CaseStudy): string {
 
 	return [
 		`# ${study.headline}`,
-		study.result,
 		results,
 		table,
 		...sections,
