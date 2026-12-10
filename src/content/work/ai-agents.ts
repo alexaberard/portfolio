@@ -81,7 +81,7 @@ export const aiAgents: CaseStudy = {
 						{ lead: "Directors' updates:", text: "20 monthly updates from four functions and five entities now arrive as drafts" },
 					],
 				},
-				{ type: "p", text: "People Partners check every call output, and I spot-check 20% of the events analysis each month and adjust the prompts from what I find." },
+				{ type: "p", text: "People Partners check every call output and use most of them as written or with light edits. One in five needs a real correction, usually to a theme or the sentiment score. For the events reporting agents, I spot-check 20% of the records each month, and 5–10% need a fix, mostly where the same event is matched across three systems. I adjust the prompts from what I find." },
 			],
 		},
 		{

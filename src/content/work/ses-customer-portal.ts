@@ -14,14 +14,14 @@ export const sesCustomerPortal: CaseStudy = {
 		role: "Product owner for the customer portal",
 		timeline: "October 2021 to June 2022",
 		team: "Product owner (me), 3 engineers, 2 business leads, a solution architect, and QA",
-		outcome: "£7.5M in contracted revenue supported, and a projected 20% cut in customer onboarding time",
+		outcome: "£7.5M in contracted revenue supported, and onboarding 18% faster in user acceptance testing",
 		skills: "Product definition, MVP scope, customer migration",
 	},
 	card: {
 		description: "I led product definition of SES's new self-service portal, from a rewritten backlog to user acceptance testing.",
 		figures: [
 			{ value: "£7.5M", label: "contracted revenue supported" },
-			{ value: "20%", label: "faster onboarding projected" },
+			{ value: "18%", label: "faster onboarding in testing" },
 		],
 	},
 	hero: { kind: "image", src: "/images/ses-the-link-home-full.webp", width: 1420, height: 1940, alt: "The home screen of The Link, SES's customer portal, showing products, quotes, tickets, invoices, and reports", caption: "The Link's home screen, built from the user stories I wrote. Screen from", source: { label: "the UI designer's public portfolio", href: "https://geoffkrawiec.com/pf/ses-the-link-platform/" } },
@@ -37,7 +37,7 @@ export const sesCustomerPortal: CaseStudy = {
 			id: "context",
 			heading: "Context",
 			blocks: [
-				{ type: "p", text: "SES needed a self-service portal for O3b mPOWER, its next-generation satellite system, to replace the old customer extranet before the satellites entered service. Customers in cruise, aviation, and government would use it to manage contracts, track their service and terminals, and raise tickets. When I joined, the supplier that wrote the original requirements had been released, and the backlog they left couldn't be built from." },
+				{ type: "p", text: "SES needed a self-service portal for O3b mPOWER, its next-generation satellite system, to replace the old customer extranet before the satellites entered service. Customers in cruise, aviation, and government would use it to manage contracts, track their service and terminals, and raise tickets. The portal had to be live when the satellites entered service, because new customers would onboard there from the first day. When I joined, the supplier that wrote the original requirements had been released, and the backlog they left couldn't be built from." },
 			],
 		},
 		{
@@ -62,9 +62,9 @@ export const sesCustomerPortal: CaseStudy = {
 				{
 					type: "list",
 					items: [
-						"Shaped the MVP around what each sector needed, including real-time service and terminal tracking, service tickets, and views customised for cruise, aviation, and government customers.",
-						"Planned the retirement of the old extranet and the move of its customers onto the portal, and kept the extranet running for current customers in the meantime.",
-						"Checked the business case's onboarding target against time on task in user acceptance testing.",
+						"Shaped the MVP around what each sector needed, working it through with SES's account managers for cruise, aviation, and government. That set the core features, from real-time service and terminal tracking to service tickets and views customised for each sector.",
+						"Planned the retirement of the old extranet. New customers would start on the portal at launch, so I kept the extranet running for current customers and planned their move onto the portal.",
+						"Measured time on task in user acceptance testing against the business case's 20% onboarding target.",
 						"Ran train-the-trainer sessions so SES's own teams could onboard and support customers after handover.",
 					],
 				},
@@ -78,7 +78,7 @@ export const sesCustomerPortal: CaseStudy = {
 					type: "outcomes",
 					items: [
 						{ lead: "£7.5M in contracted revenue", text: "supported by the portal" },
-						{ lead: "20% faster onboarding", text: "projected for new customers, checked in user acceptance testing" },
+						{ lead: "18% faster onboarding", text: "in user acceptance testing, against a 20% target in the business case" },
 						{ lead: "Launched as The Link", text: "after I left, with the MVP in user acceptance testing when I handed over" },
 					],
 				},
