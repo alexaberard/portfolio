@@ -56,7 +56,8 @@ export interface CaseStudy {
 	};
 	card: {
 		description: string;
-		figures: [Figure, Figure];
+		/** One or two results. One result fills the row. */
+		figures: [Figure] | [Figure, Figure];
 	};
 	/** The visual at the top of the case-study page, and on the home-page card unless `cardVisual` is set. */
 	hero: Visual;
@@ -70,16 +71,6 @@ export interface CaseStudy {
 	sections: Section[];
 	/** The closing line about what was left out for public sharing. */
 	publicNote: string;
-}
-
-export interface WorkCard {
-	title: string;
-	company: string;
-	/** The headline result, shown large. */
-	figure: Figure;
-	/** A second result, shown under the first. */
-	second: string;
-	description: string;
 }
 
 export interface ResumeRole {

@@ -6,27 +6,29 @@ export const site = {
 	name: "Alexa Berard",
 	roleLine: "Senior Product Owner, AI & Data · London, UK",
 	location: "London, UK",
+	/** Shown beside the photo at the top of the home page. */
+	availability: "Open to Product Manager roles in London or UK-remote",
 	email: "alexa.g.berard@gmail.com",
 	linkedin: "https://www.linkedin.com/in/alexafila/",
 	lastUpdated: "December 2026",
 	/** The same date for machines, as YYYY-MM-DD. */
 	lastModified: "2026-12-04",
 	description:
-		"Alexa Berard is a Senior Product Owner for AI and data products in London, open to Product Owner and Product Manager roles. Case studies, results, and resume.",
+		"Alexa Berard is a product leader for AI and data in London, open to Product Manager roles. Case studies, results, and resume.",
 } as const;
 
 export const hero = {
-	// The headline is written in three parts and shown as one line.
-	headlineStart: "Product owner for ",
-	headlineAccent: "AI and data",
-	headlineEnd: " products",
+	// The headline is written in three parts and shown as one line. The accent never breaks across lines.
+	headlineStart: "Product leader for ",
+	headlineAccent: "AI & data",
+	headlineEnd: "",
 	intro:
-		"I take products from zero to one. I find the user problem, set the success metrics, prioritise the roadmap, and launch with cross-functional teams. At Parity Technologies, I own the agents, tools, and data platform that the business teams rely on. At SES and International Paper, I led product ownership of enterprise customer portals, including International Paper's first B2B ordering portal from discovery to launch.",
+		"I own the AI and data roadmap for Parity Technologies' business teams. Previously, I led product ownership of B2B customer portals at SES and International Paper.",
 } as const;
 
 export const contact = {
 	heading: "Contact",
-	text: "I'm open to Product Owner and Product Manager roles in AI and/or data, in London or remote in the UK. The best way to reach me is email.",
+	text: "I'm open to Product Manager roles in AI and data, in London or remote in the UK. The best way to reach me is email.",
 } as const;
 
 export interface NavLink {

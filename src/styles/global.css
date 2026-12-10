@@ -171,6 +171,10 @@ body { font-size: 17px; }
 .hero .role { margin: -4px 0 22px; font-size: 19px; color: var(--mint); }
 .hero .intro { margin: 0 0 30px; max-width: 600px; font-size: 19px; color: #d4d4d8; }
 .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.nowrap { white-space: nowrap; }
+/* The small photo beside the availability line is for phones; wider screens show the large photo. */
+.who { display: flex; align-items: center; gap: 12px; }
+.who .avatar { display: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }
 .hero .face { align-self: center; width: 100%; height: auto; aspect-ratio: 17 / 21; object-fit: cover; border-radius: 32px; display: block; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
 .tiles div { border-left: 1px solid rgba(255, 255, 255, 0.3); padding: 2px 32px; }
@@ -184,10 +188,12 @@ body { font-size: 17px; }
 .card .co { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
 .card h3 { margin: 0 0 14px; font-size: 38px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
 .card .d { margin: 0 0 22px; max-width: 540px; }
-.figs { display: flex; gap: 12px; margin: 0 0 24px; flex-wrap: wrap; }
+/* Two equal boxes, or one box across the row. */
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 24px; }
+.figs div:only-child { grid-column: 1 / -1; }
 .figs div { background: rgba(255, 255, 255, 0.55); border-radius: 18px; padding: 12px 18px; }
 .figs b { display: block; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
-.figs span { font-size: 13.5px; }
+.figs span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.35; }
 /* Every card visual sits in the same frame, which runs off the card's right and bottom edges.
    Screens are enlarged from their top-left corner. Card diagrams are drawn for this frame at full size. */
 .shot { align-self: stretch; margin: 8px -44px -72px 0; min-width: 0; min-height: 360px; border-radius: 18px 0 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); position: relative; }
@@ -334,4 +340,47 @@ body { font-size: 17px; }
     .sec h2 { font-size: 26px; }
     .out { grid-template-columns: 1fr; }
     .next { gap: 14px; border-radius: 26px; }
+}
+
+/* ---------- Phones: the home page ---------- */
+/* Everything that matters fits on the first screen: who she is, what she wants, how to reach her, and the three results. */
+@media (max-width: 800px) {
+    .site-header .wrap { flex-wrap: nowrap; gap: 8px; }
+    /* Whole-pixel heights, so no hairline shows between the header and the dark band. */
+    .site-name { font-size: 17px; line-height: 24px; white-space: nowrap; }
+    .site-nav { gap: 0; }
+    .site-nav a, .site-nav a:not(.pill) { padding: 8px 10px; font-size: 14px; line-height: 20px; }
+    /* On phones the hero's own button is the call to action, so the header link stays plain. */
+    .site-nav a.pill { background: transparent; color: inherit; font-weight: 600; }
+
+    .hero { gap: 0; padding-top: 20px; }
+    .hero .face { display: none; }
+    .hero > div { display: flex; flex-direction: column; gap: 16px; }
+    .hero > div > * { margin: 0; }
+    .hero .who { order: -1; }
+    .who .avatar { display: block; }
+    .hero .role { margin: 0; font-size: 15px; line-height: 1.35; }
+    .band .hero h1 { font-size: 40px; line-height: 1.04; }
+    .hero .intro { margin: 0; font-size: 17px; line-height: 1.5; }
+    .hero .cta { flex-wrap: nowrap; gap: 10px; }
+    .hero .cta .btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 14px; font-size: 15px; line-height: 1; white-space: nowrap; }
+
+    .tiles { gap: 4px; margin-top: 28px; }
+    .tiles div, .tiles div:first-child { display: flex; align-items: baseline; gap: 12px; border: 0; padding: 6px 0; }
+    .tiles b { flex: none; min-width: 132px; margin: 0; font-size: 24px; line-height: 1.1; white-space: nowrap; }
+    .tiles span { font-size: 14px; line-height: 1.35; color: #a9a9ae; }
+
+    .page-h2 { font-size: 28px; margin-bottom: 14px; }
+    /* Cards sit one under the other with no picture, so they no longer overlap. */
+    .card, .card.last { padding: 20px; border-radius: 22px; gap: 14px; }
+    .card + .card { margin-top: 12px; }
+    .card .shot { display: none; }
+    .card .co { margin: 0; font-size: 13px; }
+    .card h3 { margin: 6px 0 8px; font-size: 22px; line-height: 1.15; }
+    .card .d { margin: 0; font-size: 15.5px; line-height: 1.45; }
+    .card .figs { margin: 14px 0; }
+    .card .figs div { padding: 10px 12px; border-radius: 14px; }
+    .card .figs b { font-size: 20px; }
+    .card .figs span { font-size: 12.5px; }
+    .card .go { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; font-size: 15px; line-height: 1; }
 }

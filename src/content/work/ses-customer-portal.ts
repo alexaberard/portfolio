@@ -3,7 +3,7 @@ import type { CaseStudy } from "../types";
 
 export const sesCustomerPortal: CaseStudy = {
 	slug: "ses-customer-portal",
-	order: 3,
+	order: 5,
 	title: "Next-generation satellite customer portal at SES",
 	shortTitle: "Next-generation satellite customer portal",
 	company: "SES Satellites",
@@ -18,9 +18,9 @@ export const sesCustomerPortal: CaseStudy = {
 		skills: "Product definition, backlog ownership, API integration",
 	},
 	card: {
-		description: "I led product definition of the self-service customer portal for O3b mPOWER, SES's next-generation satellite system. I took it from a rewritten backlog through user acceptance testing of the MVP, and it launched as The Link.",
+		description: "I led product definition of SES's new self-service portal, from a rewritten backlog to user acceptance testing.",
 		figures: [
-			{ value: "£7.5M", label: "in contracted revenue supported" },
+			{ value: "£7.5M", label: "contracted revenue supported" },
 			{ value: "20%", label: "faster onboarding projected" },
 		],
 	},
