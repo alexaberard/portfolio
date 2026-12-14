@@ -6,9 +6,9 @@ import type { Resume } from "./types";
 export const resume: Resume = {
 	summary: shortBio,
 	skills: [
-		{ label: "Data", items: "SQL, Python, BigQuery, GCP, dimensional modelling, entity resolution, data governance, Metabase, Looker" },
-		{ label: "Integrations", items: "REST APIs, OpenAPI, Postman, webhooks, OAuth 2.0, OIDC, SCIM, MCP, Terraform, GitHub Actions" },
-		{ label: "AI", items: "Agents, agentic workflows, evals, model benchmarking, prompt engineering, AI governance, Claude, Gemini" },
+		{ label: "Product", items: "0-to-1, roadmaps, OKRs, PRDs, discovery, build vs buy, success metrics, product analytics, Agile, Jira" },
+		{ label: "AI", items: "Agents, MCP, evals, model selection, prompt engineering, AI cost control, AI governance, Claude Code, Gemini" },
+		{ label: "Data", items: "SQL, Python, BigQuery, GCP, data modelling, data quality, data governance, entity resolution, APIs, OAuth" },
 	],
 	experience: [
 		{
@@ -67,9 +67,9 @@ export const resume: Resume = {
 			dates: "April 2019 – May 2021",
 			bullets: [
 				"Led product ownership of IP GoBox, the company’s first B2B ordering portal, built at Amazon’s request: 30 enterprise customers live and $10M in 5-year revenue forecast at launch",
-				"Pinpointed where to invest CRM development and which features to retire by redesigning usage analytics for 6 businesses’ sales teams in Power BI and Google Analytics",
-				"Reduced complaint closure time 40% and defect rates 10% as product owner of a complaints system rewrite for 6,000 users across mills and box plants",
-				"Cut an 18-month CRM backlog 88% in 2 months by moving 6 businesses onto one shared intake and leading weekly prioritisation",
+				"Drove CRM investment and retirement decisions for 6 businesses’ sales teams by redesigning usage analytics in Power BI and Google Analytics",
+				"Shipped a complaints system rewrite for 6,000 users across mills and box plants as product owner, cutting closure time 40% and defects 10%",
+				"Owned CRM prioritisation for 6 businesses through one shared intake, clearing 88% of an 18-month backlog",
 			],
 		},
 		{
