@@ -19,7 +19,7 @@ export const about = {
 
 /** Identical on the site, the resume and LinkedIn. */
 export const shortBio =
-	"Product leader with 10 years of experience. Owns the AI and data roadmap for business teams at Parity Technologies, a blockchain infrastructure company, including 20+ tools, agents and automations saving 950+ hours a year, and leads the community behind 115+ use cases saving £300K a year. Also led product ownership of B2B customer portals supporting £15M+ in revenue, and product for Gutchek, a consumer app with 30,000+ users.";
+	"Technical product leader with 10 years building data platforms, integrations, and AI products across fintech and Web3. At Parity Technologies, owns the data platform behind tools and agents saving 950+ hours a year, and raised AI ROI from 0.8x to 2.2x in 2026. Previously, led product ownership of B2B portals supporting £15M+ in revenue, and product for Gutchek, a consumer app with 30,000+ users.";
 
 /** Career timeline beside the About text, newest first. */
 export const timeline = [
